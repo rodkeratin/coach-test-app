@@ -279,6 +279,13 @@ body::before{content:"";display:block;height:4px;background:var(--gradient);box-
 .ap-win{margin:14px 0 4px;text-align:center}
 .ap-win .k{font-size:.54rem;letter-spacing:.26em;text-transform:uppercase;color:var(--ink-3)}
 .ap-win .v{font-family:var(--serif);font-size:2rem;background:var(--gradient);-webkit-background-clip:text;background-clip:text;color:transparent}
+.bk-row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid var(--line)}
+.bk-row .nm{font-size:.78rem;font-weight:600}
+.bk-row small{display:block;color:var(--ink-3);font-size:.6rem;letter-spacing:.08em;text-transform:uppercase}
+.bk-btns{display:flex;gap:6px;flex-shrink:0}
+.bk-btns a,.bk-btns button{background:none;border:1px solid var(--line-2);color:var(--ink);border-radius:3px;padding:7px 10px;font-size:.54rem;letter-spacing:.16em;text-transform:uppercase;cursor:pointer;text-decoration:none;font-family:var(--sans)}
+.bk-btns a:hover,.bk-btns button:hover{border-color:var(--gold-line);color:var(--gold-2)}
+.bk-btns button.on{border-color:var(--gold-line);color:var(--gold-2);background:var(--gold-soft)}
 .ap-toggle{border:1px solid var(--gold-line);color:var(--gold-2);background:var(--gold-soft);border-radius:20px;padding:3px 12px;font-size:.56rem;letter-spacing:.18em;cursor:pointer}
 /* ================= BET SLIP ================= */
 .slip{
@@ -469,6 +476,18 @@ body::before{content:"";display:block;height:4px;background:var(--gradient);box-
   <!-- BET SLIP -->
   <div class="sidecol">
   <aside class="autopanel">
+    <div class="ap-head"><h2>Connect a Book</h2><span class="ap-toggle" style="cursor:default">STEP BY STEP</span></div>
+    <div class="ap-body">
+      <p style="font-size:.74rem;color:var(--ink-2);line-height:1.55;margin:0 0 6px"><b style="color:var(--ink)">How connecting really works:</b><br>
+      1 · Tap <b>Create account</b> — the book's own official site opens.<br>
+      2 · Sign up and add your bank <b>on the book's site, never inside COACH</b>. COACH never sees your bank or your book password.<br>
+      3 · Come back and tap <b>Connect</b>. That book becomes your place-bet target below.<br>
+      4 · Build any bet in COACH, then tap <b>Open book &amp; place</b> in the slip — the book opens with your picks listed, you confirm there, COACH records it.</p>
+      <div id="bkList"></div>
+      <div class="fine">US books (DraftKings, FanDuel, MGM…) give no public bet-placement API — manual confirm is the legal route. Pinnacle / Betfair API = later step.</div>
+    </div>
+  </aside>
+  <aside class="autopanel">
     <div class="ap-head"><h2>Auto Bet · Model Picks</h2><button class="ap-toggle" id="apToggle">AUTO · ON</button></div>
     <div class="ap-body">
       <div class="ap-lbl">1 · Pick your sports — or All</div>
@@ -513,6 +532,8 @@ body::before{content:"";display:block;height:4px;background:var(--gradient);box-
         <div class="t-row"><span>Total odds</span><b id="totalOdds">0.00</b></div>
         <div class="t-row payout"><span>Potential return</span><b id="payout">$0.00</b></div>
       </div>
+      <div class="stake-row"><label>Book</label><select class="stake-input" id="bookSel" style="font-size:.8rem"></select></div>
+      <button class="place" id="openBookBtn" style="margin-bottom:8px">Open book &amp; place →</button>
       <button class="place" id="placeBtn">Place Bet</button>
       <div class="fine">21+ · Gamble responsibly · 1-800-GAMBLER</div>
     </div>
@@ -1109,6 +1130,42 @@ function toast(msg){
   toastTimer = setTimeout(() => t.classList.remove('show'), 1500);
 }
 
+
+
+/* ============================================================
+   CONNECT A BOOK — account/bank stay on the book's own site
+   ============================================================ */
+const BOOKS=[
+ {name:'DraftKings', url:'https://www.draftkings.com', mode:'Manual confirm'},
+ {name:'FanDuel', url:'https://www.fanduel.com', mode:'Manual confirm'},
+ {name:'BetMGM', url:'https://www.betmgm.com', mode:'Manual confirm'},
+ {name:'Caesars', url:'https://www.caesars.com/sportsbook', mode:'Manual confirm'},
+ {name:'bet365', url:'https://www.bet365.com', mode:'Manual confirm'},
+ {name:'Pinnacle', url:'https://www.pinnacle.com', mode:'API · later step'},
+ {name:'Betfair Exchange', url:'https://www.betfair.com', mode:'API · later step'},
+];
+let connected = JSON.parse(localStorage.getItem('coach-books')||'[]');
+function renderBooks(){
+  document.getElementById('bkList').innerHTML = BOOKS.map((b,i)=>`<div class="bk-row"><div><span class="nm">${b.name}</span><small>${connected.includes(i)?'Connected · '+b.mode:b.mode}</small></div><div class="bk-btns"><a href="${b.url}" target="_blank" rel="noopener">Create account</a><button data-bk="${i}" class="${connected.includes(i)?'on':''}">${connected.includes(i)?'Connected ✓':'Connect'}</button></div></div>`).join('');
+  const sel=document.getElementById('bookSel');
+  if(sel) sel.innerHTML = BOOKS.map((b,i)=>`<option value="${i}" ${connected.includes(i)?'':'disabled'}>${b.name}${connected.includes(i)?' · connected':' · not connected'}</option>`).join('') || '';
+  if(sel && !connected.length) sel.innerHTML='<option value="">Connect a book above first</option>';
+}
+document.getElementById('bkList').addEventListener('click',e=>{
+  const btn=e.target.closest('[data-bk]'); if(!btn) return; const i=+btn.dataset.bk;
+  connected = connected.includes(i) ? connected.filter(x=>x!==i) : [...connected, i];
+  localStorage.setItem('coach-books', JSON.stringify(connected)); renderBooks();
+  toast(connected.includes(i) ? BOOKS[i].name+' connected (manual confirm)' : BOOKS[i].name+' disconnected');
+});
+document.getElementById('openBookBtn').addEventListener('click',()=>{
+  if(!picks.length){toast('Your slip is empty');return}
+  const sel=document.getElementById('bookSel'); const i=sel&&sel.value!==''?+sel.value:null;
+  if(i===null||!connected.includes(i)){alert('Connect a book first — use the CONNECT A BOOK panel above the Auto Bet panel.');return}
+  const lines=picks.map(p=>p.market+': '+p.line+' ('+priceTxt(p.price)+')').join('\n');
+  alert('GOING TO '+BOOKS[i].name.toUpperCase()+'\n\nYour COACH picks — enter these exact bets there:\n\n'+lines+'\n\nStake on the slip: '+money(parseFloat(document.getElementById('stake').value)||0)+'\n\nThe book site opens when you close this. After you place it there, tap Place Bet in COACH to record it.');
+  window.open(BOOKS[i].url,'_blank');
+});
+renderBooks();
 
 /* ============================================================
    AUTO BET — model picks by sport + category, stake -> win
