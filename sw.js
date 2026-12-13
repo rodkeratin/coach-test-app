@@ -1,4 +1,5 @@
 /* COACH service worker — free Web Push (same system as EasyBeautyAI) */
+/* version: 2026-12-13-clean-redesign (no cache used; page is network-served) */
 self.addEventListener('install', e => self.skipWaiting());
 self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
 self.addEventListener('push', e => {

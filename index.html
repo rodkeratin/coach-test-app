@@ -9,21 +9,22 @@
    PALETTE — change these to your brand
    ============================================================ */
 :root{
-  --bg:        #595959;
-  --surface:   #333333;
-  --surface-2: #232323;
+  --bg:        #101010;
+  --surface:   #1E1E1E;
+  --surface-2: #282828;
   --line:      #8F8F8F;
   --line-2:    #B5B5B5;
   --ink:       #FFFFFF;
   --ink-2:     #E3E3E3;
   --ink-3:     #C9C9C9;
-  --gold:      #E0001E;
-  --gold-2:    #FF4655;
-  --gold-soft: rgba(224,0,30,.14);
-  --gold-line: rgba(224,0,30,.55);
+  --gold:      #EDEDED;
+  --gold-2:    #FFFFFF;
+  --gold-soft: rgba(255,255,255,.08);
+  --gold-line: rgba(255,255,255,.45);
+  --cross:     #E0001E;
   --win:       #7BC47F;
   --live:      #FF4655;
-  --gradient:  linear-gradient(90deg,#E0001E 0 86px,#8F8F8F 86px 100%);
+  --gradient:  linear-gradient(90deg,#8F8F8F 0 86px,#3A3A3A 86px 100%);
   --gradient-btn: linear-gradient(180deg,#1B1B1B,#000000);
   --ball:      radial-gradient(circle at 32% 28%,#FFFFFF,#DCDCDC 55%,#AFAFAF);
   --ballink:   #0D0D0D;
@@ -34,7 +35,7 @@
 
 *{margin:0;padding:0;box-sizing:border-box}
 body{
-  background:linear-gradient(150deg,#636363 0%,#595959 45%,#4E4E4E 100%);
+  background:linear-gradient(150deg,#222222 0%,#141414 45%,#0A0A0A 100%);
   background-attachment:fixed;
   background-color:var(--bg);color:var(--ink);
   font-family:var(--sans);font-size:14px;
@@ -42,7 +43,7 @@ body{
 }
 
 /* ---- LIGHT (DAY) THEME ---- */
-[data-theme="light"]{--bg:#F7F7F5;--surface:#FFFFFF;--surface-2:#F0F0F0;--line:#CFCFCF;--line-2:#9A9A9A;--ink:#0D0D0D;--ink-2:#3D3D3D;--ink-3:#5C5C5C;--gold:#E0001E;--gold-2:#C00018;--gold-soft:rgba(224,0,30,.07);--gold-line:rgba(224,0,30,.55);--win:#1E7A34;--live:#E0001E;--ball:radial-gradient(circle at 32% 28%,#4A4A4A,#141414 60%,#000000);--ballink:#FFFFFF}
+[data-theme="light"]{--bg:#F7F7F5;--surface:#FFFFFF;--surface-2:#F0F0F0;--line:#CFCFCF;--line-2:#9A9A9A;--ink:#0D0D0D;--ink-2:#3D3D3D;--ink-3:#5C5C5C;--gold:#2B2B2B;--gold-2:#111111;--gold-soft:rgba(0,0,0,.06);--gold-line:rgba(0,0,0,.35);--win:#1E7A34;--live:#E0001E;--ball:radial-gradient(circle at 32% 28%,#4A4A4A,#141414 60%,#000000);--ballink:#FFFFFF}
 [data-theme="light"] body{background:linear-gradient(150deg,#FFFFFF 0%,#F7F7F5 55%,#ECECEA 100%);background-attachment:fixed;background-color:var(--bg)}
 [data-theme="light"] .topbar{background:rgba(255,255,255,.94)}
 [data-theme="light"] .rail-wrap{background:var(--surface)}
@@ -51,7 +52,7 @@ body{
 [data-theme="light"] .odd.sel .l{color:#FFFFFF}
 [data-theme="light"] .odd.sel .p{color:#CFCFCF}
 [data-theme="light"] .truth{background:var(--surface)}
-[data-theme="light"] .coachline{background:rgba(224,0,30,.06)}
+[data-theme="light"] .coachline{background:rgba(0,0,0,.05)}
 [data-theme="light"] .bar{background:rgba(0,0,0,.08)}
 [data-theme="light"] .bar .b{background:rgba(0,0,0,.22)}
 [data-theme="light"] .ev-foot{background:rgba(0,0,0,.02)}
@@ -79,7 +80,7 @@ body::before{content:"";display:block;height:2px;background:var(--gradient)}
   white-space:nowrap;
 }
 .brand b{font-weight:800}
-.brand .pro{color:#E0001E;font-weight:800}
+.brand .pro{color:var(--ink);font-weight:800}
 .brand svg{display:block;flex:0 0 auto}
 
 .search{
@@ -221,9 +222,10 @@ body::before{content:"";display:block;height:2px;background:var(--gradient)}
 .team-row{padding:0 18px 11px}
 .team-line{display:flex;align-items:center;gap:10px;margin-bottom:8px}
 .crest{
-  width:20px;height:20px;border-radius:2px;flex-shrink:0;
-  display:grid;place-items:center;
-  font-size:.46rem;font-weight:600;letter-spacing:.02em;
+  width:30px;height:34px;border-radius:0;flex-shrink:0;
+  display:grid;place-items:center;text-align:center;padding:0 2px;
+  font-size:.55rem;font-weight:800;letter-spacing:.02em;
+  clip-path:polygon(50% 0,100% 14%,100% 62%,50% 100%,0 62%,0 14%);
 }
 .team-name{font-size:.86rem;font-weight:700;letter-spacing:.01em}
 .team-rec{
@@ -286,12 +288,18 @@ body::before{content:"";display:block;height:2px;background:var(--gradient)}
 .viewtab{background:var(--surface);border:1px solid var(--line);color:var(--ink-2);border-radius:2px;padding:9px 18px;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;font-family:var(--sans);display:flex;align-items:center;gap:8px}
 .viewtab.on{border-color:var(--gold-line);color:var(--gold-2);background:var(--gold-soft)}
 .livedot{width:7px;height:7px;border-radius:50%;background:var(--live);display:inline-block;animation:pulse 1.6s infinite}
-.badge{background:var(--gold);color:#FFFFFF;border-radius:2px;font-size:.55rem;padding:1px 7px;font-weight:700;letter-spacing:.05em}
+.badge{background:var(--gold);color:#111111;border-radius:2px;font-size:.55rem;padding:1px 7px;font-weight:700;letter-spacing:.05em}
 .viewpage{max-width:1440px;margin:0 auto;padding:20px 28px 10px;display:none}
 .viewpage.on{display:block}
-.scorecard{border:1px solid var(--line);border-radius:var(--r);background:var(--surface);padding:14px 18px;margin-bottom:10px;display:grid;grid-template-columns:1fr auto auto;gap:14px;align-items:center}
+.scorecard{border:1px solid var(--line);border-radius:var(--r);background:var(--surface);padding:14px 18px;margin-bottom:10px;display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center}
+.sc-main{min-width:0}
+.sc-match{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px}
+.sc-team{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0;text-align:center}
+.sc-team.away{flex-direction:column;text-align:center}
+.sc-shield{width:38px;height:44px;flex:none;display:grid;place-items:center;background:#3A3A3A;color:#FFFFFF;font-size:.6rem;font-weight:800;letter-spacing:.04em;text-align:center;padding:0 3px;clip-path:polygon(50% 0,100% 14%,100% 62%,50% 100%,0 62%,0 14%)}
+.sc-tname{font-size:.82rem;font-weight:700;letter-spacing:.01em;line-height:1.2;min-width:0}
 .scorecard .teams{font-size:.95rem}
-.scorecard .sc{font-family:var(--cond);font-size:1.5rem;letter-spacing:.06em;color:var(--gold-2)}
+.scorecard .sc{font-family:var(--cond);font-size:1.7rem;letter-spacing:.06em;color:var(--ink);text-align:center;white-space:nowrap}
 .scorecard .meta{font-size:.62rem;color:var(--ink-3);letter-spacing:.12em;text-transform:uppercase;margin-top:3px}
 .scorecard .evt{font-size:.72rem;color:var(--ink-2);margin-top:4px}
 .bell{background:none;border:1px solid var(--line-2);border-radius:50%;width:38px;height:38px;font-size:1rem;cursor:pointer;color:var(--ink-3)}
@@ -304,7 +312,7 @@ body::before{content:"";display:block;height:2px;background:var(--gradient)}
 .scdetail{display:none;border:1px solid var(--line);border-top:none;background:var(--surface-2);padding:14px 18px 16px}
 .scwrap.open .scdetail{display:block}
 .dt-head{display:flex;justify-content:space-between;align-items:center}
-.dt-clock{font-family:var(--cond);font-size:1.05rem;letter-spacing:.08em;color:var(--live);display:flex;align-items:center;gap:7px}
+.dt-clock{font-family:var(--cond);font-size:1.05rem;letter-spacing:.08em;color:var(--ink-2);display:flex;align-items:center;gap:7px}
 .dt-score{font-family:var(--cond);font-size:1.3rem;color:var(--gold-2);letter-spacing:.06em}
 .dt-basic{text-align:center;padding:4px 0 2px}
 .dt-basic .dt-score{font-size:1.6rem}
@@ -344,7 +352,7 @@ body::before{content:"";display:block;height:2px;background:var(--gradient)}
 .plangrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 @media(max-width:900px){.plangrid{grid-template-columns:1fr}}
 .plancard{border:1px solid var(--line);border-radius:var(--r);background:var(--surface);padding:18px}
-.plancard.low{border-top:3px solid var(--win)}.plancard.med{border-top:3px solid var(--gold)}.plancard.high{border-top:3px solid var(--live)}
+.plancard.low{border-top:3px solid var(--win)}.plancard.med{border-top:3px solid #8F8F8F}.plancard.high{border-top:3px solid var(--line-2)}
 .plancard h3{font-family:var(--sans);font-weight:400;letter-spacing:.22em;font-size:.8rem;text-transform:uppercase;margin:0 0 4px}
 .risk{font-size:.55rem;letter-spacing:.2em;text-transform:uppercase;padding:3px 9px;border-radius:2px;border:1px solid var(--line-2);color:var(--ink-2)}
 .prow{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:.76rem}
@@ -356,7 +364,7 @@ body::before{content:"";display:block;height:2px;background:var(--gradient)}
 .truth table{width:100%;border-collapse:collapse;min-width:640px}
 .truth th{font-size:.5rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-3);text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)}
 .truth td{padding:7px 8px;border-bottom:1px solid var(--line);font-size:.76rem;white-space:nowrap}
-.truth .pos{color:var(--win);font-weight:600}.truth .neg{color:var(--live)}
+.truth .pos{color:var(--win);font-weight:600}.truth .neg{color:var(--ink-3);font-weight:600}
 .keyrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center}
 .keyrow input{flex:1;min-width:180px;background:var(--surface-2);border:1px solid var(--line);border-radius:3px;padding:9px 12px;color:var(--ink);font-family:var(--sans);font-size:.8rem;outline:none}
 .coachline{display:flex;flex-wrap:wrap;gap:8px 18px;padding:9px 18px;border-bottom:1px solid var(--line);background:var(--gold-soft);font-size:.58rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-2)}
@@ -439,7 +447,7 @@ body::before{content:"";display:block;height:2px;background:var(--gradient)}
   background:none;border:none;color:var(--ink-3);cursor:pointer;
   font-size:.9rem;line-height:1;padding:0 2px;transition:.15s;
 }
-.rm:hover{color:var(--live)}
+.rm:hover{color:var(--ink)}
 
 .slip-foot{padding:15px 18px;border-top:1px solid var(--line)}
 .stake-row{display:flex;align-items:center;gap:10px;margin-bottom:10px}
@@ -606,12 +614,11 @@ html{font-size:22.4px}
   body{padding-bottom:124px}
   .betdock{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:950;align-items:center;justify-content:space-between;gap:4px;padding:10px 10px calc(12px + env(safe-area-inset-bottom));background:var(--surface);border-top:1px solid var(--line)}
   .dock-item{flex:none;width:58px;height:58px;border-radius:50%;border:none;background:var(--ball);color:var(--ballink);font-family:var(--sans);font-size:.5rem;font-weight:800;letter-spacing:.02em;text-transform:uppercase;padding:4px;cursor:pointer;text-align:center;line-height:1.15;display:flex;align-items:center;justify-content:center;box-shadow:inset -8px -10px 18px rgba(0,0,0,.28),inset 6px 8px 14px rgba(255,255,255,.35),0 0 0 3px var(--surface),0 0 0 5px var(--line),0 10px 22px rgba(0,0,0,.4)}
-  .dock-item.on{box-shadow:inset -8px -10px 18px rgba(0,0,0,.28),inset 6px 8px 14px rgba(255,255,255,.35),0 0 0 3px var(--surface),0 0 0 5px #E0001E,0 10px 22px rgba(0,0,0,.4)}
+  .dock-item.on{box-shadow:inset -8px -10px 18px rgba(0,0,0,.28),inset 6px 8px 14px rgba(255,255,255,.35),0 0 0 3px var(--surface),0 0 0 5px #B5B5B5,0 10px 22px rgba(0,0,0,.4)}
   .dock-center{flex:none;text-align:center}
-  .betring{width:88px;height:88px;margin:-36px auto 2px;border-radius:50%;border:2px solid var(--line);border-top:3px solid #E0001E;background:none;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
-  .betbtn{width:72px;height:72px;border-radius:50%;background:var(--ball);display:flex;align-items:center;justify-content:center;box-shadow:inset -8px -10px 18px rgba(0,0,0,.28),inset 6px 8px 14px rgba(255,255,255,.35),0 10px 22px rgba(0,0,0,.4)}
+  .betring{width:106px;height:106px;margin:-58px auto 0;border-radius:50%;border:2px solid #CFCFCF;background:radial-gradient(circle at 32% 28%,#FFFFFF,#DCDCDC 55%,#AFAFAF);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;box-shadow:inset -8px -10px 18px rgba(0,0,0,.28),inset 6px 8px 14px rgba(255,255,255,.35),0 12px 26px rgba(0,0,0,.5)}
+  .betbtn{width:106px;height:106px;border-radius:50%;background:none;display:flex;align-items:center;justify-content:center}
   .betword{font-size:1.3rem;font-weight:900;letter-spacing:.1em;color:var(--ballink);font-family:var(--sans)}
-  .betlbl{font-size:.72rem;font-weight:800;letter-spacing:.34em;color:#E0001E;text-align:center}
   .toast{bottom:118px}
   .scrollbtns{bottom:128px}
 }
@@ -632,18 +639,18 @@ html{font-size:22.4px}
 .mb-open{font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-2);margin-right:auto}
 .mb-btns button{cursor:pointer;border-radius:999px;padding:6px 14px;font-size:.72rem;font-weight:700;border:1px solid var(--line-2);background:none;color:var(--ink);font-family:inherit}
 .mb-btns .mb-wonb{border-color:var(--win);color:var(--win)}
-.mb-btns .mb-lostb{border-color:var(--live);color:var(--live)}
+.mb-btns .mb-lostb{border-color:var(--line-2);color:var(--ink-3)}
 .mb-res{margin-top:9px;font-size:.76rem;color:var(--ink-2)}
 #liveFeedStatus{font-size:.66rem;color:var(--ink-3);letter-spacing:.08em;margin:0 0 10px;text-transform:uppercase}
 
 /* ===== VASCO NEWS ===== */
 .newshead{display:flex;align-items:center;gap:12px;padding:6px 2px 14px}
 .newshead .newstitle{font-family:var(--sans);font-weight:800;font-size:1.35rem;letter-spacing:.14em;color:var(--ink)}
-.newslive{margin-left:auto;display:flex;align-items:center;gap:7px;color:var(--live);font-size:.85rem;font-weight:700;letter-spacing:.18em}
+.newslive{margin-left:auto;display:flex;align-items:center;gap:7px;color:var(--ink-2);font-size:.85rem;font-weight:700;letter-spacing:.18em}
 .newssec{font-size:.85rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-2);margin:16px 2px 10px}
 .watchdoors{display:flex;gap:10px}
 .watchdoor{flex:1;display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--gold-line);border-radius:10px;padding:14px 16px;text-decoration:none;color:var(--ink)}
-.watchdoor .wd-play{width:40px;height:40px;flex:none;border-radius:50%;background:linear-gradient(180deg,#FF3B30,#A80012);display:flex;align-items:center;justify-content:center;color:#fff;font-size:1rem;box-shadow:0 4px 10px rgba(0,0,0,.35)}
+.watchdoor .wd-play{width:40px;height:40px;flex:none;border-radius:50%;background:#2B2B2B;display:flex;align-items:center;justify-content:center;color:#fff;font-size:1rem;box-shadow:0 4px 10px rgba(0,0,0,.35)}
 .watchdoor .wd-name{font-size:1.05rem;font-weight:800;letter-spacing:.04em;display:block}
 .watchdoor .wd-sub{font-size:.8rem;color:var(--ink-3);display:block}
 .newstip{font-size:.85rem;color:var(--ink-3);margin:10px 2px 0;line-height:1.5}
@@ -655,7 +662,7 @@ html{font-size:22.4px}
 .sb-ig{background:radial-gradient(circle at 30% 110%,#FEDA75 0%,#FA7E1E 32%,#D62976 58%,#962FBF 82%,#4F5BD5 100%)}
 .sb-tt{background:#000}
 .sb-fb{background:linear-gradient(180deg,#2D88FF,#0064D1)}
-.sb-yt{background:linear-gradient(180deg,#FF3B30,#C40000)}
+.sb-yt{background:#242424}
 .sb-x{background:#000}
 .sb-of{background:var(--ball)}
 .insidrow{display:flex;flex-wrap:wrap;gap:8px}
@@ -663,7 +670,7 @@ html{font-size:22.4px}
 .insider svg{width:15px;height:15px;flex:none}
 .newschips{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 12px}
 .nchip{background:transparent;border:1.5px solid var(--line-2);color:var(--ink);border-radius:999px;padding:9px 16px;font-size:.85rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;font-family:var(--sans)}
-.nchip.on{background:linear-gradient(180deg,#E0001E,#A80012);border-color:#E0001E;color:#fff}
+.nchip.on{background:#EDEDED;border-color:#EDEDED;color:#111111}
 .newsmeta{display:flex;align-items:center;gap:12px;margin:2px 2px 12px;min-height:38px}
 .newsmeta .nupd{font-size:.82rem;color:var(--ink-3)}
 .newsrefresh{margin-left:auto;background:var(--surface);border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:9px 16px;font-size:.85rem;font-weight:700;cursor:pointer;font-family:var(--sans)}
@@ -684,13 +691,13 @@ html{font-size:22.4px}
 .doorchips{display:flex;flex-wrap:wrap;gap:8px;padding-bottom:8px}
 .doorchips .nchip{display:inline-flex;align-items:center}
 .vidcard{display:flex;gap:12px;align-items:center;background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:13px 15px;margin-bottom:10px;cursor:pointer}
-.vidcard .vplay{width:38px;height:38px;flex:none;border-radius:50%;background:linear-gradient(180deg,#FF3B30,#C40000);color:#fff;display:flex;align-items:center;justify-content:center;font-size:.9rem}
+.vidcard .vplay{width:38px;height:38px;flex:none;border-radius:50%;background:#2B2B2B;color:#fff;display:flex;align-items:center;justify-content:center;font-size:.9rem}
 .vidcard h4{font-size:.95rem;line-height:1.4;margin:0;color:var(--ink);font-weight:700}
 .vidcard .vdate{font-size:.8rem;color:var(--ink-3)}
 .newstap{font-size:.85rem;color:var(--ink-3);line-height:1.55;margin-top:4px}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#595959">
+<meta name="theme-color" content="#101010">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 </head>
@@ -699,7 +706,7 @@ html{font-size:22.4px}
 <!-- ================= TOP BAR ================= -->
 <div class="topbar">
   <div class="topbar-inner">
-    <div class="brand"><svg width="40" height="40" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="rgBrand" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF3B30"/><stop offset=".55" stop-color="#E0001E"/><stop offset="1" stop-color="#A80012"/></linearGradient></defs><path d="M20 6 H80 Q62 26 58 41 L59 42 Q74 36 94 20 V80 Q74 64 59 58 L58 59 Q63 74 80 94 H20 Q37 74 42 59 L41 58 Q26 64 6 80 V20 Q26 36 41 42 L42 41 Q38 26 20 6 Z" fill="url(#rgBrand)" stroke="rgba(0,0,0,.22)" stroke-width="1"/></svg><span><b>COACH</b>&nbsp;<span class="pro">PRO</span></span></div>
+    <div class="brand"><svg width="44" height="44" viewBox="0 0 100 100" aria-hidden="true"><path d="M20 6 H80 Q62 26 58 41 L59 42 Q74 36 94 20 V80 Q74 64 59 58 L58 59 Q63 74 80 94 H20 Q37 74 42 59 L41 58 Q26 64 6 80 V20 Q26 36 41 42 L42 41 Q38 26 20 6 Z" fill="#E0001E" stroke="rgba(0,0,0,.22)" stroke-width="1"/></svg><span><b>COACH</b>&nbsp;<span class="pro">PRO</span></span></div>
 
     <div class="search">
       <input type="text" data-i18n-ph="search" placeholder="Search events, teams, leagues">
@@ -888,7 +895,7 @@ html{font-size:22.4px}
   <div id="alertList"></div>
 </div>
 <div class="viewpage" id="view-news">
-  <div class="newshead"><svg width="34" height="34" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="rgNews" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF3B30"/><stop offset=".55" stop-color="#E0001E"/><stop offset="1" stop-color="#A80012"/></linearGradient></defs><path d="M20 6 H80 Q62 26 58 41 L59 42 Q74 36 94 20 V80 Q74 64 59 58 L58 59 Q63 74 80 94 H20 Q37 74 42 59 L41 58 Q26 64 6 80 V20 Q26 36 41 42 L42 41 Q38 26 20 6 Z" fill="url(#rgNews)" stroke="rgba(0,0,0,.22)" stroke-width="1"/></svg><span class="newstitle">VASCO NEWS</span><span class="newslive"><span class="livedot"></span><span data-i18n="newsLive">LIVE</span></span></div>
+  <div class="newshead"><svg width="34" height="34" viewBox="0 0 100 100" aria-hidden="true"><path d="M20 6 H80 Q62 26 58 41 L59 42 Q74 36 94 20 V80 Q74 64 59 58 L58 59 Q63 74 80 94 H20 Q37 74 42 59 L41 58 Q26 64 6 80 V20 Q26 36 41 42 L42 41 Q38 26 20 6 Z" fill="#E0001E" stroke="rgba(0,0,0,.22)" stroke-width="1"/></svg><span class="newstitle">VASCO NEWS</span><span class="newslive"><span class="livedot"></span><span data-i18n="newsLive">LIVE</span></span></div>
   <div class="newssec" data-i18n="watchLive" style="margin-top:2px">Watch Live</div>
   <div class="watchdoors">
     <a class="watchdoor" href="https://futemax.diamonds" target="_blank" rel="noopener"><span class="wd-play">▶</span><span><span class="wd-name">FuteMAX</span><span class="wd-sub" data-i18n="watchInBrowser">Watch in the browser</span></span></a>
@@ -901,7 +908,7 @@ html{font-size:22.4px}
     <a class="socialdoor" href="https://www.facebook.com/vascodagama" target="_blank" rel="noopener"><span class="socialball sb-fb"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M14 8h2.5V4.5H14A4.5 4.5 0 0 0 9.5 9v2.5H7V15h2.5v6H13v-6h2.6l.5-3.5H13V9c0-.6.4-1 1-1z"/></svg></span><span>Facebook</span></a>
     <a class="socialdoor" href="https://www.youtube.com/@vascodagama2108" target="_blank" rel="noopener"><span class="socialball sb-yt"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M22 8.2a3 3 0 0 0-2.1-2.1C18 5.5 12 5.5 12 5.5s-6 0-7.9.6A3 3 0 0 0 2 8.2 31 31 0 0 0 1.6 12 31 31 0 0 0 2 15.8a3 3 0 0 0 2.1 2.1c1.9.6 7.9.6 7.9.6s6 0 7.9-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 22.4 12 31 31 0 0 0 22 8.2zM10 15V9l5.2 3z"/></svg></span><span>VascoTV</span></a>
     <a class="socialdoor" href="https://x.com/vascodagama" target="_blank" rel="noopener"><span class="socialball sb-x"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M17.8 3h3l-6.7 7.7L22 21h-6.2l-4.8-6.3L5.4 21h-3l7.2-8.2L2 3h6.4l4.4 5.8L17.8 3zm-1.1 16.1h1.7L7.4 4.8H5.6l11.1 14.3z"/></svg></span><span>X</span></a>
-    <a class="socialdoor" href="https://vasco.com.br" target="_blank" rel="noopener"><span class="socialball sb-of"><svg width="30" height="30" viewBox="0 0 100 100" aria-hidden="true"><path d="M20 6 H80 Q62 26 58 41 L59 42 Q74 36 94 20 V80 Q74 64 59 58 L58 59 Q63 74 80 94 H20 Q37 74 42 59 L41 58 Q26 64 6 80 V20 Q26 36 41 42 L42 41 Q38 26 20 6 Z" fill="url(#rgNews)" stroke="rgba(0,0,0,.22)" stroke-width="1"/></svg></span><span>Vasco Oficial</span></a>
+    <a class="socialdoor" href="https://vasco.com.br" target="_blank" rel="noopener"><span class="socialball sb-of"><svg width="30" height="30" viewBox="0 0 100 100" aria-hidden="true"><path d="M20 6 H80 Q62 26 58 41 L59 42 Q74 36 94 20 V80 Q74 64 59 58 L58 59 Q63 74 80 94 H20 Q37 74 42 59 L41 58 Q26 64 6 80 V20 Q26 36 41 42 L42 41 Q38 26 20 6 Z" fill="#E0001E" stroke="rgba(0,0,0,.22)" stroke-width="1"/></svg></span><span>Vasco Oficial</span></a>
   </div>
   <div class="newssec" data-i18n="insiders">Vasco insiders</div>
   <div class="insidrow">
@@ -2020,6 +2027,8 @@ async function fetchScores(){
   const lv=document.getElementById('view-live'); if(lv&&lv.classList.contains('on')) renderLive();
 }
 
+function scInitials(n){ if(!n) return '\u2013'; const w=(''+n).replace(/[^A-Za-z\u00C0-\u00FF0-9 ]/g,'').split(/\s+/).filter(Boolean); if(w.length>=2) return (w[0][0]+w[1][0]).toUpperCase(); return (''+n).slice(0,2).toUpperCase(); }
+function scShield(n,abbr,color){ const lbl=abbr||scInitials(n); const bg=color||'#3A3A3A'; return '<span class="sc-shield" style="background:'+bg+'">'+lbl+'</span>'; }
 function renderLive(){
   const games=(liveMode==='real'&&realGames.length)?realGames:liveGames();
   renderLiveStatus();
@@ -2027,9 +2036,9 @@ function renderLive(){
   const openKeys=new Set([...document.querySelectorAll('.scwrap.open')].map(w=>w.dataset.key));
   document.getElementById('liveList').innerHTML=games.map(g=>{
     const statusHtml=(g.kind==='soccer'&&g.live)?(T('live').toUpperCase()+' <span class="lclock" data-lck="'+g.key+'">'+clockTxt(g)+'</span>'):g.status;
+    const shieldH=scShield(g.home,g.ha||null,g.hc||null), shieldA=scShield(g.away,g.aa||null,g.ac||null);
     return `<div class="scwrap${openKeys.has(g.key)?' open':''}" data-key="${g.key}">
-    <div class="scorecard" data-op="${g.key}"><div><div class="teams">${g.teams}</div><div class="meta">${TM(g.sport)} · ${statusHtml}</div><div class="evt">${g.evt}</div></div>
-    <div class="sc">${g.score}</div>
+    <div class="scorecard" data-op="${g.key}"><div class="sc-main"><div class="sc-match"><div class="sc-team">${shieldH}<span class="sc-tname">${g.home}</span></div><div class="sc">${g.score}</div><div class="sc-team away">${shieldA}<span class="sc-tname">${g.away}</span></div></div><div class="meta">${TM(g.sport)} · ${statusHtml}</div><div class="evt">${g.evt}</div></div>
     <div class="sc-end"><button class="bell ${followSet.has(g.key)?'on':''}" data-follow="${g.key}" title="${T('followTitle')}">🔔</button><span class="chev">▸</span></div></div>
     <div class="scdetail">${detailHtml(g)}</div></div>`;
   }).join('');
@@ -2246,8 +2255,7 @@ renderTruth();
   <button class="dock-item on" data-view="board">Board</button>
   <button class="dock-item" data-view="live">Live Scores</button>
   <div class="dock-center">
-    <button class="betring" id="betBall" title="Open book &amp; place" aria-label="Bet — open book and place"><span class="betbtn"><svg width="42" height="42" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="rgBall" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF3B30"/><stop offset=".55" stop-color="#E0001E"/><stop offset="1" stop-color="#A80012"/></linearGradient></defs><path d="M20 6 H80 Q62 26 58 41 L59 42 Q74 36 94 20 V80 Q74 64 59 58 L58 59 Q63 74 80 94 H20 Q37 74 42 59 L41 58 Q26 64 6 80 V20 Q26 36 41 42 L42 41 Q38 26 20 6 Z" fill="url(#rgBall)" stroke="rgba(0,0,0,.22)" stroke-width="1"/></svg></span></button>
-    <div class="betlbl">BET</div>
+    <button class="betring" id="betBall" title="Open book &amp; place" aria-label="Open book and place"><span class="betbtn"><svg width="64" height="64" viewBox="0 0 100 100" aria-hidden="true"><path d="M20 6 H80 Q62 26 58 41 L59 42 Q74 36 94 20 V80 Q74 64 59 58 L58 59 Q63 74 80 94 H20 Q37 74 42 59 L41 58 Q26 64 6 80 V20 Q26 36 41 42 L42 41 Q38 26 20 6 Z" fill="#E0001E" stroke="rgba(0,0,0,.22)" stroke-width="1"/></svg></span></button>
   </div>
   <button class="dock-item" data-view="plans">Bet Plans</button>
   <button class="dock-item" data-view="alerts">Alerts</button>
