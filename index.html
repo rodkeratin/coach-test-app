@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>COACH — Test App</title>
+<style>
+/* ============================================================
+   PALETTE — change these to your brand
+   ============================================================ */
+:root{
+  --bg:        #040816;
+  --surface:   #0a1329;
+  --surface-2: #131f42;
+  --line:      #2a3a68;
+  --line-2:    #4b5fa3;
+  --ink:       #f2f6ff;
+  --ink-2:     #aebadd;
+  --ink-3:     #7c8ab5;
+  --gold:      #38bdf8;
+  --gold-2:    #67e8f9;
+  --gold-soft: rgba(56,189,248,.12);
+  --gold-line: rgba(103,232,249,.38);
+  --win:       #9dc4a8;
+  --live:      #fb8fab;
+  --gradient:  linear-gradient(90deg,#67e8f9 0%,#38bdf8 20%,#3b82f6 40%,#8b5cf6 62%,#d946ef 82%,#f472b6 100%);
+  --gradient-btn: linear-gradient(90deg,#0e7490 0%,#2563eb 35%,#7c3aed 65%,#be185d 100%);
+  --r:         4px;
+  --serif: ui-serif, Georgia, 'Times New Roman', serif;
+  --sans:  system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  background:
+    radial-gradient(720px 340px at 12% -60px, rgba(56,189,248,.16), transparent 65%),
+    radial-gradient(720px 340px at 88% -60px, rgba(217,70,239,.15), transparent 65%),
+    linear-gradient(180deg,#060d22 0%,var(--bg) 320px,#02040c 100%);
+  background-color:var(--bg);color:var(--ink);
+  font-family:var(--sans);font-size:14px;
+  -webkit-font-smoothing:antialiased;min-height:100vh;
+}
+
+/* ================= TOP BAR ================= */
+body::before{content:"";display:block;height:4px;background:var(--gradient);box-shadow:0 0 14px rgba(56,189,248,.55),0 0 14px rgba(217,70,239,.45)}
+.topbar{
+  position:sticky;top:0;z-index:200;
+  background:rgba(11,11,13,.94);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--line);
+}
+.topbar-inner{
+  max-width:1500px;margin:0 auto;height:66px;padding:0 28px;
+  display:flex;align-items:center;gap:32px;
+}
+.brand{
+  font-family:var(--serif);font-weight:400;font-size:1.05rem;
+  letter-spacing:.46em;text-transform:uppercase;color:var(--ink);
+  white-space:nowrap;
+}
+.brand em{font-style:normal;color:#e879f9}
+
+.search{
+  flex:1;max-width:330px;border-bottom:1px solid var(--line);
+  padding-bottom:7px;
+}
+.search input{
+  width:100%;background:none;border:none;outline:none;
+  color:var(--ink);font-family:var(--sans);font-size:.78rem;
+  letter-spacing:.04em;
+}
+.search input::placeholder{color:var(--ink-3)}
+
+.top-right{margin-left:auto;display:flex;align-items:center;gap:20px}
+.acct{display:flex;flex-direction:column;gap:3px;padding-right:20px;border-right:1px solid var(--line)}
+.acct .k{font-size:.52rem;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-3)}
+.acct .v{font-size:.76rem;letter-spacing:.04em;font-weight:500}
+.acct .v.gold{color:var(--gold-2)}
+
+.btn{
+  background:none;border:1px solid var(--line-2);color:var(--ink);
+  padding:9px 18px;border-radius:var(--r);
+  font-family:var(--sans);font-size:.62rem;letter-spacing:.2em;
+  text-transform:uppercase;font-weight:500;cursor:pointer;
+  transition:.2s;white-space:nowrap;
+}
+.btn:hover{border-color:var(--gold-line);color:var(--gold-2)}
+.btn-gold{
+  background:var(--gradient-btn);
+  border:none;color:#fff;font-weight:600;
+}
+.btn-gold:hover{filter:brightness(1.06);color:#14110a}
+
+/* ================= SPORTS RAIL ================= */
+.rail-wrap{
+  position:sticky;top:66px;z-index:150;
+  background:var(--surface);border-bottom:1px solid var(--line);
+}
+.rail{
+  max-width:1500px;margin:0 auto;padding:0 20px;
+  display:flex;overflow-x:auto;scrollbar-width:none;
+}
+.rail::-webkit-scrollbar{display:none}
+.rail-item{
+  background:none;border:none;border-bottom:1px solid transparent;
+  color:var(--ink-2);cursor:pointer;white-space:nowrap;
+  padding:16px 18px;font-family:var(--sans);
+  font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;
+  font-weight:500;transition:.2s;
+}
+.rail-item:hover{color:var(--ink)}
+.rail-item.active{color:var(--gold-2);border-bottom-color:var(--gold)}
+
+/* ================= SOCCER LEAGUE BAR ================= */
+.league-bar{display:none;border-bottom:1px solid var(--line);background:var(--bg)}
+.league-bar.show{display:block}
+.league-inner{
+  max-width:1500px;margin:0 auto;padding:12px 20px;
+  display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;
+}
+.league-inner::-webkit-scrollbar{display:none}
+.league{
+  background:none;border:1px solid var(--line);color:var(--ink-2);
+  padding:6px 13px;border-radius:3px;cursor:pointer;white-space:nowrap;
+  font-family:var(--sans);font-size:.56rem;letter-spacing:.18em;
+  text-transform:uppercase;font-weight:500;transition:.2s;
+}
+.league:hover{border-color:var(--line-2);color:var(--ink)}
+.league.active{
+  border-color:var(--gold-line);color:var(--gold-2);
+  background:var(--gold-soft);
+}
+
+/* ================= LAYOUT ================= */
+.wrap{
+  max-width:1500px;margin:0 auto;padding:26px 28px 70px;
+  display:grid;grid-template-columns:1fr 320px;gap:24px;align-items:start;
+}
+.section-head{
+  display:flex;align-items:baseline;gap:16px;
+  padding-bottom:14px;margin-bottom:18px;
+  border-bottom:1px solid var(--line);
+}
+.section-head h1{
+  font-family:var(--serif);font-weight:400;
+  font-size:1.3rem;letter-spacing:.05em;
+}
+.section-head span{
+  font-size:.56rem;letter-spacing:.24em;text-transform:uppercase;
+  color:var(--ink-3);
+}
+
+/* ================= EVENT CARD ================= */
+.event{
+  border:1px solid var(--line);border-radius:var(--r);
+  background:var(--surface);margin-bottom:10px;
+  overflow:hidden;transition:border-color .2s;
+}
+.event:hover{border-color:var(--line-2)}
+
+.ev-head{
+  display:flex;align-items:center;gap:14px;
+  padding:11px 18px;border-bottom:1px solid var(--line);
+}
+.ev-league{
+  font-size:.54rem;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--ink-3);
+}
+.ev-time{font-size:.66rem;color:var(--ink-2);letter-spacing:.06em}
+.live{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:.54rem;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--live);
+}
+.live i{
+  width:4px;height:4px;border-radius:50%;background:var(--live);
+  animation:pulse 1.7s infinite;
+}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+
+.sgp{
+  margin-left:auto;background:none;border:1px solid var(--line);
+  color:var(--ink-3);cursor:pointer;border-radius:3px;
+  padding:5px 10px;font-family:var(--sans);
+  font-size:.52rem;letter-spacing:.22em;text-transform:uppercase;
+  transition:.2s;
+}
+.sgp:hover{border-color:var(--gold-line);color:var(--gold-2)}
+
+.markets-head{display:grid;gap:6px;padding:11px 18px 5px}
+.markets-head.two{grid-template-columns:repeat(2,1fr)}
+.markets-head.three{grid-template-columns:repeat(3,1fr)}
+.markets-head span{
+  font-size:.5rem;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--ink-3);text-align:center;
+}
+
+.team-row{padding:0 18px 11px}
+.team-line{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.crest{
+  width:20px;height:20px;border-radius:2px;flex-shrink:0;
+  display:grid;place-items:center;
+  font-size:.46rem;font-weight:600;letter-spacing:.02em;
+}
+.team-name{font-size:.82rem;font-weight:500;letter-spacing:.01em}
+.team-rec{
+  margin-left:auto;font-size:.6rem;color:var(--ink-3);
+  letter-spacing:.1em;
+}
+
+.odds-row{display:grid;gap:6px}
+.odds-row.two{grid-template-columns:repeat(2,1fr)}
+.odds-row.three{grid-template-columns:repeat(3,1fr)}
+
+.odd{
+  background:var(--surface-2);border:1px solid var(--line);
+  border-radius:3px;padding:9px 4px;cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;gap:2px;
+  font-family:var(--sans);color:var(--ink);transition:.15s;
+}
+.odd:hover{border-color:var(--line-2);background:#191920}
+.odd .l{font-size:.76rem;font-weight:500;letter-spacing:.01em}
+.odd .p{font-size:.56rem;color:var(--ink-3);letter-spacing:.1em}
+.odd.sel{background:var(--gold-soft);border-color:var(--gold-line)}
+.odd.sel .l{color:var(--gold-2)}
+.odd.sel .p{color:var(--gold)}
+
+.x12{padding:0 18px 13px}
+.x12-lbl{
+  font-size:.5rem;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--ink-3);margin-bottom:7px;
+}
+
+.ev-foot{
+  display:flex;align-items:center;gap:16px;
+  padding:9px 18px;border-top:1px solid var(--line);
+  background:rgba(255,255,255,.012);
+}
+.split{display:flex;flex-direction:column;gap:6px;width:200px}
+.split-lbl{
+  font-size:.5rem;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--ink-3);
+}
+.bar{height:2px;background:rgba(255,255,255,.06);display:flex;border-radius:2px;overflow:hidden}
+.bar i{display:block;height:100%}
+.bar .a{background:var(--gold)}
+.bar .b{background:rgba(255,255,255,.2)}
+.allmk{
+  margin-left:auto;background:none;border:none;cursor:pointer;
+  color:var(--ink-3);font-family:var(--sans);
+  font-size:.54rem;letter-spacing:.22em;text-transform:uppercase;
+  transition:.2s;
+}
+.allmk:hover{color:var(--gold-2)}
+
+.empty-state{
+  border:1px solid var(--line);border-radius:var(--r);
+  padding:56px 20px;text-align:center;color:var(--ink-3);
+  font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;
+}
+
+.coachline{display:flex;flex-wrap:wrap;gap:8px 18px;padding:9px 18px;border-bottom:1px solid var(--line);background:var(--gold-soft);font-size:.58rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-2)}
+.coachline b{color:var(--gold-2);font-weight:600}
+.coachline .edge{color:var(--win)}
+.testnotice{max-width:1500px;margin:0 auto;padding:10px 28px 0;font-size:.58rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-3)}
+/* ================= BET SLIP ================= */
+.slip{
+  border:1px solid var(--line);border-radius:var(--r);
+  background:var(--surface);position:sticky;top:132px;overflow:hidden;
+}
+.slip-head{
+  padding:15px 18px;border-bottom:1px solid var(--line);
+  display:flex;align-items:center;justify-content:space-between;
+}
+.slip-head h2{
+  font-family:var(--serif);font-weight:400;
+  font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;
+}
+.slip-count{
+  font-size:.56rem;letter-spacing:.16em;color:var(--gold);
+  border:1px solid var(--gold-line);border-radius:20px;padding:2px 10px;
+}
+.slip-tabs{display:flex;border-bottom:1px solid var(--line)}
+.slip-tab{
+  flex:1;background:none;border:none;border-bottom:1px solid transparent;
+  color:var(--ink-3);cursor:pointer;padding:11px;
+  font-family:var(--sans);font-size:.56rem;letter-spacing:.22em;
+  text-transform:uppercase;font-weight:500;transition:.2s;
+}
+.slip-tab:hover{color:var(--ink-2)}
+.slip-tab.active{color:var(--gold-2);border-bottom-color:var(--gold)}
+
+.slip-body{padding:6px 18px;max-height:320px;overflow-y:auto}
+.slip-body::-webkit-scrollbar{width:4px}
+.slip-body::-webkit-scrollbar-thumb{background:rgba(255,255,255,.1);border-radius:2px}
+
+.slip-empty{
+  padding:34px 6px;text-align:center;color:var(--ink-3);
+  font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;
+  line-height:2;
+}
+
+.pick{padding:12px 0;border-bottom:1px solid var(--line)}
+.pick:last-child{border-bottom:none}
+.pick-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.pick-mk{
+  font-size:.5rem;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--gold);
+}
+.pick-ln{font-size:.78rem;font-weight:500;margin-top:4px;line-height:1.35}
+.pick-ev{font-size:.6rem;color:var(--ink-3);margin-top:3px;letter-spacing:.04em}
+.pick-right{display:flex;align-items:center;gap:8px}
+.pick-pr{font-size:.74rem;font-weight:500;color:var(--win);white-space:nowrap}
+.rm{
+  background:none;border:none;color:var(--ink-3);cursor:pointer;
+  font-size:.9rem;line-height:1;padding:0 2px;transition:.15s;
+}
+.rm:hover{color:var(--live)}
+
+.slip-foot{padding:15px 18px;border-top:1px solid var(--line)}
+.stake-row{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.stake-row label{
+  font-size:.52rem;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--ink-3);
+}
+.stake-input{
+  flex:1;background:var(--surface-2);border:1px solid var(--line);
+  border-radius:3px;padding:9px 12px;color:var(--ink);
+  font-family:var(--sans);font-size:.88rem;font-weight:500;
+  outline:none;width:100%;transition:.2s;
+}
+.stake-input:focus{border-color:var(--gold-line)}
+.quick{display:flex;gap:6px;margin-bottom:14px}
+.quick button{
+  flex:1;background:none;border:1px solid var(--line);
+  color:var(--ink-3);border-radius:3px;padding:6px;
+  font-family:var(--sans);font-size:.58rem;letter-spacing:.12em;
+  cursor:pointer;transition:.2s;
+}
+.quick button:hover{border-color:var(--gold-line);color:var(--gold-2)}
+
+.totals{display:flex;flex-direction:column;gap:8px;margin-bottom:16px}
+.t-row{
+  display:flex;justify-content:space-between;
+  font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--ink-3);
+}
+.t-row b{color:var(--ink);font-size:.76rem;letter-spacing:.04em;font-weight:500}
+.t-row.payout b{color:var(--win);font-size:.92rem}
+
+.place{
+  width:100%;padding:14px;border:none;border-radius:3px;cursor:pointer;
+  background:var(--gradient-btn);
+  color:#fff;font-family:var(--sans);font-size:.64rem;
+  letter-spacing:.26em;text-transform:uppercase;font-weight:600;
+  transition:.2s;
+}
+.place:hover{filter:brightness(1.06)}
+.place:disabled{
+  background:none;border:1px solid var(--line);color:var(--ink-3);
+  cursor:not-allowed;filter:none;
+}
+.fine{
+  margin-top:11px;text-align:center;font-size:.5rem;
+  letter-spacing:.14em;color:#4a4a53;text-transform:uppercase;
+}
+
+/* ================= TOAST ================= */
+.toast{
+  position:fixed;left:50%;bottom:30px;z-index:999;
+  transform:translateX(-50%) translateY(12px);
+  background:var(--surface-2);border:1px solid var(--gold-line);
+  color:var(--gold-2);border-radius:3px;padding:11px 26px;
+  font-size:.56rem;letter-spacing:.24em;text-transform:uppercase;
+  opacity:0;pointer-events:none;transition:.25s;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* ================= RESPONSIVE ================= */
+@media(max-width:1140px){
+  .wrap{grid-template-columns:1fr}
+  .slip{position:static}
+  .search{display:none}
+}
+@media(max-width:780px){
+  .topbar-inner{height:auto;padding:12px 16px;flex-wrap:wrap;gap:14px}
+  .rail-wrap{position:static}
+  .wrap{padding:16px}
+  .acct{padding-right:14px}
+  .ev-foot{flex-wrap:wrap}
+  .split{width:100%}
+}
+</style>
+</head>
+<body>
+
+<!-- ================= TOP BAR ================= -->
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">Coach<em>.</em></div>
+
+    <div class="search">
+      <input type="text" placeholder="Search events, teams, leagues">
+    </div>
+
+    <div class="top-right">
+      <div class="acct">
+        <span class="k">Mode</span>
+        <span class="v">Paper · Test</span>
+      </div>
+      <div class="acct">
+        <span class="k">Paper Balance</span>
+        <span class="v gold">$1,284.50</span>
+      </div>
+      <button class="btn">Deposit</button>
+      <button class="btn btn-gold">Account</button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= SPORTS RAIL ================= -->
+<div class="rail-wrap">
+  <div class="rail" id="rail">
+    <button class="rail-item active" data-sport="SOCCER">Soccer</button>
+    <button class="rail-item" data-sport="NBA">NBA</button>
+    <button class="rail-item" data-sport="NCAAB">College Basketball</button>
+    <button class="rail-item" data-sport="MLB">MLB</button>
+    <button class="rail-item" data-sport="NCAA_BB">College Baseball</button>
+    <button class="rail-item" data-sport="NFL">NFL</button>
+    <button class="rail-item" data-sport="NCAAF">College Football</button>
+    <button class="rail-item" data-sport="NHL">NHL</button>
+    <button class="rail-item" data-sport="NCAA_HK">College Hockey</button>
+  </div>
+</div>
+
+<!-- ================= SOCCER LEAGUE BAR ================= -->
+<div class="league-bar show" id="leagueBar">
+  <div class="league-inner" id="leagueInner"></div>
+</div>
+
+<!-- ================= MAIN ================= -->
+<div class="testnotice">Test app · Paper mode — tap any odds to build a slip · No real book connected · All model outputs are estimates, never guarantees · est.</div>
+<div class="wrap">
+  <main>
+    <div class="section-head">
+      <h1 id="secTitle">Soccer</h1>
+      <span id="secCount"></span>
+    </div>
+    <div id="events"></div>
+  </main>
+
+  <!-- BET SLIP -->
+  <aside class="slip">
+    <div class="slip-head">
+      <h2>Bet Slip</h2>
+      <span class="slip-count" id="slipCount">0</span>
+    </div>
+
+    <div class="slip-tabs">
+      <button class="slip-tab active" data-tab="parlay">Parlay</button>
+      <button class="slip-tab" data-tab="singles">Singles</button>
+    </div>
+
+    <div class="slip-body" id="slipBody"></div>
+
+    <div class="slip-foot" id="slipFoot" style="display:none">
+      <div class="stake-row">
+        <label>Stake</label>
+        <input class="stake-input" id="stake" type="number" min="1" step="1" value="25">
+      </div>
+      <div class="quick">
+        <button data-amt="10">10</button>
+        <button data-amt="25">25</button>
+        <button data-amt="50">50</button>
+        <button data-amt="100">100</button>
+      </div>
+      <div class="totals">
+        <div class="t-row"><span>Total odds</span><b id="totalOdds">0.00</b></div>
+        <div class="t-row payout"><span>Potential return</span><b id="payout">$0.00</b></div>
+      </div>
+      <button class="place" id="placeBtn">Place Bet</button>
+      <div class="fine">21+ · Gamble responsibly · 1-800-GAMBLER</div>
+    </div>
+  </aside>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============================================================
+   SOCCER — GLOBAL LEAGUES
+   ============================================================ */
+const SOCCER_LEAGUES = [
+  {id:'ALL',  name:'Worldwide'},
+  {id:'EPL',  name:'Premier League'},
+  {id:'ESP',  name:'LaLiga'},
+  {id:'ITA',  name:'Serie A'},
+  {id:'GER',  name:'Bundesliga'},
+  {id:'FRA',  name:'Ligue 1'},
+  {id:'UCL',  name:'Champions League'},
+  {id:'MLS',  name:'MLS'},
+  {id:'MEX',  name:'Liga MX'},
+  {id:'NED',  name:'Eredivisie'},
+  {id:'BRA',  name:'Brasileirão'}
+];
+
+const SOCCER = [
+  {lg:'EPL', time:'Sun · 11:30 AM ET',
+   home:{n:'Manchester City', r:'1st', a:'MCI', c:'#3C7FB1'},
+   away:{n:'Liverpool',       r:'2nd', a:'LIV', c:'#B3122B'},
+   hcp:{h:'-0.5', hp:-130, a:'+0.5', ap:+110},
+   x12:{h:-105, d:+265, a:+250},
+   tot:{line:'2.5', o:-120, u:+100}, pct:58},
+
+  {lg:'EPL', time:'Sun · 2:00 PM ET',
+   home:{n:'Arsenal', r:'3rd', a:'ARS', c:'#9E1B32'},
+   away:{n:'Chelsea', r:'6th', a:'CHE', c:'#1B4F9C'},
+   hcp:{h:'-1.0', hp:+105, a:'+1.0', ap:-125},
+   x12:{h:-140, d:+300, a:+380},
+   tot:{line:'3.0', o:-105, u:-115}, pct:64},
+
+  {lg:'ESP', time:'Sun · 3:00 PM ET',
+   home:{n:'Real Madrid', r:'1st', a:'RMA', c:'#5A5A62'},
+   away:{n:'Barcelona',   r:'3rd', a:'BAR', c:'#8B1E3F'},
+   hcp:{h:'-0.5', hp:-115, a:'+0.5', ap:-105},
+   x12:{h:-105, d:+270, a:+245},
+   tot:{line:'2.5', o:-115, u:-105}, pct:55},
+
+  {lg:'ESP', time:'Sun · 12:30 PM ET',
+   home:{n:'Atlético Madrid', r:'4th', a:'ATM', c:'#9E1B32'},
+   away:{n:'Sevilla',         r:'11th', a:'SEV', c:'#8E1B2F'},
+   hcp:{h:'-1.0', hp:-105, a:'+1.0', ap:-115},
+   x12:{h:-155, d:+290, a:+420},
+   tot:{line:'2.0', o:-120, u:+100}, pct:71},
+
+  {lg:'ITA', time:'Sat · 2:45 PM ET',
+   home:{n:'Inter Milan', r:'1st', a:'INT', c:'#1B3A6B'},
+   away:{n:'Juventus',    r:'2nd', a:'JUV', c:'#1A1A1A'},
+   hcp:{h:'-0.5', hp:-120, a:'+0.5', ap:+100},
+   x12:{h:-110, d:+250, a:+290},
+   tot:{line:'2.5', o:+105, u:-125}, pct:53},
+
+  {lg:'GER', time:'Sat · 12:30 PM ET',
+   home:{n:'Bayern Munich', r:'1st', a:'BAY', c:'#A6122B'},
+   away:{n:'Dortmund',      r:'5th', a:'BVB', c:'#C7A008', tc:'#1A1A1A'},
+   hcp:{h:'-1.5', hp:-105, a:'+1.5', ap:-115},
+   x12:{h:-210, d:+380, a:+520},
+   tot:{line:'3.5', o:-110, u:-110}, pct:78},
+
+  {lg:'FRA', time:'Sun · 2:45 PM ET',
+   home:{n:'Paris Saint-Germain', r:'1st', a:'PSG', c:'#123A6B'},
+   away:{n:'Marseille',           r:'6th', a:'OM',  c:'#1B7E96'},
+   hcp:{h:'-1.5', hp:-115, a:'+1.5', ap:-105},
+   x12:{h:-230, d:+390, a:+600},
+   tot:{line:'3.0', o:-115, u:-105}, pct:74},
+
+  {lg:'UCL', time:'Tue · 3:00 PM ET',
+   home:{n:'Real Madrid',     r:'Group A', a:'RMA', c:'#5A5A62'},
+   away:{n:'Manchester City', r:'Group G', a:'MCI', c:'#3C7FB1'},
+   hcp:{h:'+0.5', hp:-125, a:'-0.5', ap:+105},
+   x12:{h:+185, d:+265, a:+135},
+   tot:{line:'3.0', o:-105, u:-115}, pct:47},
+
+  {lg:'MLS', time:'Sat · 8:00 PM ET',
+   home:{n:'LAFC',             r:'West 2nd', a:'LAF', c:'#1A1A1A'},
+   away:{n:'Seattle Sounders', r:'West 4th', a:'SEA', c:'#1E6B3C'},
+   hcp:{h:'-0.5', hp:-110, a:'+0.5', ap:-110},
+   x12:{h:-105, d:+245, a:+290},
+   tot:{line:'2.5', o:-120, u:+100}, pct:61},
+
+  {lg:'MEX', time:'Sat · 9:00 PM ET',
+   home:{n:'Club América', r:'1st', a:'AME', c:'#C7A008', tc:'#1A1A1A'},
+   away:{n:'Guadalajara',  r:'5th', a:'CHI', c:'#9E1B32'},
+   hcp:{h:'-0.5', hp:-105, a:'+0.5', ap:-115},
+   x12:{h:-130, d:+250, a:+340},
+   tot:{line:'2.5', o:-110, u:-110}, pct:63},
+
+  {lg:'NED', time:'Sun · 10:30 AM ET',
+   home:{n:'Ajax', r:'2nd', a:'AJA', c:'#9E1B32'},
+   away:{n:'PSV',  r:'1st', a:'PSV', c:'#8E1B2F'},
+   hcp:{h:'+0.5', hp:-105, a:'-0.5', ap:-115},
+   x12:{h:+195, d:+270, a:+125},
+   tot:{line:'3.0', o:-110, u:-110}, pct:42},
+
+  {lg:'BRA', time:'Sun · 4:00 PM ET',
+   home:{n:'Flamengo',  r:'1st', a:'FLA', c:'#9E1B32'},
+   away:{n:'Palmeiras', r:'2nd', a:'PAL', c:'#1E6B3C'},
+   hcp:{h:'-0.5', hp:-115, a:'+0.5', ap:-105},
+   x12:{h:-115, d:+240, a:+300},
+   tot:{line:'2.5', o:+105, u:-125}, pct:56}
+];
+
+/* ============================================================
+   OTHER SPORTS
+   ============================================================ */
+const DATA = {
+  NBA:[
+    {league:'NBA', time:'Tonight · 7:30 PM ET', spreadLbl:'Spread', mlLbl:'Moneyline', totLbl:'Total', line:'224.5',
+     teams:[
+       {name:'Los Angeles Lakers', rec:'15-12', abbr:'LAL', color:'#5A3A8B', spread:'+4.5', sp:-110, ml:'+160', total:'o224.5', tot:-110},
+       {name:'Boston Celtics',     rec:'21-6',  abbr:'BOS', color:'#1E6B44', spread:'-4.5', sp:-110, ml:'-190', total:'u224.5', tot:-110}
+     ], pct:72},
+    {league:'NBA', time:'Tonight · 10:00 PM ET', spreadLbl:'Spread', mlLbl:'Moneyline', totLbl:'Total', line:'228.5',
+     teams:[
+       {name:'Golden State Warriors', rec:'14-13', abbr:'GSW', color:'#2B4A7A', spread:'+2.5', sp:-105, ml:'+120', total:'o228.5', tot:-110},
+       {name:'Phoenix Suns',          rec:'17-10', abbr:'PHX', color:'#4A2A5A', spread:'-2.5', sp:-115, ml:'-140', total:'u228.5', tot:-110}
+     ], pct:58},
+    {league:'NBA', time:'LIVE · Q3 2:14', live:true, spreadLbl:'Spread', mlLbl:'Moneyline', totLbl:'Total', line:'216.5',
+     teams:[
+       {name:'Milwaukee Bucks',   rec:'19-8', abbr:'MIL', color:'#1E5B45', spread:'-6.5', sp:-110, ml:'-260', total:'o216.5', tot:-110},
+       {name:'New York Knicks',   rec:'16-11', abbr:'NYK', color:'#1D4E89', spread:'+6.5', sp:-110, ml:'+215', total:'u216.5', tot:-110}
+     ], pct:66}
+  ],
+
+  NCAAB:[
+    {league:'NCAAB', time:'Sat · 6:30 PM ET', spreadLbl:'Spread', mlLbl:'Moneyline', totLbl:'Total', line:'148.5',
+     teams:[
+       {name:'Duke Blue Devils',       rec:'11-2', abbr:'DUKE', color:'#1B3A6B', spread:'+2.5', sp:-110, ml:'+115', total:'o148.5', tot:-110},
+       {name:'North Carolina Tar Heels', rec:'12-3', abbr:'UNC', color:'#4A7FA8', spread:'-2.5', sp:-110, ml:'-135', total:'u148.5', tot:-110}
+     ], pct:54},
+    {league:'NCAAB', time:'Sat · 9:00 PM ET', spreadLbl:'Spread', mlLbl:'Moneyline', totLbl:'Total', line:'152.5',
+     teams:[
+       {name:'Kentucky Wildcats', rec:'13-1', abbr:'UK',  color:'#1B4A7A', spread:'-4.5', sp:-110, ml:'-190', total:'o152.5', tot:-110},
+       {name:'Kansas Jayhawks',   rec:'10-4', abbr:'KU',  color:'#8B1E3F', spread:'+4.5', sp:-110, ml:'+160', total:'u152.5', tot:-110}
+     ], pct:69}
+  ],
+
+  MLB:[
+    {league:'MLB', time:'Tonight · 8:10 PM ET', spreadLbl:'Run Line', mlLbl:'Moneyline', totLbl:'Total', line:'8.5',
+     teams:[
+       {name:'New York Yankees', rec:'82-60', abbr:'NYY', color:'#1B3A5A', spread:'-1.5', sp:+145, ml:'-135', total:'o8.5', tot:-110},
+       {name:'Houston Astros',   rec:'78-64', abbr:'HOU', color:'#B35A1E', spread:'+1.5', sp:-170, ml:'+115', total:'u8.5', tot:-110}
+     ], pct:49},
+    {league:'MLB', time:'Tomorrow · 7:20 PM ET', spreadLbl:'Run Line', mlLbl:'Moneyline', totLbl:'Total', line:'9.0',
+     teams:[
+       {name:'LA Dodgers',     rec:'88-54', abbr:'LAD', color:'#1D4E89', spread:'-1.5', sp:+120, ml:'-150', total:'o9.0', tot:-110},
+       {name:'Atlanta Braves', rec:'80-62', abbr:'ATL', color:'#8B1E3F', spread:'+1.5', sp:-140, ml:'+125', total:'u9.0', tot:-110}
+     ], pct:62}
+  ],
+
+  NCAA_BB:[
+    {league:'NCAA Baseball', time:'Sat · 1:00 PM ET', spreadLbl:'Run Line', mlLbl:'Moneyline', totLbl:'Total', line:'10.5',
+     teams:[
+       {name:'LSU Tigers',       rec:'38-12', abbr:'LSU', color:'#4A2A6B', spread:'-1.5', sp:+130, ml:'-165', total:'o10.5', tot:-110},
+       {name:'Vanderbilt',       rec:'35-15', abbr:'VAN', color:'#1A1A1A', spread:'+1.5', sp:-150, ml:'+140', total:'u10.5', tot:-110}
+     ], pct:64},
+    {league:'NCAA Baseball', time:'Sat · 7:30 PM ET', spreadLbl:'Run Line', mlLbl:'Moneyline', totLbl:'Total', line:'9.5',
+     teams:[
+       {name:'Texas Longhorns',  rec:'36-14', abbr:'TEX', color:'#A65A1E', spread:'+1.5', sp:-160, ml:'+130', total:'o9.5', tot:-110},
+       {name:'Florida Gators',   rec:'33-17', abbr:'FLA', color:'#1E5B45', spread:'-1.5', sp:+140, ml:'-155', total:'u9.5', tot:-110}
+     ], pct:57}
+  ],
+
+  NFL:[
+    {league:'NFL', time:'Sun · 4:25 PM ET', spreadLbl:'Spread', mlLbl:'Moneyline', totLbl:'Total', line:'48.5',
+     teams:[
+       {name:'Kansas City Chiefs', rec:'11-2', abbr:'KC',  color:'#8B1E3F', spread:'-3.5', sp:-110, ml:'-175', total:'o48.5', tot:-110},
+       {name:'Buffalo Bills',      rec:'10-3', abbr:'BUF', color:'#1B4A7A', spread:'+3.5', sp:-110, ml:'+150', total:'u48.5', tot:-110}
+     ], pct:68},
+    {league:'NFL', time:'Sun · 8:20 PM ET', spreadLbl:'Spread', mlLbl:'Moneyline', totLbl:'Total', line:'44.5',
+     teams:[
+       {name:'San Francisco 49ers', rec:'9-4', abbr:'SF',  color:'#8B1E3F', spread:'-2.5', sp:-115, ml:'-135', total:'o44.5', tot:-110},
+       {name:'Dallas Cowboys',      rec:'8-5', abbr:'DAL', color:'#1B3A5A', spread:'+2.5', sp:-105, ml:'+115', total:'u44.5', tot:-110}
+     ], pct:54},
+    {league:'NFL', time:'LIVE · Q3 4:12', live:true, spreadLbl:'Spread', mlLbl:'Moneyline', totLbl:'Total', line:'41.5',
+     teams:[
+       {name:'Philadelphia Eagles', rec:'12-2', abbr:'PHI', color:'#1E5B45', spread:'-7.5', sp:-110, ml:'-320', total:'o41.5', tot:-110},
+       {name:'New York Giants',     rec:'3-11', abbr:'NYG', color:'#1B3A5A', spread:'+7.5', sp:-110, ml:'+265', total:'u41.5', tot:-110}
+     ], pct:81}
+  ],
+
+  NCAAF:[
+    {league:'NCAA Football', time:'Sat · 3:30 PM ET', spreadLbl:'Spread', mlLbl:'Moneyline', totLbl:'Total', line:'54.5',
+     teams:[
+       {name:'Alabama Crimson Tide', rec:'11-1', abbr:'BAMA', color:'#8B1E3F', spread:'-6.5', sp:-110, ml:'-240', total:'o54.5', tot:-110},
+       {name:'Georgia Bulldogs',     rec:'10-2', abbr:'UGA',  color:'#8B1E3F', spread:'+6.5', sp:-110, ml:'+195', total:'u54.5', tot:-110}
+     ], pct:59},
+    {league:'NCAA Football', time:'Sat · 12:00 PM ET', spreadLbl:'Spread', mlLbl:'Moneyline', totLbl:'Total', line:'46.5',
+     teams:[
+       {name:'Ohio State Buckeyes', rec:'11-1', abbr:'OSU', color:'#8B1E3F', spread:'-3.5', sp:-110, ml:'-165', total:'o46.5', tot:-110},
+       {name:'Michigan Wolverines', rec:'10-2', abbr:'MICH', color:'#1B3A5A', spread:'+3.5', sp:-110, ml:'+140', total:'u46.5', tot:-110}
+     ], pct:52}
+  ],
+
+  NHL:[
+    {league:'NHL', time:'Tonight · 7:00 PM ET', spreadLbl:'Puck Line', mlLbl:'Moneyline', totLbl:'Total', line:'6.5',
+     teams:[
+       {name:'Toronto Maple Leafs', rec:'20-8-3',  abbr:'TOR', color:'#1B3A5A', spread:'-1.5', sp:+175, ml:'-155', total:'o6.5', tot:-110},
+       {name:'Montreal Canadiens',  rec:'12-15-4', abbr:'MTL', color:'#8B1E3F', spread:'+1.5', sp:-210, ml:'+135', total:'u6.5', tot:-110}
+     ], pct:63},
+    {league:'NHL', time:'Tonight · 8:00 PM ET', spreadLbl:'Puck Line', mlLbl:'Moneyline', totLbl:'Total', line:'5.5',
+     teams:[
+       {name:'New York Rangers', rec:'21-8-2',  abbr:'NYR', color:'#1B4A7A', spread:'-1.5', sp:+150, ml:'-175', total:'o5.5', tot:+105},
+       {name:'Boston Bruins',    rec:'18-9-4',  abbr:'BOS', color:'#B3A01E', tc:'#1A1A1A', spread:'+1.5', sp:-175, ml:'+150', total:'u5.5', tot:-125}
+     ], pct:66}
+  ],
+
+  NCAA_HK:[
+    {league:'NCAA Hockey', time:'Fri · 8:00 PM ET', spreadLbl:'Puck Line', mlLbl:'Moneyline', totLbl:'Total', line:'6.0',
+     teams:[
+       {name:'Denver Pioneers',  rec:'18-5-2', abbr:'DEN', color:'#8B1E3F', spread:'-1.5', sp:+160, ml:'-145', total:'o6.0', tot:-110},
+       {name:'Minnesota Golden Gophers', rec:'16-7-3', abbr:'MIN', color:'#8B1E3F', spread:'+1.5', sp:-190, ml:'+125', total:'u6.0', tot:-110}
+     ], pct:58},
+    {league:'NCAA Hockey', time:'Sat · 6:00 PM ET', spreadLbl:'Puck Line', mlLbl:'Moneyline', totLbl:'Total', line:'5.5',
+     teams:[
+       {name:'Boston College Eagles', rec:'19-4-2', abbr:'BC',  color:'#8B1E3F', spread:'-1.5', sp:+140, ml:'-165', total:'o5.5', tot:-110},
+       {name:'Boston University',    rec:'17-6-3', abbr:'BU',  color:'#8B1E3F', spread:'+1.5', sp:-165, ml:'+140', total:'u5.5', tot:-110}
+     ], pct:61}
+  ]
+};
+
+const TITLES = {
+  SOCCER:'Soccer', NBA:'NBA', NCAAB:'College Basketball',
+  MLB:'MLB', NCAA_BB:'College Baseball', NFL:'NFL',
+  NCAAF:'College Football', NHL:'NHL', NCAA_HK:'College Hockey'
+};
+
+/* ============================================================
+   STATE
+   ============================================================ */
+let sport        = 'SOCCER';
+let leagueFilter = 'ALL';
+let picks        = [];
+let slipTab      = 'parlay';
+
+/* ============================================================
+   HELPERS
+   ============================================================ */
+const imp = a => a>0 ? 100/(a+100) : Math.abs(a)/(Math.abs(a)+100);
+const coachSoccer = ev => { const s = imp(ev.x12.h)+imp(ev.x12.d)+imp(ev.x12.a); const ph = imp(ev.x12.h)/s, pd = imp(ev.x12.d)/s; const pick = ph>=.42 ? ev.home.n : (imp(ev.x12.a)/s>=.42 ? ev.away.n : 'Draw watch'); return `<div class="coachline"><span><b>Coach model · est.</b></span><span>${ev.home.a} ${(ph*100).toFixed(0)}% · Draw ${(pd*100).toFixed(0)}%</span><span class="edge">Lean: ${pick}</span><span>Proj. goals ${(parseFloat(ev.tot.line)+((ev.pct-50)/100)).toFixed(1)}</span><span>Kelly: paper only</span></div>` };
+const coachStd = ev => { const p0 = imp(parseInt(ev.teams[0].ml)), p1 = imp(parseInt(ev.teams[1].ml)); const s=p0+p1; const fav = p0>=p1 ? ev.teams[0] : ev.teams[1]; return `<div class="coachline"><span><b>Coach model · est.</b></span><span>Win chance: ${fav.name} ${Math.round(Math.max(p0,p1)/s*100)}%</span><span class="edge">Lean: ${fav.abbr} ML</span><span>Proj. total ${ev.line}</span><span>Kelly: paper only</span></div>` };
+const toDecimal = a => a > 0 ? (a/100) + 1 : (100/Math.abs(a)) + 1;
+const priceTxt  = p => p > 0 ? '+' + p : '' + p;
+const money     = n => '$' + n.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+
+/* ============================================================
+   RENDER — SOCCER EVENT
+   ============================================================ */
+function renderSoccer(ev, i){
+  const lg = SOCCER_LEAGUES.find(x => x.id === ev.lg) || {name: ev.lg};
+  const tc = t => t.tc || '#fff';
+
+  const odd = (id, market, line, price, label, sub) => `
+    <button class="odd" data-pick
+            data-id="${id}"
+            data-ev="${ev.home.n} vs ${ev.away.n}"
+            data-mk="${market}"
+            data-ln="${line}"
+            data-pr="${price}">
+      <span class="l">${label}</span>
+      <span class="p">${sub}</span>
+    </button>`;
+
+  return `
+  <div class="event">
+    <div class="ev-head">
+      <span class="ev-league">${lg.name}</span>
+      <span class="ev-time">${ev.time}</span>
+      ${ev.live ? '<span class="live"><i></i>Live</span>' : ''}
+      <button class="sgp">SGP</button>
+    </div>
+    ${coachSoccer(ev)}
+    <div class="markets-head two">
+      <span>Handicap</span>
+      <span>Total Goals ${ev.tot.line}</span>
+    </div>
+
+    <div class="team-row">
+      <div class="team-line">
+        <span class="crest" style="background:${ev.home.c};color:${tc(ev.home)}">${ev.home.a}</span>
+        <span class="team-name">${ev.home.n}</span>
+        <span class="team-rec">${ev.home.r}</span>
+      </div>
+      <div class="odds-row two">
+        ${odd(`S${i}-hh`,'Handicap', `${ev.home.a} ${ev.hcp.h}`, ev.hcp.hp, ev.hcp.h, priceTxt(ev.hcp.hp))}
+        ${odd(`S${i}-to`,'Total Goals', `Over ${ev.tot.line}`, ev.tot.o, 'Over ' + ev.tot.line, priceTxt(ev.tot.o))}
+      </div>
+    </div>
+
+    <div class="team-row">
+      <div class="team-line">
+        <span class="crest" style="background:${ev.away.c};color:${tc(ev.away)}">${ev.away.a}</span>
+        <span class="team-name">${ev.away.n}</span>
+        <span class="team-rec">${ev.away.r}</span>
+      </div>
+      <div class="odds-row two">
+        ${odd(`S${i}-ah`,'Handicap', `${ev.away.a} ${ev.hcp.a}`, ev.hcp.ap, ev.hcp.a, priceTxt(ev.hcp.ap))}
+        ${odd(`S${i}-tu`,'Total Goals', `Under ${ev.tot.line}`, ev.tot.u, 'Under ' + ev.tot.line, priceTxt(ev.tot.u))}
+      </div>
+    </div>
+
+    <div class="x12">
+      <div class="x12-lbl">Match Result</div>
+      <div class="odds-row three">
+        ${odd(`S${i}-1`,'Match Result', ev.home.n, ev.x12.h, ev.home.a, priceTxt(ev.x12.h))}
+        ${odd(`S${i}-x`,'Match Result', 'Draw', ev.x12.d, 'Draw', priceTxt(ev.x12.d))}
+        ${odd(`S${i}-2`,'Match Result', ev.away.n, ev.x12.a, ev.away.a, priceTxt(ev.x12.a))}
+      </div>
+    </div>
+
+    <div class="ev-foot">
+      <div class="split">
+        <span class="split-lbl">Betting split</span>
+        <div class="bar">
+          <i class="a" style="width:${ev.pct}%"></i>
+          <i class="b" style="width:${100-ev.pct}%"></i>
+        </div>
+      </div>
+      <button class="allmk">All markets →</button>
+    </div>
+  </div>`;
+}
+
+/* ============================================================
+   RENDER — STANDARD EVENT
+   ============================================================ */
+function renderStandard(ev, i){
+  const rows = ev.teams.map((t, ti) => {
+    const base = `${sport}-${i}-${ti}`;
+    const odd = (suffix, market, line, price, label, sub) => `
+      <button class="odd" data-pick
+              data-id="${base}-${suffix}"
+              data-ev="${ev.teams[0].name} @ ${ev.teams[1].name}"
+              data-mk="${market}"
+              data-ln="${line}"
+              data-pr="${price}">
+        <span class="l">${label}</span>
+        <span class="p">${sub}</span>
+      </button>`;
+
+    return `
+    <div class="team-row">
+      <div class="team-line">
+        <span class="crest" style="background:${t.color};color:${t.tc || '#fff'}">${t.abbr}</span>
+        <span class="team-name">${t.name}</span>
+        <span class="team-rec">${t.rec}</span>
+      </div>
+      <div class="odds-row three">
+        ${odd('sp', ev.spreadLbl, `${t.abbr} ${t.spread}`, t.sp, t.spread, priceTxt(t.sp))}
+        ${odd('ml', ev.mlLbl,     t.name,           t.ml, priceTxt(t.ml), 'ML')}
+        ${odd('tt', ev.totLbl,    t.total,          t.tot, t.total, priceTxt(t.tot))}
+      </div>
+    </div>`;
+  }).join('');
+
+  return `
+  <div class="event">
+    <div class="ev-head">
+      <span class="ev-league">${ev.league}</span>
+      <span class="ev-time">${ev.time}</span>
+      ${ev.live ? '<span class="live"><i></i>Live</span>' : ''}
+      <button class="sgp">SGP</button>
+    </div>
+    ${coachStd(ev)}
+    <div class="markets-head three">
+      <span>${ev.spreadLbl}</span>
+      <span>${ev.mlLbl}</span>
+      <span>${ev.totLbl} ${ev.line}</span>
+    </div>
+
+    ${rows}
+
+    <div class="ev-foot">
+      <div class="split">
+        <span class="split-lbl">Betting split</span>
+        <div class="bar">
+          <i class="a" style="width:${ev.pct}%"></i>
+          <i class="b" style="width:${100-ev.pct}%"></i>
+        </div>
+      </div>
+      <button class="allmk">All markets →</button>
+    </div>
+  </div>`;
+}
+
+/* ============================================================
+   RENDER — MAIN
+   ============================================================ */
+function renderLeagueBar(){
+  document.getElementById('leagueInner').innerHTML = SOCCER_LEAGUES.map(l => `
+    <button class="league${l.id === leagueFilter ? ' active' : ''}" data-lg="${l.id}">${l.name}</button>
+  `).join('');
+}
+
+function render(){
+  const wrap = document.getElementById('events');
+  const bar  = document.getElementById('leagueBar');
+  let html = '';
+
+  if(sport === 'SOCCER'){
+    bar.classList.add('show');
+    const list = SOCCER
+      .map((e, i) => ({e, i}))
+      .filter(x => leagueFilter === 'ALL' || x.e.lg === leagueFilter);
+    html = list.length
+      ? list.map(x => renderSoccer(x.e, x.i)).join('')
+      : '<div class="empty-state">No events in this league</div>';
+    document.getElementById('secCount').textContent =
+      list.length + (list.length === 1 ? ' event' : ' events');
+  } else {
+    bar.classList.remove('show');
+    const list = DATA[sport] || [];
+    html = list.length
+      ? list.map((e, i) => renderStandard(e, i)).join('')
+      : '<div class="empty-state">No events available</div>';
+    document.getElementById('secCount').textContent =
+      list.length + (list.length === 1 ? ' event' : ' events');
+  }
+
+  document.getElementById('secTitle').textContent = TITLES[sport] || sport;
+  wrap.innerHTML = html;
+  syncButtons();
+}
+
+/* ============================================================
+   PICK HANDLING
+   ============================================================ */
+document.getElementById('events').addEventListener('click', e => {
+  const btn = e.target.closest('[data-pick]');
+  if(!btn) return;
+
+  const id = btn.dataset.id;
+  const idx = picks.findIndex(p => p.id === id);
+
+  if(idx > -1){
+    picks.splice(idx, 1);
+    toast('Pick removed');
+  } else {
+    picks.push({
+      id,
+      ev:     btn.dataset.ev,
+      market: btn.dataset.mk,
+      line:   btn.dataset.ln,
+      price:  +btn.dataset.pr,
+      dec:    toDecimal(+btn.dataset.pr)
+    });
+    toast('Added to slip');
+  }
+
+  syncButtons();
+  updateSlip();
+});
+
+function syncButtons(){
+  document.querySelectorAll('[data-pick]').forEach(b => {
+    b.classList.toggle('sel', picks.some(p => p.id === b.dataset.id));
+  });
+}
+
+/* ============================================================
+   SLIP
+   ============================================================ */
+function updateSlip(){
+  const body  = document.getElementById('slipBody');
+  const foot  = document.getElementById('slipFoot');
+  const count = document.getElementById('slipCount');
+  const place = document.getElementById('placeBtn');
+
+  count.textContent = picks.length;
+
+  if(picks.length === 0){
+    body.innerHTML = '<div class="slip-empty">Your slip is empty<br>Tap any odds to begin</div>';
+    foot.style.display = 'none';
+    return;
+  }
+
+  body.innerHTML = picks.map(p => `
+    <div class="pick">
+      <div class="pick-top">
+        <div>
+          <div class="pick-mk">${p.market}</div>
+          <div class="pick-ln">${p.line}</div>
+          <div class="pick-ev">${p.ev}</div>
+        </div>
+        <div class="pick-right">
+          <span class="pick-pr">${priceTxt(p.price)}</span>
+          <button class="rm" data-rm="${p.id}">×</button>
+        </div>
+      </div>
+    </div>`).join('');
+
+  foot.style.display = 'block';
+
+  const combined = picks.reduce((a, p) => a * p.dec, 1);
+  document.getElementById('totalOdds').textContent = combined.toFixed(2);
+
+  const stake = parseFloat(document.getElementById('stake').value) || 0;
+  const payout = slipTab === 'parlay'
+    ? stake * combined
+    : picks.reduce((s, p) => s + stake * p.dec, 0);
+
+  document.getElementById('payout').textContent = money(payout);
+  place.disabled = stake <= 0;
+  place.textContent = slipTab === 'parlay'
+    ? `Place Parlay · ${money(stake)}`
+    : `Place ${picks.length} Bet${picks.length > 1 ? 's' : ''} · ${money(stake * picks.length)}`;
+}
+
+document.getElementById('slipBody').addEventListener('click', e => {
+  const rm = e.target.closest('[data-rm]');
+  if(!rm) return;
+  picks = picks.filter(p => p.id !== rm.dataset.rm);
+  syncButtons();
+  updateSlip();
+  toast('Pick removed');
+});
+
+document.getElementById('stake').addEventListener('input', updateSlip);
+
+document.querySelectorAll('.quick button').forEach(b => {
+  b.addEventListener('click', () => {
+    document.getElementById('stake').value = b.dataset.amt;
+    updateSlip();
+  });
+});
+
+document.querySelectorAll('.slip-tab').forEach(t => {
+  t.addEventListener('click', () => {
+    document.querySelectorAll('.slip-tab').forEach(x => x.classList.remove('active'));
+    t.classList.add('active');
+    slipTab = t.dataset.tab;
+    updateSlip();
+  });
+});
+
+/* ============================================================
+   NAV
+   ============================================================ */
+document.getElementById('rail').addEventListener('click', e => {
+  const btn = e.target.closest('.rail-item');
+  if(!btn) return;
+  document.querySelectorAll('.rail-item').forEach(x => x.classList.remove('active'));
+  btn.classList.add('active');
+  sport = btn.dataset.sport;
+  if(sport !== 'SOCCER') leagueFilter = 'ALL';
+  render();
+});
+
+document.getElementById('leagueInner').addEventListener('click', e => {
+  const btn = e.target.closest('.league');
+  if(!btn) return;
+  leagueFilter = btn.dataset.lg;
+  renderLeagueBar();
+  render();
+});
+
+/* ============================================================
+   ACTIONS
+   ============================================================ */
+document.getElementById('placeBtn').addEventListener('click', () => {
+  if(!picks.length) return;
+  const stake = parseFloat(document.getElementById('stake').value) || 0;
+  alert(
+    'COACH — PAPER BET RECORDED\n\n' +
+    'Type:  ' + slipTab.toUpperCase() + '\n' +
+    'Picks: ' + picks.length + '\n' +
+    'Odds:  ' + document.getElementById('totalOdds').textContent + '\n' +
+    'Stake: ' + money(stake) + '\n' +
+    'Return:' + document.getElementById('payout').textContent + '\n\n' +
+    'COACH paper mode — no real money moved, no book connected. This pick is written to the test audit log only.'
+  );
+  picks = [];
+  syncButtons();
+  updateSlip();
+});
+
+let toastTimer;
+function toast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 1500);
+}
+
+/* ============================================================
+   INIT
+   ============================================================ */
+renderLeagueBar();
+render();
+updateSlip();
+</script>
+</body>
+</html>
