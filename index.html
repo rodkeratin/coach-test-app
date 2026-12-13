@@ -556,11 +556,11 @@ html{font-size:22.4px}
 /* ================= BET BALL DOCK (V3 Vasco) ================= */
 .betdock{display:none}
 @media(max-width:900px){
-  body{padding-bottom:104px}
-  .betdock{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:950;align-items:flex-end;gap:4px;padding:10px 10px calc(12px + env(safe-area-inset-bottom));background:var(--surface);border-top:1px solid var(--line)}
-  .dock-item{flex:1;background:none;border:none;color:var(--ink-2);font-family:var(--sans);font-size:.86rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:12px 0 4px;cursor:pointer;text-align:center;line-height:1.25}
-  .dock-item.on{color:var(--ink);font-weight:800}
-  .dock-center{flex:1.2;text-align:center}
+  body{padding-bottom:124px}
+  .betdock{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:950;align-items:center;justify-content:space-around;gap:2px;padding:10px 6px calc(12px + env(safe-area-inset-bottom));background:var(--surface);border-top:1px solid var(--line)}
+  .dock-item{flex:none;width:68px;height:68px;border-radius:50%;border:2px solid var(--line);background:var(--surface-2);color:var(--ink);font-family:var(--sans);font-size:.6rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:4px;cursor:pointer;text-align:center;line-height:1.3;display:flex;align-items:center;justify-content:center;box-shadow:inset -4px -6px 10px rgba(0,0,0,.25),inset 3px 4px 8px rgba(255,255,255,.16),0 6px 14px rgba(0,0,0,.35)}
+  .dock-item.on{background:var(--ball);color:var(--ballink);border-color:var(--line-2)}
+  .dock-center{flex:none;text-align:center}
   .betring{width:88px;height:88px;margin:-36px auto 2px;border-radius:50%;border:2px solid var(--line);border-top:3px solid #E0001E;background:none;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
   .betbtn{width:72px;height:72px;border-radius:50%;background:var(--ball);display:flex;align-items:center;justify-content:center;box-shadow:inset -8px -10px 18px rgba(0,0,0,.28),inset 6px 8px 14px rgba(255,255,255,.35),0 10px 22px rgba(0,0,0,.4)}
   .betword{font-size:1.3rem;font-weight:900;letter-spacing:.1em;color:var(--ballink);font-family:var(--sans)}
