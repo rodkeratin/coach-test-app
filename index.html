@@ -2133,7 +2133,7 @@ saveFollow();
    FREE WEB PUSH — same system as EasyBeautyAI ($0)
    ============================================================ */
 const VAPID_PUBLIC = 'BMoLguC3D5f_3MFztZE7fX8ErBm30HwPGGrOjhdzcgS_oAnMcqTVfwOD1uKg9XsRts933g-OCKeC3dX3cgYoh2M';
-const PUSH_SENDER_URL = ''; // free Supabase sender endpoint — wired when the sender is deployed
+const PUSH_SENDER_URL = 'https://kwqtkzcmszpmjwphlwnt.supabase.co/functions/v1/send-push'; // free Supabase sender endpoint — wired when the sender is deployed
 function urlB64ToUint8(b64){const pad='='.repeat((4-b64.length%4)%4);const raw=atob((b64+pad).replace(/-/g,'+').replace(/_/g,'/'));const out=new Uint8Array(raw.length);for(let i=0;i<raw.length;i++)out[i]=raw.charCodeAt(i);return out}
 let _psK='pushOff',_psA='';
 function pushStatusK(k,a){_psK=k;_psA=(a===undefined?'':a);const e=document.getElementById('pushStatus'); if(e) e.textContent=T(k).replace('{m}',_psA)}
