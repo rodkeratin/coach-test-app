@@ -41,6 +41,17 @@ body{
   -webkit-font-smoothing:antialiased;min-height:100vh;
 }
 
+/* ---- LIGHT (DAY) THEME ---- */
+[data-theme="light"]{--bg:#f4f1ea;--surface:#fffdf7;--surface-2:#efe9da;--line:rgba(23,21,15,.12);--line-2:rgba(23,21,15,.28);--ink:#17150f;--ink-2:#55534a;--ink-3:#8a877c;--gold-soft:rgba(201,169,97,.16)}
+[data-theme="light"] body{background:linear-gradient(180deg,#faf7ef,#f4f1ea);background-color:var(--bg)}
+[data-theme="light"] .topbar{background:rgba(250,247,239,.94)}
+[data-theme="light"] .rail-wrap{background:var(--surface)}
+[data-theme="light"] .odd:hover{background:#f3ecd9}
+[data-theme="light"] .truth{background:linear-gradient(180deg,#fffaf0,var(--surface))}
+[data-theme="light"] .coachline{background:rgba(201,169,97,.14)}
+.topctl{display:flex;gap:6px;align-items:center}
+.topctl button{background:none;border:1px solid var(--line-2);color:var(--ink-2);border-radius:20px;padding:7px 12px;font-size:.58rem;letter-spacing:.16em;cursor:pointer;font-family:var(--sans);text-transform:uppercase}
+.topctl button.on{border-color:var(--gold-line);color:var(--gold-2);background:var(--gold-soft)}
 /* ================= TOP BAR ================= */
 body::before{content:"";display:block;height:4px;background:var(--gradient);box-shadow:0 0 14px rgba(56,189,248,.55),0 0 14px rgba(217,70,239,.45)}
 .topbar{
@@ -259,6 +270,14 @@ body::before{content:"";display:block;height:4px;background:var(--gradient);box-
   font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;
 }
 
+.truth{border:1px solid var(--line-2);border-radius:var(--r);background:linear-gradient(180deg,#0d1732,var(--surface));padding:16px 18px;margin-bottom:18px;box-shadow:0 0 24px rgba(59,130,246,.10)}
+.truth h2{font-family:var(--serif);font-weight:400;font-size:.85rem;letter-spacing:.26em;text-transform:uppercase;margin:0 0 4px}
+.truth table{width:100%;border-collapse:collapse;min-width:640px}
+.truth th{font-size:.5rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-3);text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)}
+.truth td{padding:7px 8px;border-bottom:1px solid var(--line);font-size:.76rem;white-space:nowrap}
+.truth .pos{color:var(--win);font-weight:600}.truth .neg{color:var(--live)}
+.keyrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center}
+.keyrow input{flex:1;min-width:180px;background:var(--surface-2);border:1px solid var(--line);border-radius:3px;padding:9px 12px;color:var(--ink);font-family:var(--sans);font-size:.8rem;outline:none}
 .coachline{display:flex;flex-wrap:wrap;gap:8px 18px;padding:9px 18px;border-bottom:1px solid var(--line);background:var(--gold-soft);font-size:.58rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-2)}
 .coachline b{color:var(--gold-2);font-weight:600}
 .coachline .edge{color:var(--win)}
@@ -427,6 +446,12 @@ body::before{content:"";display:block;height:4px;background:var(--gradient);box-
       <input type="text" placeholder="Search events, teams, leagues">
     </div>
 
+    <div class="topctl">
+      <button data-lang="en" class="langbtn on">EN</button>
+      <button data-lang="es" class="langbtn">ES</button>
+      <button data-lang="pt" class="langbtn">PT</button>
+      <button id="themeBtn">☀ Day</button>
+    </div>
     <div class="top-right">
       <div class="acct">
         <span class="k">Mode</span>
@@ -466,6 +491,17 @@ body::before{content:"";display:block;height:4px;background:var(--gradient);box-
 <div class="testnotice">Test app · Paper mode — tap any odds to build a slip · No real book connected · All model outputs are estimates, never guarantees · est.</div>
 <div class="wrap">
   <main>
+    <div class="truth">
+      <h2>Pinnacle Truth Meter</h2>
+      <p style="font-size:.72rem;color:var(--ink-2);line-height:1.55;margin:0">Pinnacle's lines are the sharpest in the world — the truth meter. This panel puts <b style="color:var(--ink)">Pinnacle's price</b> next to <b style="color:var(--ink)">our model's %</b> and the <b style="color:var(--ink)">book price</b> for the same side. When our model beats Pinnacle's price by a lot, be careful — Pinnacle is usually right. When the book's price is softer than Pinnacle's, that's the real edge. <span id="truthMode">Showing SAMPLE sharp lines until the feed is connected.</span></p>
+      <div class="tablewrap" style="overflow-x:auto"><table><thead><tr><th>Event</th><th>Side</th><th>Pinnacle</th><th>Model %</th><th>Book price</th><th>Edge vs book</th><th>vs Pinnacle</th></tr></thead><tbody id="truthBody"></tbody></table></div>
+      <div class="keyrow">
+        <input id="oddsKey" type="password" placeholder="The Odds API key — free, no Pinnacle account needed">
+        <button class="btn" id="saveKey">Connect feed</button>
+        <a class="btn" href="https://the-odds-api.com" target="_blank" rel="noopener" style="text-decoration:none;display:inline-flex;align-items:center">Get a free key</a>
+        <span style="font-size:.62rem;color:var(--ink-3);letter-spacing:.1em;text-transform:uppercase" id="keyStatus">Feed: not connected · key stays only on this phone</span>
+      </div>
+    </div>
     <div class="section-head">
       <h1 id="secTitle">Soccer</h1>
       <span id="secCount"></span>
@@ -818,7 +854,7 @@ function renderSoccer(ev, i){
     </div>
     ${coachSoccer(ev)}
     <div class="markets-head two">
-      <span>Handicap</span>
+      <span>${T('handicap')}</span>
       <span>Total Goals ${ev.tot.line}</span>
     </div>
 
@@ -847,7 +883,7 @@ function renderSoccer(ev, i){
     </div>
 
     <div class="x12">
-      <div class="x12-lbl">Match Result</div>
+      <div class="x12-lbl">${T('matchResult')}</div>
       <div class="odds-row three">
         ${odd(`S${i}-1`,'Match Result', ev.home.n, ev.x12.h, ev.home.a, priceTxt(ev.x12.h))}
         ${odd(`S${i}-x`,'Match Result', 'Draw', ev.x12.d, 'Draw', priceTxt(ev.x12.d))}
@@ -857,13 +893,13 @@ function renderSoccer(ev, i){
 
     <div class="ev-foot">
       <div class="split">
-        <span class="split-lbl">Betting split</span>
+        <span class="split-lbl">${T('split')}</span>
         <div class="bar">
           <i class="a" style="width:${ev.pct}%"></i>
           <i class="b" style="width:${100-ev.pct}%"></i>
         </div>
       </div>
-      <button class="allmk">All markets →</button>
+      <button class="allmk">${T('allMarkets')}</button>
     </div>
   </div>`;
 }
@@ -919,13 +955,13 @@ function renderStandard(ev, i){
 
     <div class="ev-foot">
       <div class="split">
-        <span class="split-lbl">Betting split</span>
+        <span class="split-lbl">${T('split')}</span>
         <div class="bar">
           <i class="a" style="width:${ev.pct}%"></i>
           <i class="b" style="width:${100-ev.pct}%"></i>
         </div>
       </div>
-      <button class="allmk">All markets →</button>
+      <button class="allmk">${T('allMarkets')}</button>
     </div>
   </div>`;
 }
@@ -951,17 +987,17 @@ function render(){
       .filter(x => leagueFilter === 'ALL' || x.e.lg === leagueFilter);
     html = list.length
       ? list.map(x => renderSoccer(x.e, x.i)).join('')
-      : '<div class="empty-state">No events in this league</div>';
+      : '<div class="empty-state">'+T('noEvents')+'</div>';
     document.getElementById('secCount').textContent =
-      list.length + (list.length === 1 ? ' event' : ' events');
+      list.length + ' ' + (list.length === 1 ? T('event') : T('events'));
   } else {
     bar.classList.remove('show');
     const list = DATA[sport] || [];
     html = list.length
       ? list.map((e, i) => renderStandard(e, i)).join('')
-      : '<div class="empty-state">No events available</div>';
+      : '<div class="empty-state">'+T('noEvents2')+'</div>';
     document.getElementById('secCount').textContent =
-      list.length + (list.length === 1 ? ' event' : ' events');
+      list.length + ' ' + (list.length === 1 ? T('event') : T('events'));
   }
 
   document.getElementById('secTitle').textContent = TITLES[sport] || sport;
@@ -1016,7 +1052,7 @@ function updateSlip(){
   count.textContent = picks.length;
 
   if(picks.length === 0){
-    body.innerHTML = '<div class="slip-empty">Your slip is empty<br>Tap any odds to begin</div>';
+    body.innerHTML = '<div class="slip-empty">'+T('empty')+'<br>'+T('tapBegin')+'</div>';
     foot.style.display = 'none';
     return;
   }
@@ -1049,7 +1085,7 @@ function updateSlip(){
   document.getElementById('payout').textContent = money(payout);
   place.disabled = stake <= 0;
   place.textContent = slipTab === 'parlay'
-    ? `Place Parlay · ${money(stake)}`
+    ? `${T('placeParlay')} · ${money(stake)}`
     : `Place ${picks.length} Bet${picks.length > 1 ? 's' : ''} · ${money(stake * picks.length)}`;
 }
 
@@ -1202,7 +1238,7 @@ function renderAuto(){
   const stake=parseFloat(document.getElementById('apStake').value)||0;
   const combined=apList.reduce((a,p)=>a*toDecimal(p.price),1);
   document.getElementById('apWin').textContent = money(stake*combined);
-  document.getElementById('apMeta').textContent = apList.length?`Combined odds ${combined.toFixed(2)} · ${apList.length} pick${apList.length>1?'s':''} · Profit ${money(stake*combined-stake)}`:'Combined odds 0.00 · 0 picks';
+  document.getElementById('apMeta').textContent = apList.length?`${T('combined')} ${combined.toFixed(2)} · ${apList.length} ${apList.length>1?T('picks'):T('pick')} · ${T('profit')} ${money(stake*combined-stake)}`:`${T('combined')} 0.00 · 0 ${T('picks')}`;
 }
 document.getElementById('apSports').addEventListener('click',e=>{const b=e.target.closest('[data-aps]');if(b){apSport=b.dataset.aps;renderAuto()}});
 document.getElementById('apCats').addEventListener('click',e=>{const b=e.target.closest('[data-apc]');if(b){apCat=b.dataset.apc;renderAuto()}});
@@ -1216,12 +1252,119 @@ document.getElementById('apSend').addEventListener('click',()=>{
 });
 renderAuto();
 
+
+/* ============================================================
+   PINNACLE TRUTH METER — sharp benchmark vs model vs book
+   ============================================================ */
+const ODDS_SPORT={EPL:'soccer_epl',ESP:'soccer_spain_la_liga',ITA:'soccer_italy_serie_a',GER:'soccer_germany_bundesliga',FRA:'soccer_france_ligue_one',UCL:'soccer_uefa_champs_league',MLS:'soccer_usa_mls',MEX:'soccer_mexico_ligamx',NED:'soccer_netherlands_eredivisie',BRA:'soccer_brazil_campeonato',NBA:'basketball_nba',NCAAB:'basketball_ncaab',NFL:'americanfootball_nfl',NCAAF:'americanfootball_ncaaf',MLB:'baseball_mlb',NHL:'icehockey_nhl'};
+let pinnacleLive={}; // eventKey -> {home,draw,away} american prices from feed
+function sharpPrice(p){ // Pinnacle-style: ~2% margin instead of retail vig
+  const q=Math.min(.97,Math.max(.03,p*.99+.005)); return q>=.5?Math.round(-(q/(1-q))*100):Math.round(((1-q)/q)*100);
+}
+function truthRows(){
+  const rows=[];
+  if(sport==='SOCCER'){
+    SOCCER.map((ev,i)=>({ev,i})).filter(x=>leagueFilter==='ALL'||x.ev.lg===leagueFilter).forEach(({ev})=>{
+      const s=imp(ev.x12.h)+imp(ev.x12.d)+imp(ev.x12.a);
+      const sides=[[ev.home.n,ev.x12.h,imp(ev.x12.h)/s,'home'],['Draw',ev.x12.d,imp(ev.x12.d)/s,'draw'],[ev.away.n,ev.x12.a,imp(ev.x12.a)/s,'away']].sort((a,b)=>b[2]-a[2]);
+      const [name,book,mp,key]=sides[0];
+      const live=pinnacleLive[ev.home.n+'|'+ev.away.n];
+      const pin=live?live[key]:sharpPrice(mp);
+      rows.push({event:ev.home.n+' vs '+ev.away.n,side:name,pin,mp,book});
+    });
+  } else {
+    (DATA[sport]||[]).forEach(ev=>{
+      const [t0,t1]=ev.teams; const fav=parseInt(t0.ml)<=parseInt(t1.ml)?t0:t1; const dog=fav===t0?t1:t0;
+      const mp=imp(parseInt(fav.ml))/(imp(parseInt(fav.ml))+imp(parseInt(dog.ml)));
+      const live=pinnacleLive[t1.name+'|'+t0.name]||pinnacleLive[t0.name+'|'+t1.name];
+      const pin=live?(fav===t0?live.home:live.away):sharpPrice(mp);
+      rows.push({event:t0.name+' @ '+t1.name,side:fav.name,pin,mp,book:parseInt(fav.ml)});
+    });
+  }
+  return rows;
+}
+function renderTruth(){
+  const body=document.getElementById('truthBody'); if(!body) return;
+  body.innerHTML=truthRows().map(r=>{
+    const edgeB=r.mp-imp(r.book), edgeP=r.mp-imp(r.pin);
+    const f=v=>`<span class="${v>=0?'pos':'neg'}">${v>=0?'+':''}${(v*100).toFixed(1)}%</span>`;
+    return `<tr><td>${r.event}</td><td>${r.side}</td><td>${priceTxt(r.pin)}</td><td>${Math.round(r.mp*100)}% est.</td><td>${priceTxt(r.book)}</td><td>${f(edgeB)}</td><td>${f(edgeP)}</td></tr>`;
+  }).join('')||'<tr><td colspan="7">No events on this board</td></tr>';
+}
+async function fetchPinnacle(){
+  const key=(localStorage.getItem('coach-odds-key')||'').trim();
+  const status=document.getElementById('keyStatus');
+  if(!key){status.textContent='Feed: not connected · key stays only on this phone';return}
+  const mapKey = sport==='SOCCER' ? (leagueFilter==='ALL'?'EPL':leagueFilter) : sport;
+  const sk=ODDS_SPORT[mapKey]; if(!sk){status.textContent='Feed: no Pinnacle mapping for this board yet';return}
+  status.textContent='Feed: connecting to Pinnacle via The Odds API…';
+  try{
+    const res=await fetch(`https://api.the-odds-api.com/v4/sports/${sk}/odds/?apiKey=${encodeURIComponent(key)}&regions=us,eu&markets=h2h&bookmakers=pinnacle&oddsFormat=american`);
+    if(!res.ok) throw new Error('HTTP '+res.status);
+    const data=await res.json(); pinnacleLive={};
+    data.forEach(g=>{const bk=(g.bookmakers||[])[0]; if(!bk) return; const o=(bk.markets&&bk.markets[0]&&bk.markets[0].outcomes)||[];
+      const rec={}; o.forEach(x=>{ if(x.name===g.home_team)rec.home=x.price; else if(x.name===g.away_team)rec.away=x.price; else if(x.name==='Draw')rec.draw=x.price; });
+      pinnacleLive[g.home_team+'|'+g.away_team]=rec; });
+    const n=Object.keys(pinnacleLive).length;
+    document.getElementById('truthMode').textContent = n? 'Showing REAL Pinnacle lines from the live feed.' : 'Feed answered but returned no Pinnacle events for this board right now — showing sample sharp lines.';
+    status.textContent='Feed: connected · '+n+' Pinnacle events loaded';
+    renderTruth();
+  }catch(e){ status.textContent='Feed: connection failed ('+e.message+') · check the key and try again'; }
+}
+document.getElementById('saveKey').addEventListener('click',()=>{
+  const v=document.getElementById('oddsKey').value.trim(); if(!v){toast('Paste your free Odds API key first');return}
+  localStorage.setItem('coach-odds-key',v); toast('Feed key saved on this phone'); fetchPinnacle();
+});
+if(localStorage.getItem('coach-odds-key')){document.getElementById('keyStatus').textContent='Feed: key saved · tap a sport/league to refresh Pinnacle lines';}
+// refresh truth meter whenever the board re-renders
+const _render=render; render=function(){_render(); renderTruth(); if(localStorage.getItem('coach-odds-key')) fetchPinnacle();};
+
+
+/* ============================================================
+   LANGUAGE (EN/ES/PT) + DAY/NIGHT — whole interface
+   ============================================================ */
+const I18N={
+en:{paper:'Paper · Test',balance:'Paper Balance',deposit:'Deposit',account:'Account',search:'Search events, teams, leagues',slip:'Bet Slip',parlay:'Parlay',singles:'Singles',stake:'Stake',totalOdds:'Total odds',potential:'Potential return',placeParlay:'Place Parlay',placeBets:'Place Bets',placeBet:'Place Bet',empty:'Your slip is empty',tapBegin:'Tap any odds to begin',split:'Betting split',allMarkets:'All markets →',handicap:'Handicap',totalGoals:'Total Goals',matchResult:'Match Result',live:'Live',events:'events',event:'event',book:'Book',connectFirst:'Connect a book above first',openBook:'Open book & place →',youCanWin:'You can win · potential return',combined:'Combined odds',picks:'picks',pick:'pick',profit:'Profit',coachModel:'Coach model · est.',lean:'Lean',proj:'Proj.',winChance:'Win chance',noEvents:'No events in this league',noEvents2:'No events available',day:'☀ Day',night:'🌙 Night'},
+es:{paper:'Papel · Prueba',balance:'Saldo Papel',deposit:'Depositar',account:'Cuenta',search:'Buscar eventos, equipos, ligas',slip:'Boleto de Apuestas',parlay:'Parlay',singles:'Simples',stake:'Apuesta',totalOdds:'Cuota total',potential:'Retorno potencial',placeParlay:'Apostar Parlay',placeBets:'Apostar',placeBet:'Apostar',empty:'Tu boleto está vacío',tapBegin:'Toca una cuota para empezar',split:'Reparto de apuestas',allMarkets:'Todos los mercados →',handicap:'Hándicap',totalGoals:'Total de Goles',matchResult:'Resultado',live:'En vivo',events:'eventos',event:'evento',book:'Casa',connectFirst:'Conecta una casa arriba primero',openBook:'Abrir la casa y apostar →',youCanWin:'Puedes ganar · retorno potencial',combined:'Cuota combinada',picks:'selecciones',pick:'selección',profit:'Ganancia',coachModel:'Modelo Coach · est.',lean:'Tendencia',proj:'Proy.',winChance:'Prob. de victoria',noEvents:'Sin eventos en esta liga',noEvents2:'Sin eventos disponibles',day:'☀ Día',night:'🌙 Noche'},
+pt:{paper:'Papel · Teste',balance:'Saldo Papel',deposit:'Depositar',account:'Conta',search:'Buscar eventos, times, ligas',slip:'Bilhete de Apostas',parlay:'Múltipla',singles:'Simples',stake:'Aposta',totalOdds:'Odd total',potential:'Retorno potencial',placeParlay:'Apostar Múltipla',placeBets:'Apostar',placeBet:'Apostar',empty:'Seu bilhete está vazio',tapBegin:'Toque em uma odd para começar',split:'Divisão de apostas',allMarkets:'Todos os mercados →',handicap:'Handicap',totalGoals:'Total de Gols',matchResult:'Resultado',live:'Ao vivo',events:'eventos',event:'evento',book:'Casa',connectFirst:'Conecte uma casa acima primeiro',openBook:'Abrir a casa e apostar →',youCanWin:'Você pode ganhar · retorno potencial',combined:'Odd combinada',picks:'seleções',pick:'seleção',profit:'Lucro',coachModel:'Modelo Coach · est.',lean:'Tendência',proj:'Proj.',winChance:'Chance de vitória',noEvents:'Sem eventos nesta liga',noEvents2:'Sem eventos disponíveis',day:'☀ Dia',night:'🌙 Noite'}};
+let LANG=localStorage.getItem('coach-lang')||'en';
+const T=k=>(I18N[LANG]&&I18N[LANG][k])||I18N.en[k]||k;
+function applyLang(){
+  document.querySelectorAll('.langbtn').forEach(b=>b.classList.toggle('on',b.dataset.lang===LANG));
+  const q=s=>document.querySelector(s);
+  const set=(s,v)=>{const e=q(s); if(e) e.textContent=v};
+  set('.acct .v', T('paper')); // first acct value = mode
+  const ks=document.querySelectorAll('.acct .k'); if(ks[1]) ks[1].textContent=T('balance');
+  const btns=document.querySelectorAll('.top-right .btn'); if(btns[0]) btns[0].textContent=T('deposit'); if(btns[1]) btns[1].textContent=T('account');
+  const si=q('.search input'); if(si) si.placeholder=T('search');
+  set('.slip-head h2', T('slip'));
+  document.querySelectorAll('.slip-tab').forEach(t=>t.textContent=T(t.dataset.tab));
+  const sl=q('.stake-row label'); if(sl) sl.textContent=T('stake');
+  const tr=document.querySelectorAll('.t-row span'); if(tr[0]) tr[0].textContent=T('totalOdds'); if(tr[1]) tr[1].textContent=T('potential');
+  const ob=q('#openBookBtn'); if(ob) ob.textContent=T('openBook');
+  const aw=q('.ap-win .k'); if(aw) aw.textContent=T('youCanWin');
+  render(); if(typeof renderAuto==='function') renderAuto(); if(typeof renderTruth==='function') renderTruth(); updateSlip();
+}
+document.querySelectorAll('.langbtn').forEach(b=>b.addEventListener('click',()=>{LANG=b.dataset.lang; localStorage.setItem('coach-lang',LANG); applyLang(); toast('Language: '+LANG.toUpperCase())}));
+/* theme */
+function applyTheme(){
+  const light=localStorage.getItem('coach-theme')==='light';
+  document.documentElement.dataset.theme=light?'light':'dark';
+  document.getElementById('themeBtn').textContent=T(light?'night':'day');
+}
+document.getElementById('themeBtn').addEventListener('click',()=>{
+  const light=document.documentElement.dataset.theme!=='light';
+  localStorage.setItem('coach-theme', light?'light':'dark'); applyTheme();
+});
+
 /* ============================================================
    INIT
    ============================================================ */
 renderLeagueBar();
-render();
+applyTheme();
+applyLang();
 updateSlip();
+renderTruth();
 </script>
 </body>
 </html>
