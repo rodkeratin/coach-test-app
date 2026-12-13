@@ -26,6 +26,7 @@
   --gradient:  linear-gradient(90deg,#E0001E 0 86px,#8F8F8F 86px 100%);
   --gradient-btn: linear-gradient(180deg,#1B1B1B,#000000);
   --ball:      radial-gradient(circle at 32% 28%,#FFFFFF,#DCDCDC 55%,#AFAFAF);
+  --ballink:   #0D0D0D;
   --r:         2px;
   --serif: ui-serif, Georgia, 'Times New Roman', serif;
   --sans:  system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
@@ -41,7 +42,7 @@ body{
 }
 
 /* ---- LIGHT (DAY) THEME ---- */
-[data-theme="light"]{--bg:#F7F7F5;--surface:#FFFFFF;--surface-2:#F0F0F0;--line:#CFCFCF;--line-2:#9A9A9A;--ink:#0D0D0D;--ink-2:#3D3D3D;--ink-3:#5C5C5C;--gold:#E0001E;--gold-2:#C00018;--gold-soft:rgba(224,0,30,.07);--gold-line:rgba(224,0,30,.55);--win:#1E7A34;--live:#E0001E;--ball:radial-gradient(circle at 32% 28%,#4A4A4A,#141414 60%,#000000)}
+[data-theme="light"]{--bg:#F7F7F5;--surface:#FFFFFF;--surface-2:#F0F0F0;--line:#CFCFCF;--line-2:#9A9A9A;--ink:#0D0D0D;--ink-2:#3D3D3D;--ink-3:#5C5C5C;--gold:#E0001E;--gold-2:#C00018;--gold-soft:rgba(224,0,30,.07);--gold-line:rgba(224,0,30,.55);--win:#1E7A34;--live:#E0001E;--ball:radial-gradient(circle at 32% 28%,#4A4A4A,#141414 60%,#000000);--ballink:#FFFFFF}
 [data-theme="light"] body{background:linear-gradient(150deg,#FFFFFF 0%,#F7F7F5 55%,#ECECEA 100%);background-attachment:fixed;background-color:var(--bg)}
 [data-theme="light"] .topbar{background:rgba(255,255,255,.94)}
 [data-theme="light"] .rail-wrap{background:var(--surface)}
@@ -557,11 +558,12 @@ html{font-size:22.4px}
 @media(max-width:900px){
   body{padding-bottom:104px}
   .betdock{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:950;align-items:flex-end;gap:4px;padding:10px 10px calc(12px + env(safe-area-inset-bottom));background:var(--surface);border-top:1px solid var(--line)}
-  .dock-item{flex:1;background:none;border:none;color:var(--ink-3);font-family:var(--sans);font-size:.5rem;letter-spacing:.14em;text-transform:uppercase;padding:12px 0 4px;cursor:pointer;text-align:center}
+  .dock-item{flex:1;background:none;border:none;color:var(--ink-2);font-family:var(--sans);font-size:.86rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:12px 0 4px;cursor:pointer;text-align:center;line-height:1.25}
   .dock-item.on{color:var(--ink);font-weight:800}
   .dock-center{flex:1.2;text-align:center}
   .betring{width:88px;height:88px;margin:-36px auto 2px;border-radius:50%;border:2px solid var(--line);border-top:3px solid #E0001E;background:none;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
   .betbtn{width:72px;height:72px;border-radius:50%;background:var(--ball);display:flex;align-items:center;justify-content:center;box-shadow:inset -8px -10px 18px rgba(0,0,0,.28),inset 6px 8px 14px rgba(255,255,255,.35),0 10px 22px rgba(0,0,0,.4)}
+  .betword{font-size:1.3rem;font-weight:900;letter-spacing:.1em;color:var(--ballink);font-family:var(--sans)}
   .betlbl{font-size:.55rem;font-weight:800;letter-spacing:.34em;color:#E0001E;text-align:center}
   .toast{bottom:118px}
   .scrollbtns{bottom:128px}
@@ -1713,8 +1715,7 @@ renderTruth();
   <button class="dock-item on" data-view="board">Board</button>
   <button class="dock-item" data-view="live">Live Scores</button>
   <div class="dock-center">
-    <button class="betring" id="betBall" title="Open book &amp; place" aria-label="Bet — open book and place"><span class="betbtn"><svg width="42" height="42" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="rgBall" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF3B30"/><stop offset=".55" stop-color="#E0001E"/><stop offset="1" stop-color="#A80012"/></linearGradient></defs><path d="M20 6 H80 Q62 26 58 41 L59 42 Q74 36 94 20 V80 Q74 64 59 58 L58 59 Q63 74 80 94 H20 Q37 74 42 59 L41 58 Q26 64 6 80 V20 Q26 36 41 42 L42 41 Q38 26 20 6 Z" fill="url(#rgBall)" stroke="rgba(0,0,0,.22)" stroke-width="1"/></svg></span></button>
-    <div class="betlbl">BET</div>
+    <button class="betring" id="betBall" title="Open book &amp; place" aria-label="Bet — open book and place"><span class="betbtn"><span class="betword">BET</span></span></button>
   </div>
   <button class="dock-item" data-view="plans">Bet Plans</button>
   <button class="dock-item" data-view="alerts">Alerts</button>
