@@ -457,6 +457,76 @@ body::before{content:"";display:block;height:4px;background:var(--gradient);box-
   .ev-foot{flex-wrap:wrap}
   .split{width:100%}
 }
+
+/* ================= RESPONSIVE OVERHAUL — phone first, then tablet, then desktop ================= */
+html,body{overflow-x:hidden;max-width:100%}
+*{box-sizing:border-box}
+.wrap>*{min-width:0}
+main{min-width:0}
+main>*{min-width:0}
+.truth{overflow:hidden}
+.coachline{flex-wrap:wrap;row-gap:4px}
+.ev-head{flex-wrap:wrap}
+img,svg,video{max-width:100%}
+input,select,button{max-width:100%}
+/* ---- iPad / tablet (641–1140px): board full width, side panels in two columns ---- */
+@media(max-width:1140px){
+  .sidecol{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+  .sidecol .slip{grid-column:1 / -1}
+}
+@media(max-width:900px){
+  .sidecol{grid-template-columns:1fr}
+}
+/* ---- Phones (≤640px) ---- */
+@media(max-width:640px){
+  .topbar-inner{height:auto;padding:10px 12px;flex-wrap:wrap;gap:10px}
+  .brand{font-size:1.02rem;letter-spacing:.3em}
+  .topctl{order:3;width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:2px}
+  .topctl button{flex:0 0 auto;padding:8px 13px}
+  .top-right{margin-left:auto;gap:8px}
+  .top-right .btn{padding:9px 13px}
+  .acct{padding-right:10px;margin-right:2px}
+  .acct .v{font-size:.78rem}
+  .rail{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .rail-inner{flex-wrap:nowrap;width:max-content;min-width:100%}
+  .testnotice{padding:10px 12px 0;font-size:.52rem;line-height:1.7}
+  .viewtabs{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:12px 12px 2px;scrollbar-width:none}
+  .viewtabs::-webkit-scrollbar{display:none}
+  .viewtab{flex:0 0 auto;padding:9px 15px;font-size:.58rem}
+  .viewpage{padding:14px 12px 6px}
+  .wrap{padding:14px 12px 64px;gap:16px}
+  .section-head{padding:2px 0 10px}
+  .section-head h1{font-size:1.3rem}
+  .truth{padding:13px 12px;margin-bottom:14px}
+  .truth p{font-size:.68rem}
+  .truth th{font-size:.44rem;padding:5px 6px}
+  .truth td{font-size:.7rem;padding:6px}
+  .keyrow{gap:7px}
+  .keyrow input{min-width:0;width:100%;flex:1 1 100%}
+  .keyrow .btn{flex:1 1 auto;justify-content:center}
+  .event{margin-bottom:12px}
+  .ev-head{padding:10px 12px;gap:8px}
+  .markets-head{padding:8px 12px 0}
+  .odds-row{padding:6px 12px}
+  .x12{padding:0 12px 11px}
+  .odd{min-height:48px;font-size:.92rem}
+  .coachline{padding:8px 12px;font-size:.6rem}
+  .ev-foot{padding:9px 12px}
+  .panel{padding:14px 13px}
+  .scorecard{grid-template-columns:1fr auto;padding:12px 13px;gap:8px}
+  .scorecard .sc{font-size:1.25rem}
+  .scorecard .teams{font-size:.88rem}
+  .bell{width:42px;height:42px}
+  .plancard{padding:15px 13px}
+  .slip{padding:16px 14px}
+  .toast{width:calc(100% - 32px);text-align:center}
+}
+/* ---- Small phones (≤380px) ---- */
+@media(max-width:380px){
+  .acct.hideS{display:none}
+  .odds-row.three{grid-template-columns:repeat(3,1fr)}
+  .odd{font-size:.84rem;padding:6px 2px}
+}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#040816">
