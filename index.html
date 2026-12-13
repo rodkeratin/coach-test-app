@@ -263,6 +263,23 @@ body::before{content:"";display:block;height:4px;background:var(--gradient);box-
 .coachline b{color:var(--gold-2);font-weight:600}
 .coachline .edge{color:var(--win)}
 .testnotice{max-width:1500px;margin:0 auto;padding:10px 28px 0;font-size:.58rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-3)}
+.sidecol{display:flex;flex-direction:column;gap:24px}
+.autopanel{border:1px solid var(--line-2);border-radius:var(--r);background:var(--surface);overflow:hidden}
+.autopanel .ap-head{padding:15px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;background:linear-gradient(90deg,rgba(103,232,249,.10),rgba(217,70,239,.10))}
+.autopanel h2{font-family:var(--serif);font-weight:400;font-size:.78rem;letter-spacing:.28em;text-transform:uppercase}
+.ap-body{padding:14px 18px}
+.ap-lbl{font-size:.52rem;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-3);margin:12px 0 7px}
+.ap-lbl:first-child{margin-top:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chipbtn{background:none;border:1px solid var(--line);color:var(--ink-2);border-radius:20px;padding:6px 12px;font-size:.58rem;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;font-family:var(--sans)}
+.chipbtn.on{border-color:var(--gold-line);color:var(--gold-2);background:var(--gold-soft)}
+.ap-pick{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid var(--line);font-size:.72rem}
+.ap-pick small{display:block;color:var(--ink-3);font-size:.6rem;letter-spacing:.06em}
+.ap-pick .pr{color:var(--win);font-weight:600;white-space:nowrap}
+.ap-win{margin:14px 0 4px;text-align:center}
+.ap-win .k{font-size:.54rem;letter-spacing:.26em;text-transform:uppercase;color:var(--ink-3)}
+.ap-win .v{font-family:var(--serif);font-size:2rem;background:var(--gradient);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ap-toggle{border:1px solid var(--gold-line);color:var(--gold-2);background:var(--gold-soft);border-radius:20px;padding:3px 12px;font-size:.56rem;letter-spacing:.18em;cursor:pointer}
 /* ================= BET SLIP ================= */
 .slip{
   border:1px solid var(--line);border-radius:var(--r);
@@ -450,6 +467,24 @@ body::before{content:"";display:block;height:4px;background:var(--gradient);box-
   </main>
 
   <!-- BET SLIP -->
+  <div class="sidecol">
+  <aside class="autopanel">
+    <div class="ap-head"><h2>Auto Bet · Model Picks</h2><button class="ap-toggle" id="apToggle">AUTO · ON</button></div>
+    <div class="ap-body">
+      <div class="ap-lbl">1 · Pick your sports — or All</div>
+      <div class="chips" id="apSports"></div>
+      <div class="ap-lbl">2 · Pick your categories — or All</div>
+      <div class="chips" id="apCats"></div>
+      <div class="ap-lbl">3 · Auto picks from the statistics · est.</div>
+      <div id="apPicks"></div>
+      <div class="ap-lbl">4 · Your amount</div>
+      <div class="stake-row"><label>Stake $</label><input class="stake-input" id="apStake" type="number" min="1" value="25"></div>
+      <div class="quick" id="apQuick"><button data-amt="10">10</button><button data-amt="25">25</button><button data-amt="50">50</button><button data-amt="100">100</button></div>
+      <div class="ap-win"><div class="k">You can win · potential return</div><div class="v" id="apWin">$0.00</div><div class="k" id="apMeta">Combined odds 0.00 · 0 picks</div></div>
+      <button class="place" id="apSend">Send auto picks to slip</button>
+      <div class="fine">Paper mode · model estimates, never guarantees</div>
+    </div>
+  </aside>
   <aside class="slip">
     <div class="slip-head">
       <h2>Bet Slip</h2>
@@ -482,6 +517,7 @@ body::before{content:"";display:block;height:4px;background:var(--gradient);box-
       <div class="fine">21+ · Gamble responsibly · 1-800-GAMBLER</div>
     </div>
   </aside>
+</div>
 </div>
 
 <div class="toast" id="toast"></div>
@@ -1072,6 +1108,55 @@ function toast(msg){
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => t.classList.remove('show'), 1500);
 }
+
+
+/* ============================================================
+   AUTO BET — model picks by sport + category, stake -> win
+   ============================================================ */
+const AP_SPORTS = [['ALL','All Sports'],['SOCCER','Soccer'],['NBA','NBA'],['NCAAB','College BB'],['MLB','MLB'],['NCAA_BB','College Base'],['NFL','NFL'],['NCAAF','College FB'],['NHL','NHL'],['NCAA_HK','College HK']];
+const AP_CATS = [['ALL','All Categories'],['ML','Moneyline / Result'],['SPREAD','Spread / Handicap'],['TOTAL','Totals'],['PARLAY','Auto Parlay']];
+let apSport='ALL', apCat='ALL', apOn=true, apList=[];
+function apCandidates(){
+  const out=[];
+  const wantSport = k => apSport==='ALL'||apSport===k;
+  const wantCat = c => apCat==='ALL'||apCat===c||apCat==='PARLAY';
+  if(wantSport('SOCCER')) SOCCER.forEach((ev,i)=>{
+    const s=imp(ev.x12.h)+imp(ev.x12.d)+imp(ev.x12.a);
+    const sides=[[ev.home.n,ev.x12.h,imp(ev.x12.h)/s],[ 'Draw',ev.x12.d,imp(ev.x12.d)/s],[ev.away.n,ev.x12.a,imp(ev.x12.a)/s]].sort((a,b)=>b[2]-a[2]);
+    if(wantCat('ML')) out.push({sport:'Soccer',cat:'Result',label:sides[0][0],detail:ev.home.n+' vs '+ev.away.n,price:sides[0][1],conf:sides[0][2]});
+    if(wantCat('SPREAD')){const home=ev.pct>=55;out.push({sport:'Soccer',cat:'Handicap',label:(home?ev.home.a+' '+ev.hcp.h:ev.away.a+' '+ev.hcp.a),detail:ev.home.n+' vs '+ev.away.n,price:home?ev.hcp.hp:ev.hcp.ap,conf:(home?ev.pct:100-ev.pct)/100});}
+    if(wantCat('TOTAL')){const over=ev.pct>=55;out.push({sport:'Soccer',cat:'Totals',label:(over?'Over ':'Under ')+ev.tot.line,detail:ev.home.n+' vs '+ev.away.n,price:over?ev.tot.o:ev.tot.u,conf:.53+Math.abs(ev.pct-50)/250});}
+  });
+  Object.entries(DATA).forEach(([k,list])=>{ if(!wantSport(k))return;
+    list.forEach(ev=>{ const [t0,t1]=ev.teams; const fav=parseInt(t0.ml)<=parseInt(t1.ml)?t0:t1; const dog=fav===t0?t1:t0;
+      if(wantCat('ML')) out.push({sport:ev.league,cat:'Moneyline',label:fav.name+' ML',detail:t0.name+' @ '+t1.name,price:parseInt(fav.ml),conf:imp(parseInt(fav.ml))/(imp(parseInt(fav.ml))+imp(parseInt(dog.ml)))});
+      if(wantCat('SPREAD')) out.push({sport:ev.league,cat:ev.spreadLbl,label:fav.abbr+' '+fav.spread,detail:t0.name+' @ '+t1.name,price:fav.sp,conf:.55+Math.abs(ev.pct-50)/300});
+      if(wantCat('TOTAL')) out.push({sport:ev.league,cat:'Totals',label:t0.total,detail:t0.name+' @ '+t1.name,price:t0.tot,conf:.54+Math.abs(ev.pct-50)/320});
+    });
+  });
+  return out.sort((a,b)=>b.conf-a.conf);
+}
+function renderAuto(){
+  document.getElementById('apSports').innerHTML = AP_SPORTS.map(([k,n])=>`<button class="chipbtn${apSport===k?' on':''}" data-aps="${k}">${n}</button>`).join('');
+  document.getElementById('apCats').innerHTML = AP_CATS.map(([k,n])=>`<button class="chipbtn${apCat===k?' on':''}" data-apc="${k}">${n}</button>`).join('');
+  apList = apOn ? apCandidates().slice(0, apCat==='PARLAY'?3:5) : [];
+  document.getElementById('apPicks').innerHTML = apList.length ? apList.map(p=>`<div class="ap-pick"><div>${p.label}<small>${p.sport} · ${p.cat} · ${p.detail} · Model ${Math.round(p.conf*100)}% est.</small></div><span class="pr">${priceTxt(p.price)}</span></div>`).join('') : '<div class="slip-empty">Auto is off, or no picks match</div>';
+  const stake=parseFloat(document.getElementById('apStake').value)||0;
+  const combined=apList.reduce((a,p)=>a*toDecimal(p.price),1);
+  document.getElementById('apWin').textContent = money(stake*combined);
+  document.getElementById('apMeta').textContent = apList.length?`Combined odds ${combined.toFixed(2)} · ${apList.length} pick${apList.length>1?'s':''} · Profit ${money(stake*combined-stake)}`:'Combined odds 0.00 · 0 picks';
+}
+document.getElementById('apSports').addEventListener('click',e=>{const b=e.target.closest('[data-aps]');if(b){apSport=b.dataset.aps;renderAuto()}});
+document.getElementById('apCats').addEventListener('click',e=>{const b=e.target.closest('[data-apc]');if(b){apCat=b.dataset.apc;renderAuto()}});
+document.getElementById('apStake').addEventListener('input',renderAuto);
+document.getElementById('apQuick').addEventListener('click',e=>{const b=e.target.closest('[data-amt]');if(b){document.getElementById('apStake').value=b.dataset.amt;renderAuto()}});
+document.getElementById('apToggle').addEventListener('click',e=>{apOn=!apOn;e.target.textContent=apOn?'AUTO · ON':'AUTO · OFF';renderAuto()});
+document.getElementById('apSend').addEventListener('click',()=>{
+  if(!apList.length){toast('No auto picks selected');return}
+  apList.forEach((p,i)=>{const id='AUTO-'+p.sport+'-'+p.cat+'-'+p.label; if(!picks.some(x=>x.id===id)) picks.push({id,ev:p.detail,market:'Auto · '+p.cat,line:p.label,price:p.price,dec:toDecimal(p.price)})});
+  syncButtons(); updateSlip(); toast('Auto picks sent to slip');
+});
+renderAuto();
 
 /* ============================================================
    INIT
