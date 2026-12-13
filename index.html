@@ -527,6 +527,18 @@ input,select,button{max-width:100%}
   .odds-row.three{grid-template-columns:repeat(3,1fr)}
   .odd{font-size:.84rem;padding:6px 2px}
 }
+
+/* ================= FONT SIZE +40% (readable at arm's length) ================= */
+html{font-size:22.4px}
+.topbar-inner{height:auto;min-height:64px;flex-wrap:wrap}
+/* ================= MINIMIZE (collapse) BUTTONS ================= */
+.minhead{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.minbtn{background:none;border:1px solid var(--line-2);color:var(--ink-2);border-radius:50%;width:32px;height:32px;cursor:pointer;font-size:.85rem;line-height:1;flex:0 0 auto;padding:0}
+.minbtn:hover{border-color:var(--gold-line);color:var(--gold-2)}
+.ap-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+/* ================= FLOATING SCROLL ARROWS ================= */
+.scrollbtns{position:fixed;right:14px;bottom:88px;display:flex;flex-direction:column;gap:9px;z-index:900}
+.scrollbtns button{width:48px;height:48px;border-radius:50%;border:1px solid var(--gold-line);background:var(--surface-2);color:var(--gold-2);font-size:1.05rem;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.45);padding:0}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#040816">
@@ -596,7 +608,7 @@ input,select,button{max-width:100%}
 <div class="wrap" id="view-board">
   <main>
     <div class="truth">
-      <h2>Pinnacle Truth Meter</h2>
+      <div class="minhead"><h2>Pinnacle Truth Meter</h2><button class="minbtn" data-minpanel title="Minimize / expand">▾</button></div>
       <p style="font-size:.72rem;color:var(--ink-2);line-height:1.55;margin:0">Pinnacle's lines are the sharpest in the world — the truth meter. This panel puts <b style="color:var(--ink)">Pinnacle's price</b> next to <b style="color:var(--ink)">our model's %</b> and the <b style="color:var(--ink)">book price</b> for the same side. When our model beats Pinnacle's price by a lot, be careful — Pinnacle is usually right. When the book's price is softer than Pinnacle's, that's the real edge. <span id="truthMode">Showing SAMPLE sharp lines until the feed is connected.</span></p>
       <div class="tablewrap" style="overflow-x:auto"><table><thead><tr><th>Event</th><th>Side</th><th>Pinnacle</th><th>Model %</th><th>Book price</th><th>Edge vs book</th><th>vs Pinnacle</th></tr></thead><tbody id="truthBody"></tbody></table></div>
       <div class="keyrow">
@@ -616,7 +628,7 @@ input,select,button{max-width:100%}
   <!-- BET SLIP -->
   <div class="sidecol">
   <aside class="autopanel">
-    <div class="ap-head"><h2>Connect a Book</h2><span class="ap-toggle" style="cursor:default">STEP BY STEP</span></div>
+    <div class="ap-head"><h2>Connect a Book</h2><span style="display:flex;gap:8px;align-items:center"><span class="ap-toggle" style="cursor:default">STEP BY STEP</span><button class="minbtn" data-minpanel title="Minimize / expand">▾</button></span></div>
     <div class="ap-body">
       <p style="font-size:.74rem;color:var(--ink-2);line-height:1.55;margin:0 0 6px"><b style="color:var(--ink)">How connecting really works:</b><br>
       1 · Tap <b>Create account</b> — the book's own official site opens.<br>
@@ -628,7 +640,7 @@ input,select,button{max-width:100%}
     </div>
   </aside>
   <aside class="autopanel">
-    <div class="ap-head"><h2>Auto Bet · Model Picks</h2><button class="ap-toggle" id="apToggle">AUTO · ON</button></div>
+    <div class="ap-head"><h2>Auto Bet · Model Picks</h2><span style="display:flex;gap:8px;align-items:center"><button class="ap-toggle" id="apToggle">AUTO · ON</button><button class="minbtn" data-minpanel title="Minimize / expand">▾</button></span></div>
     <div class="ap-body">
       <div class="ap-lbl">1 · Pick your sports — or All</div>
       <div class="chips" id="apSports"></div>
@@ -720,6 +732,7 @@ input,select,button{max-width:100%}
   </div>
   <div id="alertList"></div>
 </div>
+<div class="scrollbtns"><button id="scrUp" title="Back to top">▲</button><button id="scrDn" title="Go to bottom">▼</button></div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -1002,6 +1015,7 @@ function renderSoccer(ev, i){
       <span class="ev-time">${ev.time}</span>
       ${ev.live ? '<span class="live"><i></i>Live</span>' : ''}
       <button class="sgp">SGP</button>
+      <button class="minbtn" data-evtmin title="Minimize / expand">▾</button>
     </div>
     ${coachSoccer(ev)}
     <div class="markets-head two">
@@ -1094,6 +1108,7 @@ function renderStandard(ev, i){
       <span class="ev-time">${ev.time}</span>
       ${ev.live ? '<span class="live"><i></i>Live</span>' : ''}
       <button class="sgp">SGP</button>
+      <button class="minbtn" data-evtmin title="Minimize / expand">▾</button>
     </div>
     ${coachStd(ev)}
     <div class="markets-head three">
@@ -1604,6 +1619,26 @@ document.getElementById('pushTest').addEventListener('click',testPush);
 if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js').catch(()=>{}); 
   navigator.serviceWorker.getRegistration().then(async reg=>{ if(reg){ const sub=await reg.pushManager.getSubscription().catch(()=>null); if(sub&&Notification.permission==='granted') pushStatus('Push: ON for this device · free'); } });
 }
+
+
+/* ============================================================
+   MINIMIZE / EXPAND + SCROLL ARROWS
+   ============================================================ */
+document.querySelectorAll('[data-minpanel]').forEach(b=>b.addEventListener('click',()=>{
+  const panel=b.closest('.truth,.panel'); if(!panel) return;
+  const head=b.closest('.ap-head,.minhead');
+  let closed=false;
+  panel.querySelectorAll(':scope > *').forEach(el=>{ if(el!==head){ if(el.style.display!=='none'){el.style.display='none';closed=true}else{el.style.display=''} } });
+  b.textContent=closed?'▸':'▾';
+}));
+document.getElementById('events').addEventListener('click',e=>{
+  const b=e.target.closest('[data-evtmin]'); if(!b) return;
+  const card=b.closest('.event'); let closed=false;
+  card.querySelectorAll(':scope > *').forEach(el=>{ if(!el.classList.contains('ev-head')){ if(el.style.display!=='none'){el.style.display='none';closed=true}else{el.style.display=''} } });
+  b.textContent=closed?'▸':'▾';
+});
+document.getElementById('scrUp').addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+document.getElementById('scrDn').addEventListener('click',()=>window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'}));
 
 /* ============================================================
    LANGUAGE (EN/ES/PT) + DAY/NIGHT — whole interface
