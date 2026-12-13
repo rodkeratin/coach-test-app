@@ -270,6 +270,30 @@ body::before{content:"";display:block;height:4px;background:var(--gradient);box-
   font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;
 }
 
+.viewtabs{display:flex;gap:8px;max-width:1440px;margin:0 auto;padding:16px 28px 0;flex-wrap:wrap}
+.viewtab{background:var(--surface);border:1px solid var(--line);color:var(--ink-2);border-radius:20px;padding:9px 18px;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;font-family:var(--sans);display:flex;align-items:center;gap:8px}
+.viewtab.on{border-color:var(--gold-line);color:var(--gold-2);background:var(--gold-soft)}
+.livedot{width:7px;height:7px;border-radius:50%;background:var(--live);display:inline-block;animation:pulse 1.6s infinite}
+.badge{background:var(--gold);color:#0b0b0d;border-radius:10px;font-size:.55rem;padding:1px 7px;font-weight:700;letter-spacing:.05em}
+.viewpage{max-width:1440px;margin:0 auto;padding:20px 28px 10px;display:none}
+.viewpage.on{display:block}
+.scorecard{border:1px solid var(--line);border-radius:var(--r);background:var(--surface);padding:14px 18px;margin-bottom:10px;display:grid;grid-template-columns:1fr auto auto;gap:14px;align-items:center}
+.scorecard .teams{font-size:.95rem}
+.scorecard .sc{font-family:var(--cond);font-size:1.5rem;letter-spacing:.06em;color:var(--gold-2)}
+.scorecard .meta{font-size:.62rem;color:var(--ink-3);letter-spacing:.12em;text-transform:uppercase;margin-top:3px}
+.scorecard .evt{font-size:.72rem;color:var(--ink-2);margin-top:4px}
+.bell{background:none;border:1px solid var(--line-2);border-radius:50%;width:38px;height:38px;font-size:1rem;cursor:pointer;color:var(--ink-3)}
+.bell.on{border-color:var(--gold-line);color:var(--gold-2);background:var(--gold-soft)}
+.plangrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:900px){.plangrid{grid-template-columns:1fr}}
+.plancard{border:1px solid var(--line);border-radius:var(--r);background:var(--surface);padding:18px}
+.plancard.low{border-top:3px solid var(--win)}.plancard.med{border-top:3px solid var(--gold)}.plancard.high{border-top:3px solid var(--live)}
+.plancard h3{font-family:var(--serif);font-weight:400;letter-spacing:.22em;font-size:.8rem;text-transform:uppercase;margin:0 0 4px}
+.risk{font-size:.55rem;letter-spacing:.2em;text-transform:uppercase;padding:3px 9px;border-radius:10px;border:1px solid var(--line-2);color:var(--ink-2)}
+.prow{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:.76rem}
+.prow b{white-space:nowrap}
+.ptotal{display:flex;justify-content:space-between;padding:9px 0 2px;font-size:.82rem}
+.alertrow{border:1px solid var(--line);border-radius:var(--r);background:var(--surface);padding:11px 16px;margin-bottom:8px;font-size:.78rem;color:var(--ink-2)}
 .truth{border:1px solid var(--line-2);border-radius:var(--r);background:linear-gradient(180deg,#0d1732,var(--surface));padding:16px 18px;margin-bottom:18px;box-shadow:0 0 24px rgba(59,130,246,.10)}
 .truth h2{font-family:var(--serif);font-weight:400;font-size:.85rem;letter-spacing:.26em;text-transform:uppercase;margin:0 0 4px}
 .truth table{width:100%;border-collapse:collapse;min-width:640px}
@@ -489,7 +513,13 @@ body::before{content:"";display:block;height:4px;background:var(--gradient);box-
 
 <!-- ================= MAIN ================= -->
 <div class="testnotice">Test app · Paper mode — tap any odds to build a slip · No real book connected · All model outputs are estimates, never guarantees · est.</div>
-<div class="wrap">
+<div class="viewtabs">
+  <button class="viewtab on" data-view="board" id="vtBoard">Board</button>
+  <button class="viewtab" data-view="live" id="vtLive"><span class="livedot"></span><span id="vtLiveTxt">Live Scores</span><span class="badge" id="liveCount">0</span></button>
+  <button class="viewtab" data-view="plans" id="vtPlans">Bet Plans</button>
+  <button class="viewtab" data-view="alerts" id="vtAlerts">🔔 Alerts <span class="badge" id="followCount">0</span></button>
+</div>
+<div class="wrap" id="view-board">
   <main>
     <div class="truth">
       <h2>Pinnacle Truth Meter</h2>
@@ -577,9 +607,40 @@ body::before{content:"";display:block;height:4px;background:var(--gradient);box-
 </div>
 </div>
 
+<div class="viewpage" id="view-live">
+  <div class="panel" style="margin-bottom:16px"><h2>Live Scores · All Sports</h2>
+  <p style="font-size:.74rem;color:var(--ink-2);line-height:1.6;margin:0">Every game on the board with the score, the clock, and what just happened — goals, touchdowns, who scored. Tap the <b style="color:var(--ink)">bell</b> on any game to follow it: its alerts collect in the Alerts tab. <b style="color:var(--ink)">Sample feed for the test build</b> — the live scores API connects in the same step as the real odds feed, and true push notifications to a locked phone arrive with the small server (or free through the Telegram bot step). In-app alerts work right now.</p></div>
+  <div id="liveList"></div>
+</div>
+<div class="viewpage" id="view-plans">
+  <div class="panel" style="margin-bottom:16px"><h2>Bet Plans · Pick Your Risk Level</h2>
+  <p style="font-size:.74rem;color:var(--ink-2);line-height:1.6;margin:0 0 12px">Tell COACH your bankroll and the profit you want to aim at. It builds three example plans from today's model picks — <b style="color:var(--ink)">low risk</b> (strong favorites, singles, $5–$10 style stakes), <b style="color:var(--ink)">medium</b> (a small parlay), <b style="color:var(--ink)">high</b> (a longshot parlay — small stake, big payout, loses most of the time). Examples only, built from the model's statistics — never a guarantee.</p>
+  <div class="keyrow"><label style="font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3)">Bankroll $</label><input id="planBank" type="number" value="100" style="max-width:110px;flex:none">
+  <label style="font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3)">Profit target $</label><input id="planTarget" type="number" value="500" style="max-width:110px;flex:none">
+  <button class="btn" id="planBuild">Build plans</button></div></div>
+  <div class="plangrid" id="planGrid"></div>
+</div>
+<div class="viewpage" id="view-alerts">
+  <div class="panel" style="margin-bottom:16px"><h2>Alerts · Your Followed Games</h2>
+  <p style="font-size:.74rem;color:var(--ink-2);line-height:1.6;margin:0 0 10px">Choose what you want to be told about. Follow games with the bell in Live Scores — every goal, score change and final result for those games lands here, the same information a phone push will carry.</p>
+  <div style="display:flex;gap:16px;flex-wrap:wrap;font-size:.76rem;color:var(--ink-2)">
+    <label><input type="checkbox" class="npref" value="goals" checked> Goals &amp; scores</label>
+    <label><input type="checkbox" class="npref" value="finals" checked> Final results</label>
+    <label><input type="checkbox" class="npref" value="picks" checked> Model pick alerts</label>
+  </div></div>
+  <div id="alertList"></div>
+</div>
 <div class="toast" id="toast"></div>
 
 <script>
+/* i18n core — defined first, renderers below use T() */
+const I18N={
+en:{paper:'Paper · Test',balance:'Paper Balance',deposit:'Deposit',account:'Account',search:'Search events, teams, leagues',slip:'Bet Slip',parlay:'Parlay',singles:'Singles',stake:'Stake',totalOdds:'Total odds',potential:'Potential return',placeParlay:'Place Parlay',placeBets:'Place Bets',placeBet:'Place Bet',empty:'Your slip is empty',tapBegin:'Tap any odds to begin',split:'Betting split',allMarkets:'All markets →',handicap:'Handicap',totalGoals:'Total Goals',matchResult:'Match Result',live:'Live',events:'events',event:'event',book:'Book',connectFirst:'Connect a book above first',openBook:'Open book & place →',youCanWin:'You can win · potential return',combined:'Combined odds',picks:'picks',pick:'pick',profit:'Profit',coachModel:'Coach model · est.',lean:'Lean',proj:'Proj.',winChance:'Win chance',noEvents:'No events in this league',noEvents2:'No events available',day:'☀ Day',night:'🌙 Night'},
+es:{paper:'Papel · Prueba',balance:'Saldo Papel',deposit:'Depositar',account:'Cuenta',search:'Buscar eventos, equipos, ligas',slip:'Boleto de Apuestas',parlay:'Parlay',singles:'Simples',stake:'Apuesta',totalOdds:'Cuota total',potential:'Retorno potencial',placeParlay:'Apostar Parlay',placeBets:'Apostar',placeBet:'Apostar',empty:'Tu boleto está vacío',tapBegin:'Toca una cuota para empezar',split:'Reparto de apuestas',allMarkets:'Todos los mercados →',handicap:'Hándicap',totalGoals:'Total de Goles',matchResult:'Resultado',live:'En vivo',events:'eventos',event:'evento',book:'Casa',connectFirst:'Conecta una casa arriba primero',openBook:'Abrir la casa y apostar →',youCanWin:'Puedes ganar · retorno potencial',combined:'Cuota combinada',picks:'selecciones',pick:'selección',profit:'Ganancia',coachModel:'Modelo Coach · est.',lean:'Tendencia',proj:'Proy.',winChance:'Prob. de victoria',noEvents:'Sin eventos en esta liga',noEvents2:'Sin eventos disponibles',day:'☀ Día',night:'🌙 Noche'},
+pt:{paper:'Papel · Teste',balance:'Saldo Papel',deposit:'Depositar',account:'Conta',search:'Buscar eventos, times, ligas',slip:'Bilhete de Apostas',parlay:'Múltipla',singles:'Simples',stake:'Aposta',totalOdds:'Odd total',potential:'Retorno potencial',placeParlay:'Apostar Múltipla',placeBets:'Apostar',placeBet:'Apostar',empty:'Seu bilhete está vazio',tapBegin:'Toque em uma odd para começar',split:'Divisão de apostas',allMarkets:'Todos os mercados →',handicap:'Handicap',totalGoals:'Total de Gols',matchResult:'Resultado',live:'Ao vivo',events:'eventos',event:'evento',book:'Casa',connectFirst:'Conecte uma casa acima primeiro',openBook:'Abrir a casa e apostar →',youCanWin:'Você pode ganhar · retorno potencial',combined:'Odd combinada',picks:'seleções',pick:'seleção',profit:'Lucro',coachModel:'Modelo Coach · est.',lean:'Tendência',proj:'Proj.',winChance:'Chance de vitória',noEvents:'Sem eventos nesta liga',noEvents2:'Sem eventos disponíveis',day:'☀ Dia',night:'🌙 Noite'}};
+let LANG=localStorage.getItem('coach-lang')||'en';
+const T=k=>(I18N[LANG]&&I18N[LANG][k])||I18N.en[k]||k;
+
 /* ============================================================
    SOCCER — GLOBAL LEAGUES
    ============================================================ */
@@ -1320,15 +1381,107 @@ if(localStorage.getItem('coach-odds-key')){document.getElementById('keyStatus').
 const _render=render; render=function(){_render(); renderTruth(); if(localStorage.getItem('coach-odds-key')) fetchPinnacle();};
 
 
+
+/* ============================================================
+   VIEWS · LIVE SCORES · ALERTS · BET PLANS
+   ============================================================ */
+function showView(v){
+  document.querySelectorAll('.viewtab').forEach(t=>t.classList.toggle('on',t.dataset.view===v));
+  document.getElementById('view-board').style.display = v==='board'?'grid':'none';
+  ['live','plans','alerts'].forEach(x=>document.getElementById('view-'+x).classList.toggle('on',x===v));
+  if(v==='live') renderLive(); if(v==='plans') buildPlans(); if(v==='alerts') renderAlerts();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+document.querySelectorAll('.viewtab').forEach(t=>t.addEventListener('click',()=>showView(t.dataset.view)));
+/* --- simulated live feed (sample until scores API connects) --- */
+function lh(s){let x=0;for(let i=0;i<s.length;i++)x=(x*31+s.charCodeAt(i))>>>0;return x}
+function liveGames(){
+  const out=[];
+  SOCCER.slice(0,8).forEach((ev,i)=>{
+    const st=i%3; const hs=lh(ev.home.n)%3, as=lh(ev.away.n+'x')%3;
+    const scorer=ev.home.n;
+    out.push({key:'soc'+i,sport:ev.lg,teams:ev.home.n+' vs '+ev.away.n,score:hs+' – '+as,
+      status:st===0?("LIVE "+(18+i*9)+"'"):st===1?'FT':ev.time,
+      evt:st===2?'Not started':(hs>0?('Goal · '+scorer+' '+ev.home.n):'No goals yet')});
+  });
+  Object.keys(DATA).forEach(sp=>{ (DATA[sp]||[]).slice(0,2).forEach((ev,i)=>{
+    const [a,b]=ev.teams; const st=(a.name.length+i)%3;
+    const s1=lh(a.name)%28, s2=lh(b.name)%28;
+    out.push({key:sp+i,sport:sp,teams:a.name+' @ '+b.name,score:st===2?'–':(s1+' – '+s2),
+      status:st===0?'LIVE · Q'+(1+i):st===1?'FT':ev.time,
+      evt:st===2?'Not started':('Last score · '+a.name)});
+  });});
+  return out;
+}
+let followSet=new Set(JSON.parse(localStorage.getItem('coach-follow')||'[]'));
+function saveFollow(){localStorage.setItem('coach-follow',JSON.stringify([...followSet]));document.getElementById('followCount').textContent=followSet.size}
+function renderLive(){
+  const games=liveGames();
+  document.getElementById('liveCount').textContent=games.filter(g=>g.status.includes('LIVE')).length;
+  document.getElementById('liveList').innerHTML=games.map(g=>`
+    <div class="scorecard"><div><div class="teams">${g.teams}</div><div class="meta">${g.sport} · ${g.status}</div><div class="evt">${g.evt}</div></div>
+    <div class="sc">${g.score}</div>
+    <button class="bell ${followSet.has(g.key)?'on':''}" data-follow="${g.key}" title="Follow this game">🔔</button></div>`).join('');
+  document.querySelectorAll('[data-follow]').forEach(b=>b.addEventListener('click',()=>{
+    const k=b.dataset.follow; followSet.has(k)?followSet.delete(k):followSet.add(k); saveFollow(); renderLive();
+    toast(followSet.has(k)?'Following — alerts on':'Unfollowed');
+  }));
+  saveFollow();
+}
+function renderAlerts(){
+  const prefs=[...document.querySelectorAll('.npref')].filter(c=>c.checked).map(c=>c.value);
+  const games=liveGames().filter(g=>followSet.has(g.key));
+  const box=document.getElementById('alertList');
+  if(!games.length){box.innerHTML='<div class="alertrow">No games followed yet. Open Live Scores and tap the bell on the games you care about.</div>';return}
+  box.innerHTML=games.map(g=>{
+    const rows=[];
+    if(prefs.includes('goals')&&g.evt!=='Not started'&&g.evt!=='No goals yet') rows.push('⚽ '+g.evt+' — '+g.teams+' ('+g.score+')');
+    if(prefs.includes('finals')&&g.status==='FT') rows.push('🏁 Final: '+g.teams+' '+g.score);
+    if(prefs.includes('picks')) rows.push('🎯 Model is watching '+g.teams+' — see the Truth Meter for the edge');
+    return rows.length?rows.map(r=>`<div class="alertrow">${r}</div>`).join(''):`<div class="alertrow">${g.teams} — followed, no alerts yet (${g.status})</div>`;
+  }).join('');
+}
+document.querySelectorAll('.npref').forEach(c=>c.addEventListener('change',renderAlerts));
+/* --- bet plans by risk level --- */
+const dec=toDecimal;
+function buildPlans(){
+  const bank=parseFloat(document.getElementById('planBank').value)||100;
+  const target=parseFloat(document.getElementById('planTarget').value)||500;
+  apSport='ALL'; apCat='ML'; const pool=apCandidates().map(x=>({label:x.label,meta:x.detail+' · '+x.sport,odds:x.price,prob:x.conf})).sort((a,b)=>b.prob-a.prob);
+  const card=(cls,risk,title,rows,totalStake,pot,note)=>{
+    const profit=pot-totalStake;
+    return `<div class="plancard ${cls}"><div style="display:flex;justify-content:space-between;align-items:center"><h3>${title}</h3><span class="risk">${risk}</span></div>
+    ${rows}
+    <div class="ptotal"><span>Total staked</span><b>${money(totalStake)}</b></div>
+    <div class="ptotal"><span>Potential return</span><b>${money(pot)}</b></div>
+    <div class="ptotal"><span>Potential profit</span><b style="color:var(--win)">${money(profit)}</b></div>
+    <p style="font-size:.66rem;color:var(--ink-3);line-height:1.55;margin:8px 0 0">${note}</p></div>`;
+  };
+  // LOW: top favorites as singles, ~10% of bankroll each (min $5)
+  const low=pool.filter(x=>x.prob>=.62).slice(0,3);
+  const lowStake=Math.max(5,Math.round(bank*.10));
+  const lowRows=low.map(x=>`<div class="prow"><span>${x.label}<br><span style="color:var(--ink-3);font-size:.66rem">${x.meta} · model ${Math.round(x.prob*100)}% est.</span></span><b>${money(lowStake)} @ ${priceTxt(x.odds)}</b></div>`).join('');
+  const lowPot=low.reduce((s,x)=>s+lowStake*dec(x.odds),0);
+  // MEDIUM: 3-leg parlay, 5% of bankroll
+  const med=pool.filter(x=>x.prob>=.55).slice(1,4);
+  const medOdds=med.reduce((s,x)=>s*dec(x.odds),1); const medStake=Math.max(5,Math.round(bank*.05));
+  const medRows=med.map(x=>`<div class="prow"><span>${x.label}<br><span style="color:var(--ink-3);font-size:.66rem">${x.meta} · model ${Math.round(x.prob*100)}% est.</span></span><b>${priceTxt(x.odds)}</b></div>`).join('')+`<div class="prow"><span>Combined odds</span><b>${medOdds.toFixed(2)}</b></div><div class="prow"><span>Stake to chase the $${target} target at these odds</span><b>${money(target/Math.max(.01,medOdds-1))}</b></div>`;
+  // HIGH: 4-leg longshot parlay, 2.5% of bankroll
+  const high=pool.slice(3,7);
+  const highOdds=high.reduce((s,x)=>s*dec(x.odds),1); const highStake=Math.max(2,Math.round(bank*.025));
+  const highRows=high.map(x=>`<div class="prow"><span>${x.label}<br><span style="color:var(--ink-3);font-size:.66rem">${x.meta} · model ${Math.round(x.prob*100)}% est.</span></span><b>${priceTxt(x.odds)}</b></div>`).join('')+`<div class="prow"><span>Combined odds</span><b>${highOdds.toFixed(2)}</b></div>`;
+  document.getElementById('planGrid').innerHTML =
+    card('low','Low risk','Steady Singles',lowRows,lowStake*low.length,lowPot,'Singles on the model\u2019s strongest favorites. Each bet stands alone — one loss doesn\u2019t kill the others. Slowest growth, fewest bad nights.') +
+    card('med','Medium risk','Value Parlay',medRows,medStake,medStake*medOdds,'Three solid picks combined. All three must win. The middle row shows the exact stake that would return your $'+target+' profit target if this parlay hits.') +
+    card('high','High risk','Longshot Parlay',highRows,highStake,highStake*highOdds,'Four picks, one ticket, big number. This loses most of the time — that\u2019s why the stake is the smallest. Lottery money only, never rent money.');
+}
+document.getElementById('planBuild').addEventListener('click',buildPlans);
+document.getElementById('liveCount').textContent=liveGames().filter(g=>g.status.includes('LIVE')).length;
+saveFollow();
+
 /* ============================================================
    LANGUAGE (EN/ES/PT) + DAY/NIGHT — whole interface
    ============================================================ */
-const I18N={
-en:{paper:'Paper · Test',balance:'Paper Balance',deposit:'Deposit',account:'Account',search:'Search events, teams, leagues',slip:'Bet Slip',parlay:'Parlay',singles:'Singles',stake:'Stake',totalOdds:'Total odds',potential:'Potential return',placeParlay:'Place Parlay',placeBets:'Place Bets',placeBet:'Place Bet',empty:'Your slip is empty',tapBegin:'Tap any odds to begin',split:'Betting split',allMarkets:'All markets →',handicap:'Handicap',totalGoals:'Total Goals',matchResult:'Match Result',live:'Live',events:'events',event:'event',book:'Book',connectFirst:'Connect a book above first',openBook:'Open book & place →',youCanWin:'You can win · potential return',combined:'Combined odds',picks:'picks',pick:'pick',profit:'Profit',coachModel:'Coach model · est.',lean:'Lean',proj:'Proj.',winChance:'Win chance',noEvents:'No events in this league',noEvents2:'No events available',day:'☀ Day',night:'🌙 Night'},
-es:{paper:'Papel · Prueba',balance:'Saldo Papel',deposit:'Depositar',account:'Cuenta',search:'Buscar eventos, equipos, ligas',slip:'Boleto de Apuestas',parlay:'Parlay',singles:'Simples',stake:'Apuesta',totalOdds:'Cuota total',potential:'Retorno potencial',placeParlay:'Apostar Parlay',placeBets:'Apostar',placeBet:'Apostar',empty:'Tu boleto está vacío',tapBegin:'Toca una cuota para empezar',split:'Reparto de apuestas',allMarkets:'Todos los mercados →',handicap:'Hándicap',totalGoals:'Total de Goles',matchResult:'Resultado',live:'En vivo',events:'eventos',event:'evento',book:'Casa',connectFirst:'Conecta una casa arriba primero',openBook:'Abrir la casa y apostar →',youCanWin:'Puedes ganar · retorno potencial',combined:'Cuota combinada',picks:'selecciones',pick:'selección',profit:'Ganancia',coachModel:'Modelo Coach · est.',lean:'Tendencia',proj:'Proy.',winChance:'Prob. de victoria',noEvents:'Sin eventos en esta liga',noEvents2:'Sin eventos disponibles',day:'☀ Día',night:'🌙 Noche'},
-pt:{paper:'Papel · Teste',balance:'Saldo Papel',deposit:'Depositar',account:'Conta',search:'Buscar eventos, times, ligas',slip:'Bilhete de Apostas',parlay:'Múltipla',singles:'Simples',stake:'Aposta',totalOdds:'Odd total',potential:'Retorno potencial',placeParlay:'Apostar Múltipla',placeBets:'Apostar',placeBet:'Apostar',empty:'Seu bilhete está vazio',tapBegin:'Toque em uma odd para começar',split:'Divisão de apostas',allMarkets:'Todos os mercados →',handicap:'Handicap',totalGoals:'Total de Gols',matchResult:'Resultado',live:'Ao vivo',events:'eventos',event:'evento',book:'Casa',connectFirst:'Conecte uma casa acima primeiro',openBook:'Abrir a casa e apostar →',youCanWin:'Você pode ganhar · retorno potencial',combined:'Odd combinada',picks:'seleções',pick:'seleção',profit:'Lucro',coachModel:'Modelo Coach · est.',lean:'Tendência',proj:'Proj.',winChance:'Chance de vitória',noEvents:'Sem eventos nesta liga',noEvents2:'Sem eventos disponíveis',day:'☀ Dia',night:'🌙 Noite'}};
-let LANG=localStorage.getItem('coach-lang')||'en';
-const T=k=>(I18N[LANG]&&I18N[LANG][k])||I18N.en[k]||k;
 function applyLang(){
   document.querySelectorAll('.langbtn').forEach(b=>b.classList.toggle('on',b.dataset.lang===LANG));
   const q=s=>document.querySelector(s);
