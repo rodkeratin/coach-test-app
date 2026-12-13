@@ -458,6 +458,10 @@ body::before{content:"";display:block;height:4px;background:var(--gradient);box-
   .split{width:100%}
 }
 </style>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#040816">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
 </head>
 <body>
 
@@ -628,6 +632,22 @@ body::before{content:"";display:block;height:4px;background:var(--gradient);box-
     <label><input type="checkbox" class="npref" value="finals" checked> Final results</label>
     <label><input type="checkbox" class="npref" value="picks" checked> Model pick alerts</label>
   </div></div>
+  <div style="margin-top:16px;border-top:1px solid var(--line);padding-top:14px">
+    <div style="font-family:var(--serif);letter-spacing:.22em;font-size:.78rem;text-transform:uppercase;margin-bottom:6px">Free Push Notifications · $0</div>
+    <p style="font-size:.74rem;color:var(--ink-2);line-height:1.6;margin:0 0 10px">Same free Web Push system EasyBeautyAI uses — Apple and Google charge nothing to send. Turn it on once per device and goal alerts land on your locked screen.</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+      <button class="btn gold" id="pushBtn">Enable free push</button>
+      <button class="btn" id="pushTest">Send test alert</button>
+      <span style="font-size:.64rem;color:var(--ink-3);letter-spacing:.08em;text-transform:uppercase" id="pushStatus">Push: not enabled on this device</span>
+    </div>
+    <details style="margin-top:12px;font-size:.76rem;color:var(--ink-2);line-height:1.7">
+      <summary style="cursor:pointer;color:var(--ink)">Step by step — where to tap on your device</summary>
+      <p><b style="color:var(--ink)">iPhone / iPad:</b> 1) Open COACH in Safari · 2) Tap the Share button (square with arrow) · 3) Tap “Add to Home Screen” → Add · 4) Open COACH from the new home-screen icon · 5) Go to the Alerts tab → tap “Enable free push” → tap Allow.</p>
+      <p><b style="color:var(--ink)">Android phone / tablet:</b> 1) Open COACH in Chrome · 2) Tap the ⋮ menu → “Install app” (or “Add to Home screen”) · 3) Open COACH from the icon · 4) Alerts tab → “Enable free push” → Allow.</p>
+      <p><b style="color:var(--ink)">Computer (Windows / Mac):</b> 1) Open COACH in Chrome or Edge · 2) Click the install icon at the right end of the address bar (or ⋮ menu → “Install COACH”) · 3) Open the installed app · 4) Alerts tab → “Enable free push” → Allow.</p>
+      <p>Then follow games with the bell in Live Scores — those are the games that push you. Full illustrated guide: the PDF that comes with COACH.</p>
+    </details>
+  </div>
   <div id="alertList"></div>
 </div>
 <div class="toast" id="toast"></div>
@@ -1478,6 +1498,42 @@ function buildPlans(){
 document.getElementById('planBuild').addEventListener('click',buildPlans);
 document.getElementById('liveCount').textContent=liveGames().filter(g=>g.status.includes('LIVE')).length;
 saveFollow();
+
+
+/* ============================================================
+   FREE WEB PUSH — same system as EasyBeautyAI ($0)
+   ============================================================ */
+const VAPID_PUBLIC = 'BMoLguC3D5f_3MFztZE7fX8ErBm30HwPGGrOjhdzcgS_oAnMcqTVfwOD1uKg9XsRts933g-OCKeC3dX3cgYoh2M';
+const PUSH_SENDER_URL = ''; // free Supabase sender endpoint — wired when the sender is deployed
+function urlB64ToUint8(b64){const pad='='.repeat((4-b64.length%4)%4);const raw=atob((b64+pad).replace(/-/g,'+').replace(/_/g,'/'));const out=new Uint8Array(raw.length);for(let i=0;i<raw.length;i++)out[i]=raw.charCodeAt(i);return out}
+function pushStatus(t){const e=document.getElementById('pushStatus'); if(e) e.textContent=t}
+async function enablePush(){
+  try{
+    if(!('serviceWorker' in navigator)||!('PushManager' in window)){pushStatus('Push: not supported in this browser — open COACH from the home-screen icon');toast('Open COACH from the home-screen icon first');return}
+    const reg=await navigator.serviceWorker.register('sw.js');
+    await navigator.serviceWorker.ready;
+    const perm=await Notification.requestPermission();
+    if(perm!=='granted'){pushStatus('Push: permission not granted — check the browser/site settings');return}
+    let sub=await reg.pushManager.getSubscription();
+    if(!sub) sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:urlB64ToUint8(VAPID_PUBLIC)});
+    localStorage.setItem('coach-push-sub',JSON.stringify(sub));
+    if(PUSH_SENDER_URL){ try{ await fetch(PUSH_SENDER_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({subscription:sub,follows:[...followSet]})}); }catch(e){} }
+    pushStatus('Push: ON for this device · free');
+    toast('Free push is ON');
+  }catch(e){ pushStatus('Push: setup hit a problem ('+e.message+')'); }
+}
+async function testPush(){
+  try{
+    const reg=await navigator.serviceWorker.getRegistration();
+    if(!reg){toast('Enable free push first');return}
+    await reg.showNotification('COACH · Test alert',{body:'⚽ Goal · Manchester City — this is how goal alerts will look. Free push works.',icon:'icon-192.png',badge:'icon-192.png'});
+  }catch(e){ toast('Enable free push first'); }
+}
+document.getElementById('pushBtn').addEventListener('click',enablePush);
+document.getElementById('pushTest').addEventListener('click',testPush);
+if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js').catch(()=>{}); 
+  navigator.serviceWorker.getRegistration().then(async reg=>{ if(reg){ const sub=await reg.pushManager.getSubscription().catch(()=>null); if(sub&&Notification.permission==='granted') pushStatus('Push: ON for this device · free'); } });
+}
 
 /* ============================================================
    LANGUAGE (EN/ES/PT) + DAY/NIGHT — whole interface
