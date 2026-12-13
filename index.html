@@ -582,7 +582,7 @@ html{font-size:22.4px}
     <div class="brand"><svg width="40" height="40" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="rgBrand" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF3B30"/><stop offset=".55" stop-color="#E0001E"/><stop offset="1" stop-color="#A80012"/></linearGradient></defs><path d="M20 6 H80 Q62 26 58 41 L59 42 Q74 36 94 20 V80 Q74 64 59 58 L58 59 Q63 74 80 94 H20 Q37 74 42 59 L41 58 Q26 64 6 80 V20 Q26 36 41 42 L42 41 Q38 26 20 6 Z" fill="url(#rgBrand)" stroke="rgba(0,0,0,.22)" stroke-width="1"/></svg><span><b>COACH</b>&nbsp;<span class="pro">PRO</span></span></div>
 
     <div class="search">
-      <input type="text" placeholder="Search events, teams, leagues">
+      <input type="text" data-i18n-ph="search" placeholder="Search events, teams, leagues">
     </div>
 
     <div class="topctl">
@@ -593,15 +593,15 @@ html{font-size:22.4px}
     </div>
     <div class="top-right">
       <div class="acct">
-        <span class="k">Mode</span>
-        <span class="v">Paper · Test</span>
+        <span class="k" data-i18n="mode">Mode</span>
+        <span class="v" data-i18n="paper">Paper · Test</span>
       </div>
       <div class="acct">
-        <span class="k">Paper Balance</span>
+        <span class="k" data-i18n="balance">Paper Balance</span>
         <span class="v gold">$1,284.50</span>
       </div>
-      <button class="btn">Deposit</button>
-      <button class="btn btn-gold">Account</button>
+      <button class="btn" data-i18n="deposit">Deposit</button>
+      <button class="btn btn-gold" data-i18n="account">Account</button>
     </div>
   </div>
 </div>
@@ -627,23 +627,23 @@ html{font-size:22.4px}
 </div>
 
 <!-- ================= MAIN ================= -->
-<div class="testnotice">Test app · Paper mode — tap any odds to build a slip · No real book connected · All model outputs are estimates, never guarantees · est.</div>
+<div class="testnotice" data-i18n="testNotice">Test app · Paper mode — tap any odds to build a slip · No real book connected · All model outputs are estimates, never guarantees · est.</div>
 <div class="viewtabs">
-  <button class="viewtab on" data-view="board" id="vtBoard">Board</button>
-  <button class="viewtab" data-view="live" id="vtLive"><span class="livedot"></span><span id="vtLiveTxt">Live Scores</span><span class="badge" id="liveCount">0</span></button>
-  <button class="viewtab" data-view="plans" id="vtPlans">Bet Plans</button>
-  <button class="viewtab" data-view="alerts" id="vtAlerts">🔔 Alerts <span class="badge" id="followCount">0</span></button>
+  <button class="viewtab on" data-view="board" id="vtBoard" data-i18n="viewBoard">Board</button>
+  <button class="viewtab" data-view="live" id="vtLive"><span class="livedot"></span><span id="vtLiveTxt" data-i18n="viewLive">Live Scores</span><span class="badge" id="liveCount">0</span></button>
+  <button class="viewtab" data-view="plans" id="vtPlans" data-i18n="viewPlans">Bet Plans</button>
+  <button class="viewtab" data-view="alerts" id="vtAlerts">🔔 <span data-i18n="viewAlerts">Alerts</span> <span class="badge" id="followCount">0</span></button>
 </div>
 <div class="wrap" id="view-board">
   <main>
     <div class="truth">
-      <div class="minhead"><h2>Pinnacle Truth Meter</h2><button class="minbtn" data-minpanel title="Minimize / expand">▾</button></div>
-      <p style="font-size:.72rem;color:var(--ink-2);line-height:1.55;margin:0">Pinnacle's lines are the sharpest in the world — the truth meter. This panel puts <b style="color:var(--ink)">Pinnacle's price</b> next to <b style="color:var(--ink)">our model's %</b> and the <b style="color:var(--ink)">book price</b> for the same side. When our model beats Pinnacle's price by a lot, be careful — Pinnacle is usually right. When the book's price is softer than Pinnacle's, that's the real edge. <span id="truthMode">Showing SAMPLE sharp lines until the feed is connected.</span></p>
-      <div class="tablewrap" style="overflow-x:auto"><table><thead><tr><th>Event</th><th>Side</th><th>Pinnacle</th><th>Model %</th><th>Book price</th><th>Edge vs book</th><th>vs Pinnacle</th></tr></thead><tbody id="truthBody"></tbody></table></div>
+      <div class="minhead"><h2 data-i18n="truthTitle">Pinnacle Truth Meter</h2><button class="minbtn" data-minpanel data-i18n-title="minimizeTitle" title="Minimize / expand">▾</button></div>
+      <p style="font-size:.72rem;color:var(--ink-2);line-height:1.55;margin:0"><span data-i18n-html="truthIntroHtml">Pinnacle's lines are the sharpest in the world — the truth meter. This panel puts <b style="color:var(--ink)">Pinnacle's price</b> next to <b style="color:var(--ink)">our model's %</b> and the <b style="color:var(--ink)">book price</b> for the same side. When our model beats Pinnacle's price by a lot, be careful — Pinnacle is usually right. When the book's price is softer than Pinnacle's, that's the real edge. </span><span id="truthMode">Showing SAMPLE sharp lines until the feed is connected.</span></p>
+      <div class="tablewrap" style="overflow-x:auto"><table><thead><tr><th data-i18n="thEvent">Event</th><th data-i18n="thSide">Side</th><th>Pinnacle</th><th data-i18n="thModel">Model %</th><th data-i18n="thBookPrice">Book price</th><th data-i18n="thEdgeBook">Edge vs book</th><th data-i18n="thVsPinnacle">vs Pinnacle</th></tr></thead><tbody id="truthBody"></tbody></table></div>
       <div class="keyrow">
-        <input id="oddsKey" type="password" placeholder="The Odds API key — free, no Pinnacle account needed">
-        <button class="btn" id="saveKey">Connect feed</button>
-        <a class="btn" href="https://the-odds-api.com" target="_blank" rel="noopener" style="text-decoration:none;display:inline-flex;align-items:center">Get a free key</a>
+        <input id="oddsKey" type="password" data-i18n-ph="keyPlaceholder" placeholder="The Odds API key — free, no Pinnacle account needed">
+        <button class="btn" id="saveKey" data-i18n="connectFeed">Connect feed</button>
+        <a class="btn" href="https://the-odds-api.com" target="_blank" rel="noopener" style="text-decoration:none;display:inline-flex;align-items:center" data-i18n="getFreeKey">Get a free key</a>
         <span style="font-size:.62rem;color:var(--ink-3);letter-spacing:.1em;text-transform:uppercase" id="keyStatus">Feed: not connected · key stays only on this phone</span>
       </div>
     </div>
@@ -657,37 +657,37 @@ html{font-size:22.4px}
   <!-- BET SLIP -->
   <div class="sidecol">
   <aside class="autopanel">
-    <div class="ap-head"><h2>Connect a Book</h2><span style="display:flex;gap:8px;align-items:center"><span class="ap-toggle" style="cursor:default">STEP BY STEP</span><button class="minbtn" data-minpanel title="Minimize / expand">▾</button></span></div>
+    <div class="ap-head"><h2 data-i18n="connectBook">Connect a Book</h2><span style="display:flex;gap:8px;align-items:center"><span class="ap-toggle" style="cursor:default" data-i18n="stepByStep">STEP BY STEP</span><button class="minbtn" data-minpanel data-i18n-title="minimizeTitle" title="Minimize / expand">▾</button></span></div>
     <div class="ap-body">
-      <p style="font-size:.74rem;color:var(--ink-2);line-height:1.55;margin:0 0 6px"><b style="color:var(--ink)">How connecting really works:</b><br>
+      <p data-i18n-html="bookHowHtml" style="font-size:.74rem;color:var(--ink-2);line-height:1.55;margin:0 0 6px"><b style="color:var(--ink)">How connecting really works:</b><br>
       1 · Tap <b>Create account</b> — the book's own official site opens.<br>
       2 · Sign up and add your bank <b>on the book's site, never inside COACH</b>. COACH never sees your bank or your book password.<br>
       3 · Come back and tap <b>Connect</b>. That book becomes your place-bet target below.<br>
       4 · Build any bet in COACH, then tap <b>Open book &amp; place</b> in the slip — the book opens with your picks listed, you confirm there, COACH records it.</p>
       <div id="bkList"></div>
-      <div class="fine">US books (DraftKings, FanDuel, MGM…) give no public bet-placement API — manual confirm is the legal route. Pinnacle / Betfair API = later step.</div>
+      <div class="fine" data-i18n="bookFine">US books (DraftKings, FanDuel, MGM…) give no public bet-placement API — manual confirm is the legal route. Pinnacle / Betfair API = later step.</div>
     </div>
   </aside>
   <aside class="autopanel">
-    <div class="ap-head"><h2>Auto Bet · Model Picks</h2><span style="display:flex;gap:8px;align-items:center"><button class="ap-toggle" id="apToggle">AUTO · ON</button><button class="minbtn" data-minpanel title="Minimize / expand">▾</button></span></div>
+    <div class="ap-head"><h2 data-i18n="autoTitle">Auto Bet · Model Picks</h2><span style="display:flex;gap:8px;align-items:center"><button class="ap-toggle" id="apToggle">AUTO · ON</button><button class="minbtn" data-minpanel data-i18n-title="minimizeTitle" title="Minimize / expand">▾</button></span></div>
     <div class="ap-body">
-      <div class="ap-lbl">1 · Pick your sports — or All</div>
+      <div class="ap-lbl" data-i18n="apStep1">1 · Pick your sports — or All</div>
       <div class="chips" id="apSports"></div>
-      <div class="ap-lbl">2 · Pick your categories — or All</div>
+      <div class="ap-lbl" data-i18n="apStep2">2 · Pick your categories — or All</div>
       <div class="chips" id="apCats"></div>
-      <div class="ap-lbl">3 · Auto picks from the statistics · est.</div>
+      <div class="ap-lbl" data-i18n="apStep3">3 · Auto picks from the statistics · est.</div>
       <div id="apPicks"></div>
-      <div class="ap-lbl">4 · Your amount</div>
-      <div class="stake-row"><label>Stake $</label><input class="stake-input" id="apStake" type="number" min="1" value="25"></div>
+      <div class="ap-lbl" data-i18n="apStep4">4 · Your amount</div>
+      <div class="stake-row"><label id="apStakeLbl">Stake $</label><input class="stake-input" id="apStake" type="number" min="1" value="25"></div>
       <div class="quick" id="apQuick"><button data-amt="10">10</button><button data-amt="25">25</button><button data-amt="50">50</button><button data-amt="100">100</button></div>
-      <div class="ap-win"><div class="k">You can win · potential return</div><div class="v" id="apWin">$0.00</div><div class="k" id="apMeta">Combined odds 0.00 · 0 picks</div></div>
-      <button class="place" id="apSend">Send auto picks to slip</button>
-      <div class="fine">Paper mode · model estimates, never guarantees</div>
+      <div class="ap-win"><div class="k" data-i18n="youCanWin">You can win · potential return</div><div class="v" id="apWin">$0.00</div><div class="k" id="apMeta">Combined odds 0.00 · 0 picks</div></div>
+      <button class="place" id="apSend" data-i18n="sendToSlip">Send auto picks to slip</button>
+      <div class="fine" data-i18n="paperFine">Paper mode · model estimates, never guarantees</div>
     </div>
   </aside>
   <aside class="slip">
     <div class="slip-head">
-      <h2>Bet Slip</h2>
+      <h2 data-i18n="slip">Bet Slip</h2>
       <span class="slip-count" id="slipCount">0</span>
     </div>
 
@@ -700,7 +700,7 @@ html{font-size:22.4px}
 
     <div class="slip-foot" id="slipFoot" style="display:none">
       <div class="stake-row">
-        <label>Stake</label>
+        <label id="slipStakeLbl">Stake</label>
         <input class="stake-input" id="stake" type="number" min="1" step="1" value="25">
       </div>
       <div class="quick">
@@ -713,63 +713,60 @@ html{font-size:22.4px}
         <div class="t-row"><span>Total odds</span><b id="totalOdds">0.00</b></div>
         <div class="t-row payout"><span>Potential return</span><b id="payout">$0.00</b></div>
       </div>
-      <div class="stake-row"><label>Book</label><select class="stake-input" id="bookSel" style="font-size:.8rem"></select></div>
+      <div class="stake-row"><label id="slipBookLbl">Book</label><select class="stake-input" id="bookSel" style="font-size:.8rem"></select></div>
       <button class="place" id="openBookBtn" style="margin-bottom:8px">Open book &amp; place →</button>
       <button class="place" id="placeBtn">Place Bet</button>
-      <div class="fine">21+ · Gamble responsibly · 1-800-GAMBLER</div>
+      <div class="fine" data-i18n="gambleFine">21+ · Gamble responsibly · 1-800-GAMBLER</div>
     </div>
   </aside>
 </div>
 </div>
 
 <div class="viewpage" id="view-live">
-  <div class="panel" style="margin-bottom:16px"><h2>Live Scores · All Sports</h2>
-  <p style="font-size:.74rem;color:var(--ink-2);line-height:1.6;margin:0">Every game on the board with the score, the clock, and what just happened — goals, touchdowns, who scored. Tap the <b style="color:var(--ink)">bell</b> on any game to follow it: its alerts collect in the Alerts tab. <b style="color:var(--ink)">Sample feed for the test build</b> — the live scores API connects in the same step as the real odds feed, and true push notifications to a locked phone arrive with the small server (or free through the Telegram bot step). In-app alerts work right now.</p></div>
+  <div class="panel" style="margin-bottom:16px"><h2 data-i18n="liveTitle">Live Scores · All Sports</h2>
+  <p data-i18n-html="liveIntroHtml" style="font-size:.74rem;color:var(--ink-2);line-height:1.6;margin:0">Every game on the board with the score, the clock, and what just happened — goals, touchdowns, who scored. Tap the <b style="color:var(--ink)">bell</b> on any game to follow it: its alerts collect in the Alerts tab. <b style="color:var(--ink)">Sample feed for the test build</b> — the live scores API connects in the same step as the real odds feed, and true push notifications to a locked phone arrive with the small server (or free through the Telegram bot step). In-app alerts work right now.</p></div>
   <div id="liveList"></div>
 </div>
 <div class="viewpage" id="view-plans">
-  <div class="panel" style="margin-bottom:16px"><h2>Bet Plans · Pick Your Risk Level</h2>
-  <p style="font-size:.74rem;color:var(--ink-2);line-height:1.6;margin:0 0 12px">Tell COACH your bankroll and the profit you want to aim at. It builds three example plans from today's model picks — <b style="color:var(--ink)">low risk</b> (strong favorites, singles, $5–$10 style stakes), <b style="color:var(--ink)">medium</b> (a small parlay), <b style="color:var(--ink)">high</b> (a longshot parlay — small stake, big payout, loses most of the time). Examples only, built from the model's statistics — never a guarantee.</p>
-  <div class="keyrow"><label style="font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3)">Bankroll $</label><input id="planBank" type="number" value="100" style="max-width:110px;flex:none">
-  <label style="font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3)">Profit target $</label><input id="planTarget" type="number" value="500" style="max-width:110px;flex:none">
-  <button class="btn" id="planBuild">Build plans</button></div></div>
+  <div class="panel" style="margin-bottom:16px"><h2 data-i18n="plansTitle">Bet Plans · Pick Your Risk Level</h2>
+  <p data-i18n-html="plansIntroHtml" style="font-size:.74rem;color:var(--ink-2);line-height:1.6;margin:0 0 12px">Tell COACH your bankroll and the profit you want to aim at. It builds three example plans from today's model picks — <b style="color:var(--ink)">low risk</b> (strong favorites, singles, $5–$10 style stakes), <b style="color:var(--ink)">medium</b> (a small parlay), <b style="color:var(--ink)">high</b> (a longshot parlay — small stake, big payout, loses most of the time). Examples only, built from the model's statistics — never a guarantee.</p>
+  <div class="keyrow"><label style="font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3)" data-i18n="bankroll">Bankroll $</label><input id="planBank" type="number" value="100" style="max-width:110px;flex:none">
+  <label style="font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3)" data-i18n="profitTarget">Profit target $</label><input id="planTarget" type="number" value="500" style="max-width:110px;flex:none">
+  <button class="btn" id="planBuild" data-i18n="buildPlansBtn">Build plans</button></div></div>
   <div class="plangrid" id="planGrid"></div>
 </div>
 <div class="viewpage" id="view-alerts">
-  <div class="panel" style="margin-bottom:16px"><h2>Alerts · Your Followed Games</h2>
-  <p style="font-size:.74rem;color:var(--ink-2);line-height:1.6;margin:0 0 10px">Choose what you want to be told about. Follow games with the bell in Live Scores — every goal, score change and final result for those games lands here, the same information a phone push will carry.</p>
+  <div class="panel" style="margin-bottom:16px"><h2 data-i18n="alertsTitle">Alerts · Your Followed Games</h2>
+  <p data-i18n="alertsIntro" style="font-size:.74rem;color:var(--ink-2);line-height:1.6;margin:0 0 10px">Choose what you want to be told about. Follow games with the bell in Live Scores — every goal, score change and final result for those games lands here, the same information a phone push will carry.</p>
   <div style="display:flex;gap:16px;flex-wrap:wrap;font-size:.76rem;color:var(--ink-2)">
-    <label><input type="checkbox" class="npref" value="goals" checked> Goals &amp; scores</label>
-    <label><input type="checkbox" class="npref" value="finals" checked> Final results</label>
-    <label><input type="checkbox" class="npref" value="picks" checked> Model pick alerts</label>
+    <label><input type="checkbox" class="npref" value="goals" checked> <span data-i18n="prefGoals">Goals &amp; scores</span></label>
+    <label><input type="checkbox" class="npref" value="finals" checked> <span data-i18n="prefFinals">Final results</span></label>
+    <label><input type="checkbox" class="npref" value="picks" checked> <span data-i18n="prefPicks">Model pick alerts</span></label>
   </div></div>
   <div style="margin-top:16px;border-top:1px solid var(--line);padding-top:14px">
-    <div style="font-family:var(--sans);letter-spacing:.22em;font-size:.78rem;text-transform:uppercase;margin-bottom:6px">Free Push Notifications · $0</div>
-    <p style="font-size:.74rem;color:var(--ink-2);line-height:1.6;margin:0 0 10px">Same free Web Push system EasyBeautyAI uses — Apple and Google charge nothing to send. Turn it on once per device and goal alerts land on your locked screen.</p>
+    <div style="font-family:var(--sans);letter-spacing:.22em;font-size:.78rem;text-transform:uppercase;margin-bottom:6px" data-i18n="pushTitle">Free Push Notifications · $0</div>
+    <p data-i18n="pushIntro" style="font-size:.74rem;color:var(--ink-2);line-height:1.6;margin:0 0 10px">Same free Web Push system EasyBeautyAI uses — Apple and Google charge nothing to send. Turn it on once per device and goal alerts land on your locked screen.</p>
     <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
-      <button class="btn gold" id="pushBtn">Enable free push</button>
-      <button class="btn" id="pushTest">Send test alert</button>
+      <button class="btn gold" id="pushBtn" data-i18n="enablePush">Enable free push</button>
+      <button class="btn" id="pushTest" data-i18n="sendTest">Send test alert</button>
       <span style="font-size:.64rem;color:var(--ink-3);letter-spacing:.08em;text-transform:uppercase" id="pushStatus">Push: not enabled on this device</span>
     </div>
     <details style="margin-top:12px;font-size:.76rem;color:var(--ink-2);line-height:1.7">
-      <summary style="cursor:pointer;color:var(--ink)">Step by step — where to tap on your device</summary>
-      <p><b style="color:var(--ink)">iPhone / iPad:</b> 1) Open COACH in Safari · 2) Tap the Share button (square with arrow) · 3) Tap “Add to Home Screen” → Add · 4) Open COACH from the new home-screen icon · 5) Go to the Alerts tab → tap “Enable free push” → tap Allow.</p>
-      <p><b style="color:var(--ink)">Android phone / tablet:</b> 1) Open COACH in Chrome · 2) Tap the ⋮ menu → “Install app” (or “Add to Home screen”) · 3) Open COACH from the icon · 4) Alerts tab → “Enable free push” → Allow.</p>
-      <p><b style="color:var(--ink)">Computer (Windows / Mac):</b> 1) Open COACH in Chrome or Edge · 2) Click the install icon at the right end of the address bar (or ⋮ menu → “Install COACH”) · 3) Open the installed app · 4) Alerts tab → “Enable free push” → Allow.</p>
-      <p>Then follow games with the bell in Live Scores — those are the games that push you. Full illustrated guide: the PDF that comes with COACH.</p>
+      <summary style="cursor:pointer;color:var(--ink)" data-i18n="pushStepsTitle">Step by step — where to tap on your device</summary>
+      <p data-i18n-html="pushGuideIos"><b style="color:var(--ink)">iPhone / iPad:</b> 1) Open COACH in Safari · 2) Tap the Share button (square with arrow) · 3) Tap “Add to Home Screen” → Add · 4) Open COACH from the new home-screen icon · 5) Go to the Alerts tab → tap “Enable free push” → tap Allow.</p>
+      <p data-i18n-html="pushGuideAndroid"><b style="color:var(--ink)">Android phone / tablet:</b> 1) Open COACH in Chrome · 2) Tap the ⋮ menu → “Install app” (or “Add to Home screen”) · 3) Open COACH from the icon · 4) Alerts tab → “Enable free push” → Allow.</p>
+      <p data-i18n-html="pushGuidePc"><b style="color:var(--ink)">Computer (Windows / Mac):</b> 1) Open COACH in Chrome or Edge · 2) Click the install icon at the right end of the address bar (or ⋮ menu → “Install COACH”) · 3) Open the installed app · 4) Alerts tab → “Enable free push” → Allow.</p>
+      <p data-i18n-html="pushGuideEnd">Then follow games with the bell in Live Scores — those are the games that push you. Full illustrated guide: the PDF that comes with COACH.</p>
     </details>
   </div>
   <div id="alertList"></div>
 </div>
-<div class="scrollbtns"><button id="scrUp" title="Back to top">▲</button><button id="scrDn" title="Go to bottom">▼</button></div>
+<div class="scrollbtns"><button id="scrUp" data-i18n-title="titleTop" title="Back to top">▲</button><button id="scrDn" data-i18n-title="titleBottom" title="Go to bottom">▼</button></div>
 <div class="toast" id="toast"></div>
 
 <script>
 /* i18n core — defined first, renderers below use T() */
-const I18N={
-en:{paper:'Paper · Test',balance:'Paper Balance',deposit:'Deposit',account:'Account',search:'Search events, teams, leagues',slip:'Bet Slip',parlay:'Parlay',singles:'Singles',stake:'Stake',totalOdds:'Total odds',potential:'Potential return',placeParlay:'Place Parlay',placeBets:'Place Bets',placeBet:'Place Bet',empty:'Your slip is empty',tapBegin:'Tap any odds to begin',split:'Betting split',allMarkets:'All markets →',handicap:'Handicap',totalGoals:'Total Goals',matchResult:'Match Result',live:'Live',events:'events',event:'event',book:'Book',connectFirst:'Connect a book above first',openBook:'Open book & place →',youCanWin:'You can win · potential return',combined:'Combined odds',picks:'picks',pick:'pick',profit:'Profit',coachModel:'Coach model · est.',lean:'Lean',proj:'Proj.',winChance:'Win chance',noEvents:'No events in this league',noEvents2:'No events available',day:'☀ Day',night:'🌙 Night'},
-es:{paper:'Papel · Prueba',balance:'Saldo Papel',deposit:'Depositar',account:'Cuenta',search:'Buscar eventos, equipos, ligas',slip:'Boleto de Apuestas',parlay:'Parlay',singles:'Simples',stake:'Apuesta',totalOdds:'Cuota total',potential:'Retorno potencial',placeParlay:'Apostar Parlay',placeBets:'Apostar',placeBet:'Apostar',empty:'Tu boleto está vacío',tapBegin:'Toca una cuota para empezar',split:'Reparto de apuestas',allMarkets:'Todos los mercados →',handicap:'Hándicap',totalGoals:'Total de Goles',matchResult:'Resultado',live:'En vivo',events:'eventos',event:'evento',book:'Casa',connectFirst:'Conecta una casa arriba primero',openBook:'Abrir la casa y apostar →',youCanWin:'Puedes ganar · retorno potencial',combined:'Cuota combinada',picks:'selecciones',pick:'selección',profit:'Ganancia',coachModel:'Modelo Coach · est.',lean:'Tendencia',proj:'Proy.',winChance:'Prob. de victoria',noEvents:'Sin eventos en esta liga',noEvents2:'Sin eventos disponibles',day:'☀ Día',night:'🌙 Noche'},
-pt:{paper:'Papel · Teste',balance:'Saldo Papel',deposit:'Depositar',account:'Conta',search:'Buscar eventos, times, ligas',slip:'Bilhete de Apostas',parlay:'Múltipla',singles:'Simples',stake:'Aposta',totalOdds:'Odd total',potential:'Retorno potencial',placeParlay:'Apostar Múltipla',placeBets:'Apostar',placeBet:'Apostar',empty:'Seu bilhete está vazio',tapBegin:'Toque em uma odd para começar',split:'Divisão de apostas',allMarkets:'Todos os mercados →',handicap:'Handicap',totalGoals:'Total de Gols',matchResult:'Resultado',live:'Ao vivo',events:'eventos',event:'evento',book:'Casa',connectFirst:'Conecte uma casa acima primeiro',openBook:'Abrir a casa e apostar →',youCanWin:'Você pode ganhar · retorno potencial',combined:'Odd combinada',picks:'seleções',pick:'seleção',profit:'Lucro',coachModel:'Modelo Coach · est.',lean:'Tendência',proj:'Proj.',winChance:'Chance de vitória',noEvents:'Sem eventos nesta liga',noEvents2:'Sem eventos disponíveis',day:'☀ Dia',night:'🌙 Noite'}};
+const I18N={"en": {"paper": "Paper · Test", "balance": "Paper Balance", "deposit": "Deposit", "account": "Account", "search": "Search events, teams, leagues", "slip": "Bet Slip", "parlay": "Parlay", "singles": "Singles", "stake": "Stake", "totalOdds": "Total odds", "potential": "Potential return", "placeParlay": "Place Parlay", "placeBets": "Place Bets", "placeBet": "Place Bet", "empty": "Your slip is empty", "tapBegin": "Tap any odds to begin", "split": "Betting split", "allMarkets": "All markets →", "handicap": "Handicap", "totalGoals": "Total Goals", "matchResult": "Match Result", "live": "Live", "events": "events", "event": "event", "book": "Book", "connectFirst": "Connect a book above first", "openBook": "Open book & place →", "youCanWin": "You can win · potential return", "combined": "Combined odds", "picks": "picks", "pick": "pick", "profit": "Profit", "coachModel": "Coach model · est.", "lean": "Lean", "proj": "Proj.", "winChance": "Win chance", "noEvents": "No events in this league", "noEvents2": "No events available", "day": "☀ Day", "night": "🌙 Night", "mode": "Mode", "appTitle": "COACH — Test App", "testNotice": "Test app · Paper mode — tap any odds to build a slip · No real book connected · All model outputs are estimates, never guarantees · est.", "viewBoard": "Board", "viewLive": "Live Scores", "viewPlans": "Bet Plans", "viewAlerts": "Alerts", "dockBoard": "Board", "dockLive": "Live Scores", "dockPlans": "Bet Plans", "dockAlerts": "Alerts", "viewsWord": "Views", "openBookTitle": "Open book & place", "minimizeTitle": "Minimize / expand", "titleTop": "Back to top", "titleBottom": "Go to bottom", "spSOCCER": "Soccer", "spNBA": "NBA", "spNCAAB": "College Basketball", "spMLB": "MLB", "spNCAA_BB": "College Baseball", "spNFL": "NFL", "spNCAAF": "College Football", "spNHL": "NHL", "spNCAA_HK": "College Hockey", "chipNCAAB": "College BB", "chipBase": "College Base", "chipFB": "College FB", "chipHK": "College HK", "worldwide": "Worldwide", "truthTitle": "Pinnacle Truth Meter", "truthIntroHtml": "Pinnacle's lines are the sharpest in the world — the truth meter. This panel puts <b style=\"color:var(--ink)\">Pinnacle's price</b> next to <b style=\"color:var(--ink)\">our model's %</b> and the <b style=\"color:var(--ink)\">book price</b> for the same side. When our model beats Pinnacle's price by a lot, be careful — Pinnacle is usually right. When the book's price is softer than Pinnacle's, that's the real edge. ", "truthSample": "Showing SAMPLE sharp lines until the feed is connected.", "truthReal": "Showing REAL Pinnacle lines from the live feed.", "truthNoEventsFeed": "Feed answered but returned no Pinnacle events for this board right now — showing sample sharp lines.", "truthNoEvents": "No events on this board", "thEvent": "Event", "thSide": "Side", "thModel": "Model %", "thBookPrice": "Book price", "thEdgeBook": "Edge vs book", "thVsPinnacle": "vs Pinnacle", "keyPlaceholder": "The Odds API key — free, no Pinnacle account needed", "connectFeed": "Connect feed", "getFreeKey": "Get a free key", "feedNotConnected": "Feed: not connected · key stays only on this phone", "feedKeySaved": "Feed: key saved · tap a sport/league to refresh Pinnacle lines", "feedNoMapping": "Feed: no Pinnacle mapping for this board yet", "feedConnecting": "Feed: connecting to Pinnacle via The Odds API…", "feedConnected": "Feed: connected · {n} Pinnacle events loaded", "feedFailed": "Feed: connection failed ({m}) · check the key and try again", "connectBook": "Connect a Book", "stepByStep": "STEP BY STEP", "bookHowHtml": "<b style=\"color:var(--ink)\">How connecting really works:</b><br>1 · Tap <b>Create account</b> — the book's own official site opens.<br>2 · Sign up and add your bank <b>on the book's site, never inside COACH</b>. COACH never sees your bank or your book password.<br>3 · Come back and tap <b>Connect</b>. That book becomes your place-bet target below.<br>4 · Build any bet in COACH, then tap <b>Open book & place</b> in the slip — the book opens with your picks listed, you confirm there, COACH records it.", "bookFine": "US books (DraftKings, FanDuel, MGM…) give no public bet-placement API — manual confirm is the legal route. Pinnacle / Betfair API = later step.", "createAccount": "Create account", "connect": "Connect", "connected": "Connected ✓", "connectedWord": "Connected", "optConnected": "connected", "optNotConnected": "not connected", "modeManual": "Manual confirm", "modeApi": "API · later step", "modeTrustHR": "Trust 9/10 · Only legal book in Florida · Manual confirm", "toastConnected": "{n} connected (manual confirm)", "toastDisconnected": "{n} disconnected", "alertConnectFirst": "Connect a book first — use the CONNECT A BOOK panel above the Auto Bet panel.", "alertGoingTo": "GOING TO {n}", "alertYourPicks": "Your COACH picks — enter these exact bets there:", "alertStakeSlip": "Stake on the slip:", "alertAfterPlace": "The book site opens when you close this. After you place it there, tap Place Bet in COACH to record it.", "autoTitle": "Auto Bet · Model Picks", "autoOn": "AUTO · ON", "autoOff": "AUTO · OFF", "apStep1": "1 · Pick your sports — or All", "apStep2": "2 · Pick your categories — or All", "apStep3": "3 · Auto picks from the statistics · est.", "apStep4": "4 · Your amount", "sendToSlip": "Send auto picks to slip", "paperFine": "Paper mode · model estimates, never guarantees", "allSports": "All Sports", "allCats": "All Categories", "catML": "Moneyline / Result", "catSpread": "Spread / Handicap", "totals": "Totals", "autoParlay": "Auto Parlay", "apEmpty": "Auto is off, or no picks match", "modelWord": "Model", "est": "est.", "autoWord": "Auto", "toastNoAuto": "No auto picks selected", "toastAutoSent": "Auto picks sent to slip", "toastAdded": "Added to slip", "toastRemoved": "Pick removed", "spread": "Spread", "moneyline": "Moneyline", "total": "Total", "runLine": "Run Line", "puckLine": "Puck Line", "result": "Result", "draw": "Draw", "drawWatch": "Draw watch", "over": "Over", "under": "Under", "placeVerb": "Place", "betWord": "Bet", "betsWord": "Bets", "gambleFine": "21+ · Gamble responsibly · 1-800-GAMBLER", "alertRecorded": "COACH — PAPER BET RECORDED", "lblType": "Type:", "lblPicks": "Picks:", "lblOdds": "Odds:", "lblStake": "Stake:", "lblReturn": "Return:", "alertRecordedFoot": "COACH paper mode — no real money moved, no book connected. This pick is written to the test audit log only.", "liveTitle": "Live Scores · All Sports", "liveIntroHtml": "Every game on the board with the score, the clock, and what just happened — goals, touchdowns, who scored. Tap the <b style=\"color:var(--ink)\">bell</b> on any game to follow it: its alerts collect in the Alerts tab. <b style=\"color:var(--ink)\">Sample feed for the test build</b> — the live scores API connects in the same step as the real odds feed, and true push notifications to a locked phone arrive with the small server (or free through the Telegram bot step). In-app alerts work right now.", "followTitle": "Follow this game", "notStarted": "Not started", "goalWord": "Goal", "noGoalsYet": "No goals yet", "lastScore": "Last score", "toastFollowing": "Following — alerts on", "toastUnfollowed": "Unfollowed", "alertsNone": "No games followed yet. Open Live Scores and tap the bell on the games you care about.", "finalWord": "Final", "modelWatching": "🎯 Model is watching {t} — see the Truth Meter for the edge", "followedNoAlerts": "{t} — followed, no alerts yet ({s})", "plansTitle": "Bet Plans · Pick Your Risk Level", "plansIntroHtml": "Tell COACH your bankroll and the profit you want to aim at. It builds three example plans from today's model picks — <b style=\"color:var(--ink)\">low risk</b> (strong favorites, singles, $5–$10 style stakes), <b style=\"color:var(--ink)\">medium</b> (a small parlay), <b style=\"color:var(--ink)\">high</b> (a longshot parlay — small stake, big payout, loses most of the time). Examples only, built from the model's statistics — never a guarantee.", "bankroll": "Bankroll $", "profitTarget": "Profit target $", "buildPlansBtn": "Build plans", "totalStaked": "Total staked", "potentialProfit": "Potential profit", "riskLow": "Low risk", "riskMed": "Medium risk", "riskHigh": "High risk", "planLowTitle": "Steady Singles", "planMedTitle": "Value Parlay", "planHighTitle": "Longshot Parlay", "stakeChase": "Stake to chase the $%% target at these odds", "planLowNote": "Singles on the model’s strongest favorites. Each bet stands alone — one loss doesn’t kill the others. Slowest growth, fewest bad nights.", "planMedNote": "Three solid picks combined. All three must win. The middle row shows the exact stake that would return your $%% profit target if this parlay hits.", "planHighNote": "Four picks, one ticket, big number. This loses most of the time — that’s why the stake is the smallest. Lottery money only, never rent money.", "alertsTitle": "Alerts · Your Followed Games", "alertsIntro": "Choose what you want to be told about. Follow games with the bell in Live Scores — every goal, score change and final result for those games lands here, the same information a phone push will carry.", "prefGoals": "Goals & scores", "prefFinals": "Final results", "prefPicks": "Model pick alerts", "pushTitle": "Free Push Notifications · $0", "pushIntro": "Same free Web Push system EasyBeautyAI uses — Apple and Google charge nothing to send. Turn it on once per device and goal alerts land on your locked screen.", "enablePush": "Enable free push", "sendTest": "Send test alert", "pushOff": "Push: not enabled on this device", "pushOn": "Push: ON for this device · free", "pushNotSupported": "Push: not supported in this browser — open COACH from the home-screen icon", "pushPermDenied": "Push: permission not granted — check the browser/site settings", "pushProblem": "Push: setup hit a problem ({m})", "toastPushIcon": "Open COACH from the home-screen icon first", "toastPushOn": "Free push is ON", "toastEnableFirst": "Enable free push first", "pushStepsTitle": "Step by step — where to tap on your device", "pushGuideIos": "<b style=\"color:var(--ink)\">iPhone / iPad:</b> 1) Open COACH in Safari · 2) Tap the Share button (square with arrow) · 3) Tap “Add to Home Screen” → Add · 4) Open COACH from the new home-screen icon · 5) Go to the Alerts tab → tap “Enable free push” → tap Allow.", "pushGuideAndroid": "<b style=\"color:var(--ink)\">Android phone / tablet:</b> 1) Open COACH in Chrome · 2) Tap the ⋮ menu → “Install app” (or “Add to Home screen”) · 3) Open COACH from the icon · 4) Alerts tab → “Enable free push” → Allow.", "pushGuidePc": "<b style=\"color:var(--ink)\">Computer (Windows / Mac):</b> 1) Open COACH in Chrome or Edge · 2) Click the install icon at the right end of the address bar (or ⋮ menu → “Install COACH”) · 3) Open the installed app · 4) Alerts tab → “Enable free push” → Allow.", "pushGuideEnd": "Then follow games with the bell in Live Scores — those are the games that push you. Full illustrated guide: the PDF that comes with COACH.", "testAlertTitle": "COACH · Test alert", "testAlertBody": "⚽ Goal · Manchester City — this is how goal alerts will look. Free push works.", "toastPasteKey": "Paste your free Odds API key first", "toastKeySaved": "Feed key saved on this phone", "languageWord": "Language", "kellyPaper": "Kelly: paper only", "projGoals": "Proj. goals", "projTotal": "Proj. total", "tonight": "Tonight", "tomorrow": "Tomorrow", "wdSun": "Sun", "wdSat": "Sat", "wdTue": "Tue", "wdFri": "Fri", "lgNCAABase": "NCAA Baseball", "lgNCAAF": "NCAA Football", "lgNCAAHK": "NCAA Hockey"}, "es": {"paper": "Papel · Prueba", "balance": "Saldo Papel", "deposit": "Depositar", "account": "Cuenta", "search": "Buscar eventos, equipos, ligas", "slip": "Boleto de Apuestas", "parlay": "Parlay", "singles": "Simples", "stake": "Apuesta", "totalOdds": "Cuota total", "potential": "Retorno potencial", "placeParlay": "Apostar Parlay", "placeBets": "Apostar", "placeBet": "Apostar", "empty": "Tu boleto está vacío", "tapBegin": "Toca una cuota para empezar", "split": "Reparto de apuestas", "allMarkets": "Todos los mercados →", "handicap": "Hándicap", "totalGoals": "Total de Goles", "matchResult": "Resultado", "live": "En vivo", "events": "eventos", "event": "evento", "book": "Casa", "connectFirst": "Conecta una casa arriba primero", "openBook": "Abrir la casa y apostar →", "youCanWin": "Puedes ganar · retorno potencial", "combined": "Cuota combinada", "picks": "selecciones", "pick": "selección", "profit": "Ganancia", "coachModel": "Modelo Coach · est.", "lean": "Tendencia", "proj": "Proy.", "winChance": "Prob. de victoria", "noEvents": "Sin eventos en esta liga", "noEvents2": "Sin eventos disponibles", "day": "☀ Día", "night": "🌙 Noche", "mode": "Modo", "appTitle": "COACH — App de Prueba", "testNotice": "App de prueba · Modo papel — toca cualquier cuota para armar tu boleto · Sin casa real conectada · Todas las salidas del modelo son estimaciones, nunca garantías · est.", "viewBoard": "Tablero", "viewLive": "Resultados en Vivo", "viewPlans": "Planes de Apuestas", "viewAlerts": "Alertas", "dockBoard": "Tablero", "dockLive": "En Vivo", "dockPlans": "Planes", "dockAlerts": "Alertas", "viewsWord": "Vistas", "openBookTitle": "Abrir la casa y apostar", "minimizeTitle": "Minimizar / expandir", "titleTop": "Volver arriba", "titleBottom": "Ir abajo", "spSOCCER": "Fútbol", "spNBA": "NBA", "spNCAAB": "Baloncesto Universitario", "spMLB": "MLB", "spNCAA_BB": "Béisbol Universitario", "spNFL": "NFL", "spNCAAF": "Fútbol Americano Universitario", "spNHL": "NHL", "spNCAA_HK": "Hockey Universitario", "chipNCAAB": "Básquet Univ.", "chipBase": "Béisbol Univ.", "chipFB": "Fútbol Am. Univ.", "chipHK": "Hockey Univ.", "worldwide": "Todo el mundo", "truthTitle": "Pinnacle · Medidor de Verdad", "truthIntroHtml": "Las líneas de Pinnacle son las más precisas del mundo — el medidor de la verdad. Este panel pone el <b style=\"color:var(--ink)\">precio de Pinnacle</b> junto al <b style=\"color:var(--ink)\">% de nuestro modelo</b> y el <b style=\"color:var(--ink)\">precio de la casa</b> para el mismo lado. Cuando nuestro modelo supera por mucho el precio de Pinnacle, cuidado — Pinnacle suele tener razón. Cuando el precio de la casa es más suave que el de Pinnacle, ahí está la verdadera ventaja. ", "truthSample": "Mostrando líneas precisas de EJEMPLO hasta que se conecte el feed.", "truthReal": "Mostrando líneas REALES de Pinnacle del feed en vivo.", "truthNoEventsFeed": "El feed respondió pero no devolvió eventos de Pinnacle para este tablero ahora — mostrando líneas de ejemplo.", "truthNoEvents": "No hay eventos en este tablero", "thEvent": "Evento", "thSide": "Lado", "thModel": "Modelo %", "thBookPrice": "Precio de la casa", "thEdgeBook": "Ventaja vs casa", "thVsPinnacle": "vs Pinnacle", "keyPlaceholder": "Clave de The Odds API — gratis, sin necesidad de cuenta en Pinnacle", "connectFeed": "Conectar feed", "getFreeKey": "Obtén una clave gratis", "feedNotConnected": "Feed: no conectado · la clave queda solo en este teléfono", "feedKeySaved": "Feed: clave guardada · toca un deporte/liga para actualizar las líneas de Pinnacle", "feedNoMapping": "Feed: aún no hay mapeo de Pinnacle para este tablero", "feedConnecting": "Feed: conectando con Pinnacle vía The Odds API…", "feedConnected": "Feed: conectado · {n} eventos de Pinnacle cargados", "feedFailed": "Feed: la conexión falló ({m}) · revisa la clave e inténtalo de nuevo", "connectBook": "Conectar una Casa", "stepByStep": "PASO A PASO", "bookHowHtml": "<b style=\"color:var(--ink)\">Cómo funciona la conexión en realidad:</b><br>1 · Toca <b>Crear cuenta</b> — se abre el sitio oficial de la casa.<br>2 · Regístrate y agrega tu banco <b>en el sitio de la casa, nunca dentro de COACH</b>. COACH nunca ve tu banco ni tu contraseña de la casa.<br>3 · Vuelve y toca <b>Conectar</b>. Esa casa se convierte en tu destino para apostar abajo.<br>4 · Arma cualquier apuesta en COACH y luego toca <b>Abrir la casa y apostar</b> en el boleto — la casa se abre con tus selecciones listadas, confirmas ahí y COACH lo registra.", "bookFine": "Las casas de EE. UU. (DraftKings, FanDuel, MGM…) no ofrecen una API pública para apostar — la confirmación manual es la vía legal. API de Pinnacle / Betfair = paso posterior.", "createAccount": "Crear cuenta", "connect": "Conectar", "connected": "Conectada ✓", "connectedWord": "Conectada", "optConnected": "conectada", "optNotConnected": "no conectada", "modeManual": "Confirmación manual", "modeApi": "API · paso posterior", "modeTrustHR": "Confianza 9/10 · Única casa legal en Florida · Confirmación manual", "toastConnected": "{n} conectada (confirmación manual)", "toastDisconnected": "{n} desconectada", "alertConnectFirst": "Conecta una casa primero — usa el panel CONECTAR UNA CASA encima del panel Apuesta Automática.", "alertGoingTo": "YENDO A {n}", "alertYourPicks": "Tus selecciones de COACH — ingresa estas apuestas exactas ahí:", "alertStakeSlip": "Apuesta en el boleto:", "alertAfterPlace": "El sitio de la casa se abre al cerrar esto. Después de apostar ahí, toca Apostar en COACH para registrarlo.", "autoTitle": "Apuesta Automática · Selecciones del Modelo", "autoOn": "AUTO · ACTIVO", "autoOff": "AUTO · INACTIVO", "apStep1": "1 · Elige tus deportes — o Todos", "apStep2": "2 · Elige tus categorías — o Todas", "apStep3": "3 · Selecciones automáticas de las estadísticas · est.", "apStep4": "4 · Tu monto", "sendToSlip": "Enviar selecciones automáticas al boleto", "paperFine": "Modo papel · estimaciones del modelo, nunca garantías", "allSports": "Todos los Deportes", "allCats": "Todas las Categorías", "catML": "Moneyline / Resultado", "catSpread": "Spread / Hándicap", "totals": "Totales", "autoParlay": "Parlay Automático", "apEmpty": "El automático está apagado, o no hay selecciones", "modelWord": "Modelo", "est": "est.", "autoWord": "Auto", "toastNoAuto": "Sin selecciones automáticas", "toastAutoSent": "Selecciones automáticas enviadas al boleto", "toastAdded": "Agregado al boleto", "toastRemoved": "Selección eliminada", "spread": "Spread", "moneyline": "Moneyline", "total": "Total", "runLine": "Línea de Carreras", "puckLine": "Línea de Puck", "result": "Resultado", "draw": "Empate", "drawWatch": "Ojo al empate", "over": "Más de", "under": "Menos de", "placeVerb": "Apostar", "betWord": "Apuesta", "betsWord": "Apuestas", "gambleFine": "21+ · Juega con responsabilidad · 1-800-GAMBLER", "alertRecorded": "COACH — APUESTA EN PAPEL REGISTRADA", "lblType": "Tipo:", "lblPicks": "Selecciones:", "lblOdds": "Cuota:", "lblStake": "Apuesta:", "lblReturn": "Retorno:", "alertRecordedFoot": "Modo papel de COACH — no se movió dinero real, sin casa conectada. Esta selección se escribe solo en el registro de auditoría de prueba.", "liveTitle": "Resultados en Vivo · Todos los Deportes", "liveIntroHtml": "Todos los partidos del tablero con el marcador, el reloj y lo que acaba de pasar — goles, touchdowns, quién anotó. Toca la <b style=\"color:var(--ink)\">campana</b> en cualquier partido para seguirlo: sus alertas se juntan en la pestaña Alertas. <b style=\"color:var(--ink)\">Feed de ejemplo para la versión de prueba</b> — la API de resultados en vivo se conecta en el mismo paso que el feed de cuotas reales, y las notificaciones push reales a un teléfono bloqueado llegan con el servidor pequeño (o gratis con el paso del bot de Telegram). Las alertas dentro de la app ya funcionan.", "followTitle": "Seguir este partido", "notStarted": "No iniciado", "goalWord": "Gol", "noGoalsYet": "Sin goles aún", "lastScore": "Última anotación", "toastFollowing": "Siguiendo — alertas activadas", "toastUnfollowed": "Dejaste de seguir", "alertsNone": "Aún no sigues ningún partido. Abre Resultados en Vivo y toca la campana en los partidos que te importan.", "finalWord": "Final", "modelWatching": "🎯 El modelo está observando {t} — mira el Medidor de Verdad para ver la ventaja", "followedNoAlerts": "{t} — seguido, sin alertas aún ({s})", "plansTitle": "Planes de Apuestas · Elige tu Nivel de Riesgo", "plansIntroHtml": "Dile a COACH tu capital y la ganancia que quieres buscar. Arma tres planes de ejemplo con las selecciones del modelo de hoy — <b style=\"color:var(--ink)\">riesgo bajo</b> (favoritos fuertes, simples, apuestas estilo $5–$10), <b style=\"color:var(--ink)\">medio</b> (un parlay pequeño), <b style=\"color:var(--ink)\">alto</b> (un parlay arriesgado — apuesta pequeña, pago grande, pierde la mayoría de las veces). Solo ejemplos, armados con las estadísticas del modelo — nunca una garantía.", "bankroll": "Capital $", "profitTarget": "Meta de ganancia $", "buildPlansBtn": "Crear planes", "totalStaked": "Total apostado", "potentialProfit": "Ganancia potencial", "riskLow": "Riesgo bajo", "riskMed": "Riesgo medio", "riskHigh": "Riesgo alto", "planLowTitle": "Simples Constantes", "planMedTitle": "Parlay de Valor", "planHighTitle": "Parlay Arriesgado", "stakeChase": "Apuesta para buscar la meta de $%% con estas cuotas", "planLowNote": "Simples con los favoritos más fuertes del modelo. Cada apuesta va por su cuenta — una pérdida no mata a las demás. Crecimiento más lento, menos noches malas.", "planMedNote": "Tres selecciones sólidas combinadas. Las tres deben ganar. La fila del medio muestra la apuesta exacta que devolvería tu meta de ganancia de $%% si este parlay acierta.", "planHighNote": "Cuatro selecciones, un boleto, un número grande. Esto pierde la mayoría de las veces — por eso la apuesta es la más pequeña. Solo dinero de lotería, nunca el dinero del alquiler.", "alertsTitle": "Alertas · Tus Partidos Seguidos", "alertsIntro": "Elige sobre qué quieres que te avisemos. Sigue partidos con la campana en Resultados en Vivo — cada gol, cambio de marcador y resultado final de esos partidos llega aquí, la misma información que llevará un push al teléfono.", "prefGoals": "Goles y marcadores", "prefFinals": "Resultados finales", "prefPicks": "Alertas de selecciones del modelo", "pushTitle": "Notificaciones Push Gratis · $0", "pushIntro": "El mismo sistema Web Push gratis que usa EasyBeautyAI — Apple y Google no cobran nada por enviar. Actívalo una vez por dispositivo y las alertas de gol llegan a tu pantalla bloqueada.", "enablePush": "Activar push gratis", "sendTest": "Enviar alerta de prueba", "pushOff": "Push: no activado en este dispositivo", "pushOn": "Push: ACTIVADO en este dispositivo · gratis", "pushNotSupported": "Push: no compatible con este navegador — abre COACH desde el ícono de la pantalla de inicio", "pushPermDenied": "Push: permiso no concedido — revisa los ajustes del navegador/sitio", "pushProblem": "Push: la configuración tuvo un problema ({m})", "toastPushIcon": "Abre COACH primero desde el ícono de la pantalla de inicio", "toastPushOn": "El push gratis está ACTIVADO", "toastEnableFirst": "Activa primero el push gratis", "pushStepsTitle": "Paso a paso — dónde tocar en tu dispositivo", "pushGuideIos": "<b style=\"color:var(--ink)\">iPhone / iPad:</b> 1) Abre COACH en Safari · 2) Toca el botón Compartir (cuadrado con flecha) · 3) Toca “Agregar a pantalla de inicio” → Agregar · 4) Abre COACH desde el nuevo ícono · 5) Ve a la pestaña Alertas → toca “Activar push gratis” → toca Permitir.", "pushGuideAndroid": "<b style=\"color:var(--ink)\">Teléfono / tablet Android:</b> 1) Abre COACH en Chrome · 2) Toca el menú ⋮ → “Instalar app” (o “Agregar a pantalla de inicio”) · 3) Abre COACH desde el ícono · 4) Pestaña Alertas → “Activar push gratis” → Permitir.", "pushGuidePc": "<b style=\"color:var(--ink)\">Computadora (Windows / Mac):</b> 1) Abre COACH en Chrome o Edge · 2) Haz clic en el ícono de instalación al final de la barra de direcciones (o menú ⋮ → “Instalar COACH”) · 3) Abre la app instalada · 4) Pestaña Alertas → “Activar push gratis” → Permitir.", "pushGuideEnd": "Luego sigue partidos con la campana en Resultados en Vivo — esos son los partidos que te enviarán push. Guía completa ilustrada: el PDF que viene con COACH.", "testAlertTitle": "COACH · Alerta de prueba", "testAlertBody": "⚽ Gol · Manchester City — así se verán las alertas de gol. El push gratis funciona.", "toastPasteKey": "Pega primero tu clave gratis de Odds API", "toastKeySaved": "Clave del feed guardada en este teléfono", "languageWord": "Idioma", "kellyPaper": "Kelly: solo papel", "projGoals": "Goles proy.", "projTotal": "Proj. total", "tonight": "Esta noche", "tomorrow": "Mañana", "wdSun": "Dom", "wdSat": "Sáb", "wdTue": "Mar", "wdFri": "Vie", "lgNCAABase": "NCAA Béisbol", "lgNCAAF": "NCAA Fútbol Americano", "lgNCAAHK": "NCAA Hockey"}, "pt": {"paper": "Papel · Teste", "balance": "Saldo Papel", "deposit": "Depositar", "account": "Conta", "search": "Buscar eventos, times, ligas", "slip": "Bilhete de Apostas", "parlay": "Múltipla", "singles": "Simples", "stake": "Aposta", "totalOdds": "Odd total", "potential": "Retorno potencial", "placeParlay": "Apostar Múltipla", "placeBets": "Apostar", "placeBet": "Apostar", "empty": "Seu bilhete está vazio", "tapBegin": "Toque em uma odd para começar", "split": "Divisão de apostas", "allMarkets": "Todos os mercados →", "handicap": "Handicap", "totalGoals": "Total de Gols", "matchResult": "Resultado", "live": "Ao vivo", "events": "eventos", "event": "evento", "book": "Casa", "connectFirst": "Conecte uma casa acima primeiro", "openBook": "Abrir a casa e apostar →", "youCanWin": "Você pode ganhar · retorno potencial", "combined": "Odd combinada", "picks": "seleções", "pick": "seleção", "profit": "Lucro", "coachModel": "Modelo Coach · est.", "lean": "Tendência", "proj": "Proj.", "winChance": "Chance de vitória", "noEvents": "Sem eventos nesta liga", "noEvents2": "Sem eventos disponíveis", "day": "☀ Dia", "night": "🌙 Noite", "mode": "Modo", "appTitle": "COACH — App de Teste", "testNotice": "App de teste · Modo papel — toque em qualquer odd para montar seu bilhete · Nenhuma casa real conectada · Todas as saídas do modelo são estimativas, nunca garantias · est.", "viewBoard": "Quadro", "viewLive": "Placar ao Vivo", "viewPlans": "Planos de Apostas", "viewAlerts": "Alertas", "dockBoard": "Quadro", "dockLive": "Ao Vivo", "dockPlans": "Planos", "dockAlerts": "Alertas", "viewsWord": "Telas", "openBookTitle": "Abrir a casa e apostar", "minimizeTitle": "Minimizar / expandir", "titleTop": "Voltar ao topo", "titleBottom": "Ir para baixo", "spSOCCER": "Futebol", "spNBA": "NBA", "spNCAAB": "Basquete Universitário", "spMLB": "MLB", "spNCAA_BB": "Beisebol Universitário", "spNFL": "NFL", "spNCAAF": "Futebol Americano Universitário", "spNHL": "NHL", "spNCAA_HK": "Hóquei Universitário", "chipNCAAB": "Basquete Univ.", "chipBase": "Beisebol Univ.", "chipFB": "Fut. Amer. Univ.", "chipHK": "Hóquei Univ.", "worldwide": "Todo o mundo", "truthTitle": "Pinnacle · Medidor da Verdade", "truthIntroHtml": "As linhas da Pinnacle são as mais precisas do mundo — o medidor da verdade. Este painel coloca o <b style=\"color:var(--ink)\">preço da Pinnacle</b> ao lado do <b style=\"color:var(--ink)\">% do nosso modelo</b> e do <b style=\"color:var(--ink)\">preço da casa</b> para o mesmo lado. Quando nosso modelo supera muito o preço da Pinnacle, cuidado — a Pinnacle geralmente está certa. Quando o preço da casa é mais suave que o da Pinnacle, aí está a verdadeira vantagem. ", "truthSample": "Mostrando linhas precisas de EXEMPLO até o feed ser conectado.", "truthReal": "Mostrando linhas REAIS da Pinnacle do feed ao vivo.", "truthNoEventsFeed": "O feed respondeu, mas não retornou eventos da Pinnacle para este quadro agora — mostrando linhas de exemplo.", "truthNoEvents": "Não há eventos neste quadro", "thEvent": "Evento", "thSide": "Lado", "thModel": "Modelo %", "thBookPrice": "Preço da casa", "thEdgeBook": "Vantagem vs casa", "thVsPinnacle": "vs Pinnacle", "keyPlaceholder": "Chave da The Odds API — grátis, sem precisar de conta na Pinnacle", "connectFeed": "Conectar feed", "getFreeKey": "Obtenha uma chave grátis", "feedNotConnected": "Feed: não conectado · a chave fica só neste telefone", "feedKeySaved": "Feed: chave salva · toque em um esporte/liga para atualizar as linhas da Pinnacle", "feedNoMapping": "Feed: ainda não há mapeamento da Pinnacle para este quadro", "feedConnecting": "Feed: conectando à Pinnacle via The Odds API…", "feedConnected": "Feed: conectado · {n} eventos da Pinnacle carregados", "feedFailed": "Feed: a conexão falhou ({m}) · verifique a chave e tente novamente", "connectBook": "Conectar uma Casa", "stepByStep": "PASSO A PASSO", "bookHowHtml": "<b style=\"color:var(--ink)\">Como a conexão funciona de verdade:</b><br>1 · Toque em <b>Criar conta</b> — o site oficial da casa é aberto.<br>2 · Cadastre-se e adicione seu banco <b>no site da casa, nunca dentro do COACH</b>. O COACH nunca vê seu banco nem sua senha da casa.<br>3 · Volte e toque em <b>Conectar</b>. Essa casa vira seu destino de aposta abaixo.<br>4 · Monte qualquer aposta no COACH e toque em <b>Abrir a casa e apostar</b> no bilhete — a casa abre com suas seleções listadas, você confirma lá e o COACH registra.", "bookFine": "As casas dos EUA (DraftKings, FanDuel, MGM…) não oferecem API pública para apostar — a confirmação manual é a via legal. API da Pinnacle / Betfair = etapa posterior.", "createAccount": "Criar conta", "connect": "Conectar", "connected": "Conectada ✓", "connectedWord": "Conectada", "optConnected": "conectada", "optNotConnected": "não conectada", "modeManual": "Confirmação manual", "modeApi": "API · etapa posterior", "modeTrustHR": "Confiança 9/10 · Única casa legal na Flórida · Confirmação manual", "toastConnected": "{n} conectada (confirmação manual)", "toastDisconnected": "{n} desconectada", "alertConnectFirst": "Conecte uma casa primeiro — use o painel CONECTAR UMA CASA acima do painel Aposta Automática.", "alertGoingTo": "INDO PARA {n}", "alertYourPicks": "Suas seleções do COACH — insira essas apostas exatas lá:", "alertStakeSlip": "Aposta no bilhete:", "alertAfterPlace": "O site da casa abre quando você fechar isto. Depois de apostar lá, toque em Apostar no COACH para registrar.", "autoTitle": "Aposta Automática · Seleções do Modelo", "autoOn": "AUTO · ATIVO", "autoOff": "AUTO · INATIVO", "apStep1": "1 · Escolha seus esportes — ou Todos", "apStep2": "2 · Escolha suas categorias — ou Todas", "apStep3": "3 · Seleções automáticas das estatísticas · est.", "apStep4": "4 · Seu valor", "sendToSlip": "Enviar seleções automáticas ao bilhete", "paperFine": "Modo papel · estimativas do modelo, nunca garantias", "allSports": "Todos os Esportes", "allCats": "Todas as Categorias", "catML": "Moneyline / Resultado", "catSpread": "Spread / Handicap", "totals": "Totais", "autoParlay": "Múltipla Automática", "apEmpty": "O automático está desligado, ou não há seleções", "modelWord": "Modelo", "est": "est.", "autoWord": "Auto", "toastNoAuto": "Sem seleções automáticas", "toastAutoSent": "Seleções automáticas enviadas ao bilhete", "toastAdded": "Adicionado ao bilhete", "toastRemoved": "Seleção removida", "spread": "Spread", "moneyline": "Moneyline", "total": "Total", "runLine": "Linha de Corridas", "puckLine": "Linha de Puck", "result": "Resultado", "draw": "Empate", "drawWatch": "De olho no empate", "over": "Mais de", "under": "Menos de", "placeVerb": "Apostar", "betWord": "Aposta", "betsWord": "Apostas", "gambleFine": "21+ · Jogue com responsabilidade · 1-800-GAMBLER", "alertRecorded": "COACH — APOSTA EM PAPEL REGISTRADA", "lblType": "Tipo:", "lblPicks": "Seleções:", "lblOdds": "Odd:", "lblStake": "Aposta:", "lblReturn": "Retorno:", "alertRecordedFoot": "Modo papel do COACH — nenhum dinheiro real foi movido, nenhuma casa conectada. Esta seleção é gravada apenas no registro de auditoria de teste.", "liveTitle": "Placar ao Vivo · Todos os Esportes", "liveIntroHtml": "Todos os jogos do quadro com o placar, o relógio e o que acabou de acontecer — gols, touchdowns, quem marcou. Toque no <b style=\"color:var(--ink)\">sino</b> em qualquer jogo para segui-lo: seus alertas se juntam na aba Alertas. <b style=\"color:var(--ink)\">Feed de exemplo para a versão de teste</b> — a API de placar ao vivo se conecta no mesmo passo que o feed de odds reais, e as notificações push reais para um telefone bloqueado chegam com o servidor pequeno (ou grátis com o passo do bot do Telegram). Os alertas dentro do app já funcionam.", "followTitle": "Seguir este jogo", "notStarted": "Não iniciado", "goalWord": "Gol", "noGoalsYet": "Sem gols ainda", "lastScore": "Última pontuação", "toastFollowing": "Seguindo — alertas ativadas", "toastUnfollowed": "Deixou de seguir", "alertsNone": "Você ainda não segue nenhum jogo. Abra Placar ao Vivo e toque no sino nos jogos que importam para você.", "finalWord": "Final", "modelWatching": "🎯 O modelo está observando {t} — veja o Medidor da Verdade para ver a vantagem", "followedNoAlerts": "{t} — seguido, sem alertas ainda ({s})", "plansTitle": "Planos de Apostas · Escolha seu Nível de Risco", "plansIntroHtml": "Diga ao COACH sua banca e o lucro que você quer buscar. Ele monta três planos de exemplo com as seleções do modelo de hoje — <b style=\"color:var(--ink)\">risco baixo</b> (favoritos fortes, simples, apostas estilo $5–$10), <b style=\"color:var(--ink)\">médio</b> (uma múltipla pequena), <b style=\"color:var(--ink)\">alto</b> (uma múltipla arriscada — aposta pequena, pagamento grande, perde na maioria das vezes). Apenas exemplos, montados com as estatísticas do modelo — nunca uma garantia.", "bankroll": "Banca $", "profitTarget": "Meta de lucro $", "buildPlansBtn": "Criar planos", "totalStaked": "Total apostado", "potentialProfit": "Lucro potencial", "riskLow": "Risco baixo", "riskMed": "Risco médio", "riskHigh": "Risco alto", "planLowTitle": "Simples Constantes", "planMedTitle": "Múltipla de Valor", "planHighTitle": "Múltipla Arriscada", "stakeChase": "Aposta para buscar a meta de $%% com estas odds", "planLowNote": "Simples nos favoritos mais fortes do modelo. Cada aposta vale por si — uma perda não mata as outras. Crescimento mais lento, menos noites ruins.", "planMedNote": "Três seleções sólidas combinadas. As três precisam vencer. A linha do meio mostra a aposta exata que retornaria sua meta de lucro de $%% se esta múltipla acertar.", "planHighNote": "Quatro seleções, um bilhete, um número grande. Isso perde na maioria das vezes — por isso a aposta é a menor. Só dinheiro de loteria, nunca o dinheiro do aluguel.", "alertsTitle": "Alertas · Seus Jogos Seguidos", "alertsIntro": "Escolha sobre o que você quer ser avisado. Siga jogos com o sino em Placar ao Vivo — cada gol, mudança de placar e resultado final desses jogos chega aqui, a mesma informação que um push ao telefone levará.", "prefGoals": "Gols e placares", "prefFinals": "Resultados finais", "prefPicks": "Alertas de seleções do modelo", "pushTitle": "Notificações Push Grátis · $0", "pushIntro": "O mesmo sistema Web Push grátis que o EasyBeautyAI usa — Apple e Google não cobram nada para enviar. Ative uma vez por dispositivo e os alertas de gol chegam à sua tela bloqueada.", "enablePush": "Ativar push grátis", "sendTest": "Enviar alerta de teste", "pushOff": "Push: não ativado neste dispositivo", "pushOn": "Push: ATIVADO neste dispositivo · grátis", "pushNotSupported": "Push: não compatível com este navegador — abra o COACH pelo ícone da tela inicial", "pushPermDenied": "Push: permissão não concedida — verifique as configurações do navegador/site", "pushProblem": "Push: a configuração teve um problema ({m})", "toastPushIcon": "Abra o COACH primeiro pelo ícone da tela inicial", "toastPushOn": "O push grátis está ATIVADO", "toastEnableFirst": "Ative primeiro o push grátis", "pushStepsTitle": "Passo a passo — onde tocar no seu dispositivo", "pushGuideIos": "<b style=\"color:var(--ink)\">iPhone / iPad:</b> 1) Abra o COACH no Safari · 2) Toque no botão Compartilhar (quadrado com seta) · 3) Toque em “Adicionar à Tela de Início” → Adicionar · 4) Abra o COACH pelo novo ícone · 5) Vá à aba Alertas → toque em “Ativar push grátis” → toque em Permitir.", "pushGuideAndroid": "<b style=\"color:var(--ink)\">Telefone / tablet Android:</b> 1) Abra o COACH no Chrome · 2) Toque no menu ⋮ → “Instalar app” (ou “Adicionar à tela inicial”) · 3) Abra o COACH pelo ícone · 4) Aba Alertas → “Ativar push grátis” → Permitir.", "pushGuidePc": "<b style=\"color:var(--ink)\">Computador (Windows / Mac):</b> 1) Abra o COACH no Chrome ou Edge · 2) Clique no ícone de instalação no fim da barra de endereços (ou menu ⋮ → “Instalar COACH”) · 3) Abra o app instalado · 4) Aba Alertas → “Ativar push grátis” → Permitir.", "pushGuideEnd": "Depois siga jogos com o sino em Placar ao Vivo — são esses jogos que enviarão push para você. Guia completo ilustrado: o PDF que acompanha o COACH.", "testAlertTitle": "COACH · Alerta de teste", "testAlertBody": "⚽ Gol · Manchester City — assim ficarão os alertas de gol. O push grátis funciona.", "toastPasteKey": "Cole primeiro sua chave grátis da Odds API", "toastKeySaved": "Chave do feed salva neste telefone", "languageWord": "Idioma", "kellyPaper": "Kelly: só papel", "projGoals": "Gols proj.", "projTotal": "Proj. total", "tonight": "Hoje à noite", "tomorrow": "Amanhã", "wdSun": "Dom", "wdSat": "Sáb", "wdTue": "Ter", "wdFri": "Sex", "lgNCAABase": "NCAA Beisebol", "lgNCAAF": "NCAA Futebol Americano", "lgNCAAHK": "NCAA Hóquei"}};
 let LANG=localStorage.getItem('coach-lang')||'en';
 const T=k=>(I18N[LANG]&&I18N[LANG][k])||I18N.en[k]||k;
 
@@ -1013,11 +1010,18 @@ let slipTab      = 'parlay';
    HELPERS
    ============================================================ */
 const imp = a => a>0 ? 100/(a+100) : Math.abs(a)/(Math.abs(a)+100);
-const coachSoccer = ev => { const s = imp(ev.x12.h)+imp(ev.x12.d)+imp(ev.x12.a); const ph = imp(ev.x12.h)/s, pd = imp(ev.x12.d)/s; const pick = ph>=.42 ? ev.home.n : (imp(ev.x12.a)/s>=.42 ? ev.away.n : 'Draw watch'); return `<div class="coachline"><span><b>Coach model · est.</b></span><span>${ev.home.a} ${(ph*100).toFixed(0)}% · Draw ${(pd*100).toFixed(0)}%</span><span class="edge">Lean: ${pick}</span><span>Proj. goals ${(parseFloat(ev.tot.line)+((ev.pct-50)/100)).toFixed(1)}</span><span>Kelly: paper only</span></div>` };
-const coachStd = ev => { const p0 = imp(parseInt(ev.teams[0].ml)), p1 = imp(parseInt(ev.teams[1].ml)); const s=p0+p1; const fav = p0>=p1 ? ev.teams[0] : ev.teams[1]; return `<div class="coachline"><span><b>Coach model · est.</b></span><span>Win chance: ${fav.name} ${Math.round(Math.max(p0,p1)/s*100)}%</span><span class="edge">Lean: ${fav.abbr} ML</span><span>Proj. total ${ev.line}</span><span>Kelly: paper only</span></div>` };
+const coachSoccer = ev => { const s = imp(ev.x12.h)+imp(ev.x12.d)+imp(ev.x12.a); const ph = imp(ev.x12.h)/s, pd = imp(ev.x12.d)/s; const pick = ph>=.42 ? ev.home.n : (imp(ev.x12.a)/s>=.42 ? ev.away.n : T('drawWatch')); return `<div class="coachline"><span><b>${T('coachModel')}</b></span><span>${ev.home.a} ${(ph*100).toFixed(0)}% · ${T('draw')} ${(pd*100).toFixed(0)}%</span><span class="edge">${T('lean')}: ${pick}</span><span>${T('projGoals')} ${(parseFloat(ev.tot.line)+((ev.pct-50)/100)).toFixed(1)}</span><span>${T('kellyPaper')}</span></div>` };
+const coachStd = ev => { const p0 = imp(parseInt(ev.teams[0].ml)), p1 = imp(parseInt(ev.teams[1].ml)); const s=p0+p1; const fav = p0>=p1 ? ev.teams[0] : ev.teams[1]; return `<div class="coachline"><span><b>${T('coachModel')}</b></span><span>${T('winChance')}: ${fav.name} ${Math.round(Math.max(p0,p1)/s*100)}%</span><span class="edge">${T('lean')}: ${fav.abbr} ML</span><span>${T('projTotal')} ${ev.line}</span><span>${T('kellyPaper')}</span></div>` };
 const toDecimal = a => a > 0 ? (a/100) + 1 : (100/Math.abs(a)) + 1;
 const priceTxt  = p => p > 0 ? '+' + p : '' + p;
 const money     = n => '$' + n.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+const TMKEYS=['handicap','totalGoals','matchResult','spread','moneyline','total','runLine','puckLine','result','totals','draw','lgNCAABase','lgNCAAF','lgNCAAHK'];
+const TMAP={}; ['en','es','pt'].forEach(l=>{TMKEYS.forEach(k=>{TMAP[I18N[l][k]]=k;});});
+function TM(v){ if(!v) return v; if(v.indexOf('Auto · ')===0) return T('autoWord')+' · '+TM(v.slice(7)); if(TMAP[v]) return T(TMAP[v]);
+  for(const pre of ['over','under']){ for(const l of ['en','es','pt']){ const p=I18N[l][pre]; if(v.indexOf(p+' ')===0) return T(pre)+v.slice(p.length); } } return v; }
+const MKTLBL={'Spread':'spread','Moneyline':'moneyline','Total':'total','Run Line':'runLine','Puck Line':'puckLine'};
+const mktLbl = v => MKTLBL[v] ? T(MKTLBL[v]) : v;
+function fmtTime(v){ if(!v) return v; return v.replace('Tonight',T('tonight')).replace('Tomorrow',T('tomorrow')).replace(/\bLIVE\b/g,T('live').toUpperCase()).replace(/\bSun\b/g,T('wdSun')).replace(/\bSat\b/g,T('wdSat')).replace(/\bTue\b/g,T('wdTue')).replace(/\bFri\b/g,T('wdFri')); }
 
 /* ============================================================
    RENDER — SOCCER EVENT
@@ -1041,15 +1045,15 @@ function renderSoccer(ev, i){
   <div class="event">
     <div class="ev-head">
       <span class="ev-league">${lg.name}</span>
-      <span class="ev-time">${ev.time}</span>
-      ${ev.live ? '<span class="live"><i></i>Live</span>' : ''}
+      <span class="ev-time">${fmtTime(ev.time)}</span>
+      ${ev.live ? '<span class="live"><i></i>'+T('live')+'</span>' : ''}
       <button class="sgp">SGP</button>
-      <button class="minbtn" data-evtmin title="Minimize / expand">▾</button>
+      <button class="minbtn" data-evtmin title="${T('minimizeTitle')}">▾</button>
     </div>
     ${coachSoccer(ev)}
     <div class="markets-head two">
       <span>${T('handicap')}</span>
-      <span>Total Goals ${ev.tot.line}</span>
+      <span>${T('totalGoals')} ${ev.tot.line}</span>
     </div>
 
     <div class="team-row">
@@ -1059,8 +1063,8 @@ function renderSoccer(ev, i){
         <span class="team-rec">${ev.home.r}</span>
       </div>
       <div class="odds-row two">
-        ${odd(`S${i}-hh`,'Handicap', `${ev.home.a} ${ev.hcp.h}`, ev.hcp.hp, ev.hcp.h, priceTxt(ev.hcp.hp))}
-        ${odd(`S${i}-to`,'Total Goals', `Over ${ev.tot.line}`, ev.tot.o, 'Over ' + ev.tot.line, priceTxt(ev.tot.o))}
+        ${odd(`S${i}-hh`,T('handicap'), `${ev.home.a} ${ev.hcp.h}`, ev.hcp.hp, ev.hcp.h, priceTxt(ev.hcp.hp))}
+        ${odd(`S${i}-to`,T('totalGoals'), T('over')+' '+ev.tot.line, ev.tot.o, T('over')+' '+ev.tot.line, priceTxt(ev.tot.o))}
       </div>
     </div>
 
@@ -1071,17 +1075,17 @@ function renderSoccer(ev, i){
         <span class="team-rec">${ev.away.r}</span>
       </div>
       <div class="odds-row two">
-        ${odd(`S${i}-ah`,'Handicap', `${ev.away.a} ${ev.hcp.a}`, ev.hcp.ap, ev.hcp.a, priceTxt(ev.hcp.ap))}
-        ${odd(`S${i}-tu`,'Total Goals', `Under ${ev.tot.line}`, ev.tot.u, 'Under ' + ev.tot.line, priceTxt(ev.tot.u))}
+        ${odd(`S${i}-ah`,T('handicap'), `${ev.away.a} ${ev.hcp.a}`, ev.hcp.ap, ev.hcp.a, priceTxt(ev.hcp.ap))}
+        ${odd(`S${i}-tu`,T('totalGoals'), T('under')+' '+ev.tot.line, ev.tot.u, T('under')+' '+ev.tot.line, priceTxt(ev.tot.u))}
       </div>
     </div>
 
     <div class="x12">
       <div class="x12-lbl">${T('matchResult')}</div>
       <div class="odds-row three">
-        ${odd(`S${i}-1`,'Match Result', ev.home.n, ev.x12.h, ev.home.a, priceTxt(ev.x12.h))}
-        ${odd(`S${i}-x`,'Match Result', 'Draw', ev.x12.d, 'Draw', priceTxt(ev.x12.d))}
-        ${odd(`S${i}-2`,'Match Result', ev.away.n, ev.x12.a, ev.away.a, priceTxt(ev.x12.a))}
+        ${odd(`S${i}-1`,T('matchResult'), ev.home.n, ev.x12.h, ev.home.a, priceTxt(ev.x12.h))}
+        ${odd(`S${i}-x`,T('matchResult'), T('draw'), ev.x12.d, T('draw'), priceTxt(ev.x12.d))}
+        ${odd(`S${i}-2`,T('matchResult'), ev.away.n, ev.x12.a, ev.away.a, priceTxt(ev.x12.a))}
       </div>
     </div>
 
@@ -1123,9 +1127,9 @@ function renderStandard(ev, i){
         <span class="team-rec">${t.rec}</span>
       </div>
       <div class="odds-row three">
-        ${odd('sp', ev.spreadLbl, `${t.abbr} ${t.spread}`, t.sp, t.spread, priceTxt(t.sp))}
-        ${odd('ml', ev.mlLbl,     t.name,           t.ml, priceTxt(t.ml), 'ML')}
-        ${odd('tt', ev.totLbl,    t.total,          t.tot, t.total, priceTxt(t.tot))}
+        ${odd('sp', mktLbl(ev.spreadLbl), `${t.abbr} ${t.spread}`, t.sp, t.spread, priceTxt(t.sp))}
+        ${odd('ml', mktLbl(ev.mlLbl),     t.name,           t.ml, priceTxt(t.ml), 'ML')}
+        ${odd('tt', mktLbl(ev.totLbl),    t.total,          t.tot, t.total, priceTxt(t.tot))}
       </div>
     </div>`;
   }).join('');
@@ -1133,17 +1137,17 @@ function renderStandard(ev, i){
   return `
   <div class="event">
     <div class="ev-head">
-      <span class="ev-league">${ev.league}</span>
-      <span class="ev-time">${ev.time}</span>
-      ${ev.live ? '<span class="live"><i></i>Live</span>' : ''}
+      <span class="ev-league">${TM(ev.league)}</span>
+      <span class="ev-time">${fmtTime(ev.time)}</span>
+      ${ev.live ? '<span class="live"><i></i>'+T('live')+'</span>' : ''}
       <button class="sgp">SGP</button>
-      <button class="minbtn" data-evtmin title="Minimize / expand">▾</button>
+      <button class="minbtn" data-evtmin title="${T('minimizeTitle')}">▾</button>
     </div>
     ${coachStd(ev)}
     <div class="markets-head three">
-      <span>${ev.spreadLbl}</span>
-      <span>${ev.mlLbl}</span>
-      <span>${ev.totLbl} ${ev.line}</span>
+      <span>${mktLbl(ev.spreadLbl)}</span>
+      <span>${mktLbl(ev.mlLbl)}</span>
+      <span>${mktLbl(ev.totLbl)} ${ev.line}</span>
     </div>
 
     ${rows}
@@ -1166,7 +1170,7 @@ function renderStandard(ev, i){
    ============================================================ */
 function renderLeagueBar(){
   document.getElementById('leagueInner').innerHTML = SOCCER_LEAGUES.map(l => `
-    <button class="league${l.id === leagueFilter ? ' active' : ''}" data-lg="${l.id}">${l.name}</button>
+    <button class="league${l.id === leagueFilter ? ' active' : ''}" data-lg="${l.id}">${l.id==='ALL'?T('worldwide'):l.name}</button>
   `).join('');
 }
 
@@ -1195,7 +1199,7 @@ function render(){
       list.length + ' ' + (list.length === 1 ? T('event') : T('events'));
   }
 
-  document.getElementById('secTitle').textContent = TITLES[sport] || sport;
+  document.getElementById('secTitle').textContent = T('sp'+sport);
   wrap.innerHTML = html;
   syncButtons();
 }
@@ -1212,7 +1216,7 @@ document.getElementById('events').addEventListener('click', e => {
 
   if(idx > -1){
     picks.splice(idx, 1);
-    toast('Pick removed');
+    toast(T('toastRemoved'));
   } else {
     picks.push({
       id,
@@ -1222,7 +1226,7 @@ document.getElementById('events').addEventListener('click', e => {
       price:  +btn.dataset.pr,
       dec:    toDecimal(+btn.dataset.pr)
     });
-    toast('Added to slip');
+    toast(T('toastAdded'));
   }
 
   syncButtons();
@@ -1249,6 +1253,7 @@ function updateSlip(){
   if(picks.length === 0){
     body.innerHTML = '<div class="slip-empty">'+T('empty')+'<br>'+T('tapBegin')+'</div>';
     foot.style.display = 'none';
+    place.textContent = T('placeBet');
     return;
   }
 
@@ -1256,8 +1261,8 @@ function updateSlip(){
     <div class="pick">
       <div class="pick-top">
         <div>
-          <div class="pick-mk">${p.market}</div>
-          <div class="pick-ln">${p.line}</div>
+          <div class="pick-mk">${TM(p.market)}</div>
+          <div class="pick-ln">${TM(p.line)}</div>
           <div class="pick-ev">${p.ev}</div>
         </div>
         <div class="pick-right">
@@ -1281,7 +1286,7 @@ function updateSlip(){
   place.disabled = stake <= 0;
   place.textContent = slipTab === 'parlay'
     ? `${T('placeParlay')} · ${money(stake)}`
-    : `Place ${picks.length} Bet${picks.length > 1 ? 's' : ''} · ${money(stake * picks.length)}`;
+    : `${T('placeVerb')} ${picks.length} ${picks.length > 1 ? T('betsWord') : T('betWord')} · ${money(stake * picks.length)}`;
 }
 
 document.getElementById('slipBody').addEventListener('click', e => {
@@ -1290,7 +1295,7 @@ document.getElementById('slipBody').addEventListener('click', e => {
   picks = picks.filter(p => p.id !== rm.dataset.rm);
   syncButtons();
   updateSlip();
-  toast('Pick removed');
+  toast(T('toastRemoved'));
 });
 
 document.getElementById('stake').addEventListener('input', updateSlip);
@@ -1339,13 +1344,13 @@ document.getElementById('placeBtn').addEventListener('click', () => {
   if(!picks.length) return;
   const stake = parseFloat(document.getElementById('stake').value) || 0;
   alert(
-    'COACH — PAPER BET RECORDED\n\n' +
-    'Type:  ' + slipTab.toUpperCase() + '\n' +
-    'Picks: ' + picks.length + '\n' +
-    'Odds:  ' + document.getElementById('totalOdds').textContent + '\n' +
-    'Stake: ' + money(stake) + '\n' +
-    'Return:' + document.getElementById('payout').textContent + '\n\n' +
-    'COACH paper mode — no real money moved, no book connected. This pick is written to the test audit log only.'
+    T('alertRecorded') + '\n\n' +
+    T('lblType') + '  ' + T(slipTab).toUpperCase() + '\n' +
+    T('lblPicks') + ' ' + picks.length + '\n' +
+    T('lblOdds') + '  ' + document.getElementById('totalOdds').textContent + '\n' +
+    T('lblStake') + ' ' + money(stake) + '\n' +
+    T('lblReturn') + ' ' + document.getElementById('payout').textContent + '\n\n' +
+    T('alertRecordedFoot')
   );
   picks = [];
   syncButtons();
@@ -1367,34 +1372,34 @@ function toast(msg){
    CONNECT A BOOK — account/bank stay on the book's own site
    ============================================================ */
 const BOOKS=[
- {name:'Hard Rock Bet', url:'https://www.hardrockbet.com', mode:'Trust 9/10 · Only legal book in Florida · Manual confirm'},
- {name:'DraftKings', url:'https://www.draftkings.com', mode:'Manual confirm'},
- {name:'FanDuel', url:'https://www.fanduel.com', mode:'Manual confirm'},
- {name:'BetMGM', url:'https://www.betmgm.com', mode:'Manual confirm'},
- {name:'Caesars', url:'https://www.caesars.com/sportsbook', mode:'Manual confirm'},
- {name:'bet365', url:'https://www.bet365.com', mode:'Manual confirm'},
- {name:'Pinnacle', url:'https://www.pinnacle.com', mode:'API · later step'},
- {name:'Betfair Exchange', url:'https://www.betfair.com', mode:'API · later step'},
+ {name:'Hard Rock Bet', url:'https://www.hardrockbet.com', mk:'modeTrustHR'},
+ {name:'DraftKings', url:'https://www.draftkings.com', mk:'modeManual'},
+ {name:'FanDuel', url:'https://www.fanduel.com', mk:'modeManual'},
+ {name:'BetMGM', url:'https://www.betmgm.com', mk:'modeManual'},
+ {name:'Caesars', url:'https://www.caesars.com/sportsbook', mk:'modeManual'},
+ {name:'bet365', url:'https://www.bet365.com', mk:'modeManual'},
+ {name:'Pinnacle', url:'https://www.pinnacle.com', mk:'modeApi'},
+ {name:'Betfair Exchange', url:'https://www.betfair.com', mk:'modeApi'},
 ];
 let connected = JSON.parse(localStorage.getItem('coach-books')||'[]');
 function renderBooks(){
-  document.getElementById('bkList').innerHTML = BOOKS.map((b,i)=>`<div class="bk-row"><div><span class="nm">${b.name}</span><small>${connected.includes(i)?'Connected · '+b.mode:b.mode}</small></div><div class="bk-btns"><a href="${b.url}" target="_blank" rel="noopener">Create account</a><button data-bk="${i}" class="${connected.includes(i)?'on':''}">${connected.includes(i)?'Connected ✓':'Connect'}</button></div></div>`).join('');
+  document.getElementById('bkList').innerHTML = BOOKS.map((b,i)=>`<div class="bk-row"><div><span class="nm">${b.name}</span><small>${connected.includes(i)?T('connectedWord')+' · ':''}${T(b.mk)}</small></div><div class="bk-btns"><a href="${b.url}" target="_blank" rel="noopener">${T('createAccount')}</a><button data-bk="${i}" class="${connected.includes(i)?'on':''}">${connected.includes(i)?T('connected'):T('connect')}</button></div></div>`).join('');
   const sel=document.getElementById('bookSel');
-  if(sel) sel.innerHTML = BOOKS.map((b,i)=>`<option value="${i}" ${connected.includes(i)?'':'disabled'}>${b.name}${connected.includes(i)?' · connected':' · not connected'}</option>`).join('') || '';
-  if(sel && !connected.length) sel.innerHTML='<option value="">Connect a book above first</option>';
+  if(sel) sel.innerHTML = BOOKS.map((b,i)=>`<option value="${i}" ${connected.includes(i)?'':'disabled'}>${b.name}${connected.includes(i)?' · '+T('optConnected'):' · '+T('optNotConnected')}</option>`).join('') || '';
+  if(sel && !connected.length) sel.innerHTML='<option value="">'+T('connectFirst')+'</option>';
 }
 document.getElementById('bkList').addEventListener('click',e=>{
   const btn=e.target.closest('[data-bk]'); if(!btn) return; const i=+btn.dataset.bk;
   connected = connected.includes(i) ? connected.filter(x=>x!==i) : [...connected, i];
   localStorage.setItem('coach-books', JSON.stringify(connected)); renderBooks();
-  toast(connected.includes(i) ? BOOKS[i].name+' connected (manual confirm)' : BOOKS[i].name+' disconnected');
+  toast(T(connected.includes(i)?'toastConnected':'toastDisconnected').replace('{n}',BOOKS[i].name));
 });
 document.getElementById('openBookBtn').addEventListener('click',()=>{
-  if(!picks.length){toast('Your slip is empty');return}
+  if(!picks.length){toast(T('empty'));return}
   const sel=document.getElementById('bookSel'); const i=sel&&sel.value!==''?+sel.value:null;
-  if(i===null||!connected.includes(i)){alert('Connect a book first — use the CONNECT A BOOK panel above the Auto Bet panel.');return}
-  const lines=picks.map(p=>p.market+': '+p.line+' ('+priceTxt(p.price)+')').join('\n');
-  alert('GOING TO '+BOOKS[i].name.toUpperCase()+'\n\nYour COACH picks — enter these exact bets there:\n\n'+lines+'\n\nStake on the slip: '+money(parseFloat(document.getElementById('stake').value)||0)+'\n\nThe book site opens when you close this. After you place it there, tap Place Bet in COACH to record it.');
+  if(i===null||!connected.includes(i)){alert(T('alertConnectFirst'));return}
+  const lines=picks.map(p=>TM(p.market)+': '+TM(p.line)+' ('+priceTxt(p.price)+')').join('\n');
+  alert(T('alertGoingTo').replace('{n}',BOOKS[i].name.toUpperCase())+'\n\n'+T('alertYourPicks')+'\n\n'+lines+'\n\n'+T('alertStakeSlip')+' '+money(parseFloat(document.getElementById('stake').value)||0)+'\n\n'+T('alertAfterPlace'));
   window.open(BOOKS[i].url,'_blank');
 });
 renderBooks();
@@ -1402,8 +1407,8 @@ renderBooks();
 /* ============================================================
    AUTO BET — model picks by sport + category, stake -> win
    ============================================================ */
-const AP_SPORTS = [['ALL','All Sports'],['SOCCER','Soccer'],['NBA','NBA'],['NCAAB','College BB'],['MLB','MLB'],['NCAA_BB','College Base'],['NFL','NFL'],['NCAAF','College FB'],['NHL','NHL'],['NCAA_HK','College HK']];
-const AP_CATS = [['ALL','All Categories'],['ML','Moneyline / Result'],['SPREAD','Spread / Handicap'],['TOTAL','Totals'],['PARLAY','Auto Parlay']];
+const AP_SPORTS = [['ALL','allSports'],['SOCCER','spSOCCER'],['NBA',null],['NCAAB','chipNCAAB'],['MLB',null],['NCAA_BB','chipBase'],['NFL',null],['NCAAF','chipFB'],['NHL',null],['NCAA_HK','chipHK']];
+const AP_CATS = [['ALL','allCats'],['ML','catML'],['SPREAD','catSpread'],['TOTAL','totals'],['PARLAY','autoParlay']];
 let apSport='ALL', apCat='ALL', apOn=true, apList=[];
 function apCandidates(){
   const out=[];
@@ -1411,10 +1416,10 @@ function apCandidates(){
   const wantCat = c => apCat==='ALL'||apCat===c||apCat==='PARLAY';
   if(wantSport('SOCCER')) SOCCER.forEach((ev,i)=>{
     const s=imp(ev.x12.h)+imp(ev.x12.d)+imp(ev.x12.a);
-    const sides=[[ev.home.n,ev.x12.h,imp(ev.x12.h)/s],[ 'Draw',ev.x12.d,imp(ev.x12.d)/s],[ev.away.n,ev.x12.a,imp(ev.x12.a)/s]].sort((a,b)=>b[2]-a[2]);
-    if(wantCat('ML')) out.push({sport:'Soccer',cat:'Result',label:sides[0][0],detail:ev.home.n+' vs '+ev.away.n,price:sides[0][1],conf:sides[0][2]});
-    if(wantCat('SPREAD')){const home=ev.pct>=55;out.push({sport:'Soccer',cat:'Handicap',label:(home?ev.home.a+' '+ev.hcp.h:ev.away.a+' '+ev.hcp.a),detail:ev.home.n+' vs '+ev.away.n,price:home?ev.hcp.hp:ev.hcp.ap,conf:(home?ev.pct:100-ev.pct)/100});}
-    if(wantCat('TOTAL')){const over=ev.pct>=55;out.push({sport:'Soccer',cat:'Totals',label:(over?'Over ':'Under ')+ev.tot.line,detail:ev.home.n+' vs '+ev.away.n,price:over?ev.tot.o:ev.tot.u,conf:.53+Math.abs(ev.pct-50)/250});}
+    const sides=[[ev.home.n,ev.x12.h,imp(ev.x12.h)/s],[T('draw'),ev.x12.d,imp(ev.x12.d)/s],[ev.away.n,ev.x12.a,imp(ev.x12.a)/s]].sort((a,b)=>b[2]-a[2]);
+    if(wantCat('ML')) out.push({sport:T('spSOCCER'),cat:'Result',label:sides[0][0],detail:ev.home.n+' vs '+ev.away.n,price:sides[0][1],conf:sides[0][2]});
+    if(wantCat('SPREAD')){const home=ev.pct>=55;out.push({sport:T('spSOCCER'),cat:'Handicap',label:(home?ev.home.a+' '+ev.hcp.h:ev.away.a+' '+ev.hcp.a),detail:ev.home.n+' vs '+ev.away.n,price:home?ev.hcp.hp:ev.hcp.ap,conf:(home?ev.pct:100-ev.pct)/100});}
+    if(wantCat('TOTAL')){const over=ev.pct>=55;out.push({sport:T('spSOCCER'),cat:'Totals',label:(over?T('over')+' ':T('under')+' ')+ev.tot.line,detail:ev.home.n+' vs '+ev.away.n,price:over?ev.tot.o:ev.tot.u,conf:.53+Math.abs(ev.pct-50)/250});}
   });
   Object.entries(DATA).forEach(([k,list])=>{ if(!wantSport(k))return;
     list.forEach(ev=>{ const [t0,t1]=ev.teams; const fav=parseInt(t0.ml)<=parseInt(t1.ml)?t0:t1; const dog=fav===t0?t1:t0;
@@ -1426,10 +1431,10 @@ function apCandidates(){
   return out.sort((a,b)=>b.conf-a.conf);
 }
 function renderAuto(){
-  document.getElementById('apSports').innerHTML = AP_SPORTS.map(([k,n])=>`<button class="chipbtn${apSport===k?' on':''}" data-aps="${k}">${n}</button>`).join('');
-  document.getElementById('apCats').innerHTML = AP_CATS.map(([k,n])=>`<button class="chipbtn${apCat===k?' on':''}" data-apc="${k}">${n}</button>`).join('');
+  document.getElementById('apSports').innerHTML = AP_SPORTS.map(([k,n])=>`<button class="chipbtn${apSport===k?' on':''}" data-aps="${k}">${n?T(n):k}</button>`).join('');
+  document.getElementById('apCats').innerHTML = AP_CATS.map(([k,n])=>`<button class="chipbtn${apCat===k?' on':''}" data-apc="${k}">${T(n)}</button>`).join('');
   apList = apOn ? apCandidates().slice(0, apCat==='PARLAY'?3:5) : [];
-  document.getElementById('apPicks').innerHTML = apList.length ? apList.map(p=>`<div class="ap-pick"><div>${p.label}<small>${p.sport} · ${p.cat} · ${p.detail} · Model ${Math.round(p.conf*100)}% est.</small></div><span class="pr">${priceTxt(p.price)}</span></div>`).join('') : '<div class="slip-empty">Auto is off, or no picks match</div>';
+  document.getElementById('apPicks').innerHTML = apList.length ? apList.map(p=>`<div class="ap-pick"><div>${p.label}<small>${TM(p.sport)} · ${TM(p.cat)} · ${p.detail} · ${T('modelWord')} ${Math.round(p.conf*100)}% ${T('est')}</small></div><span class="pr">${priceTxt(p.price)}</span></div>`).join('') : '<div class="slip-empty">'+T('apEmpty')+'</div>';
   const stake=parseFloat(document.getElementById('apStake').value)||0;
   const combined=apList.reduce((a,p)=>a*toDecimal(p.price),1);
   document.getElementById('apWin').textContent = money(stake*combined);
@@ -1439,11 +1444,11 @@ document.getElementById('apSports').addEventListener('click',e=>{const b=e.targe
 document.getElementById('apCats').addEventListener('click',e=>{const b=e.target.closest('[data-apc]');if(b){apCat=b.dataset.apc;renderAuto()}});
 document.getElementById('apStake').addEventListener('input',renderAuto);
 document.getElementById('apQuick').addEventListener('click',e=>{const b=e.target.closest('[data-amt]');if(b){document.getElementById('apStake').value=b.dataset.amt;renderAuto()}});
-document.getElementById('apToggle').addEventListener('click',e=>{apOn=!apOn;e.target.textContent=apOn?'AUTO · ON':'AUTO · OFF';renderAuto()});
+document.getElementById('apToggle').addEventListener('click',e=>{apOn=!apOn;e.target.textContent=apOn?T('autoOn'):T('autoOff');renderAuto()});
 document.getElementById('apSend').addEventListener('click',()=>{
-  if(!apList.length){toast('No auto picks selected');return}
+  if(!apList.length){toast(T('toastNoAuto'));return}
   apList.forEach((p,i)=>{const id='AUTO-'+p.sport+'-'+p.cat+'-'+p.label; if(!picks.some(x=>x.id===id)) picks.push({id,ev:p.detail,market:'Auto · '+p.cat,line:p.label,price:p.price,dec:toDecimal(p.price)})});
-  syncButtons(); updateSlip(); toast('Auto picks sent to slip');
+  syncButtons(); updateSlip(); toast(T('toastAutoSent'));
 });
 renderAuto();
 
@@ -1453,6 +1458,10 @@ renderAuto();
    ============================================================ */
 const ODDS_SPORT={EPL:'soccer_epl',ESP:'soccer_spain_la_liga',ITA:'soccer_italy_serie_a',GER:'soccer_germany_bundesliga',FRA:'soccer_france_ligue_one',UCL:'soccer_uefa_champs_league',MLS:'soccer_usa_mls',MEX:'soccer_mexico_ligamx',NED:'soccer_netherlands_eredivisie',BRA:'soccer_brazil_campeonato',NBA:'basketball_nba',NCAAB:'basketball_ncaab',NFL:'americanfootball_nfl',NCAAF:'americanfootball_ncaaf',MLB:'baseball_mlb',NHL:'icehockey_nhl'};
 let pinnacleLive={}; // eventKey -> {home,draw,away} american prices from feed
+let _ksK='feedNotConnected',_ksA='';
+function keyStatusK(k,a){_ksK=k;_ksA=(a===undefined?'':a);const e=document.getElementById('keyStatus');if(e)e.textContent=T(k).replace('{n}',_ksA).replace('{m}',_ksA);}
+let _tmK='truthSample';
+function truthModeK(k){_tmK=k;const e=document.getElementById('truthMode');if(e)e.textContent=T(k);}
 function sharpPrice(p){ // Pinnacle-style: ~2% margin instead of retail vig
   const q=Math.min(.97,Math.max(.03,p*.99+.005)); return q>=.5?Math.round(-(q/(1-q))*100):Math.round(((1-q)/q)*100);
 }
@@ -1461,7 +1470,7 @@ function truthRows(){
   if(sport==='SOCCER'){
     SOCCER.map((ev,i)=>({ev,i})).filter(x=>leagueFilter==='ALL'||x.ev.lg===leagueFilter).forEach(({ev})=>{
       const s=imp(ev.x12.h)+imp(ev.x12.d)+imp(ev.x12.a);
-      const sides=[[ev.home.n,ev.x12.h,imp(ev.x12.h)/s,'home'],['Draw',ev.x12.d,imp(ev.x12.d)/s,'draw'],[ev.away.n,ev.x12.a,imp(ev.x12.a)/s,'away']].sort((a,b)=>b[2]-a[2]);
+      const sides=[[ev.home.n,ev.x12.h,imp(ev.x12.h)/s,'home'],[T('draw'),ev.x12.d,imp(ev.x12.d)/s,'draw'],[ev.away.n,ev.x12.a,imp(ev.x12.a)/s,'away']].sort((a,b)=>b[2]-a[2]);
       const [name,book,mp,key]=sides[0];
       const live=pinnacleLive[ev.home.n+'|'+ev.away.n];
       const pin=live?live[key]:sharpPrice(mp);
@@ -1483,16 +1492,16 @@ function renderTruth(){
   body.innerHTML=truthRows().map(r=>{
     const edgeB=r.mp-imp(r.book), edgeP=r.mp-imp(r.pin);
     const f=v=>`<span class="${v>=0?'pos':'neg'}">${v>=0?'+':''}${(v*100).toFixed(1)}%</span>`;
-    return `<tr><td>${r.event}</td><td>${r.side}</td><td>${priceTxt(r.pin)}</td><td>${Math.round(r.mp*100)}% est.</td><td>${priceTxt(r.book)}</td><td>${f(edgeB)}</td><td>${f(edgeP)}</td></tr>`;
-  }).join('')||'<tr><td colspan="7">No events on this board</td></tr>';
+    return `<tr><td>${r.event}</td><td>${r.side}</td><td>${priceTxt(r.pin)}</td><td>${Math.round(r.mp*100)}% ${T('est')}</td><td>${priceTxt(r.book)}</td><td>${f(edgeB)}</td><td>${f(edgeP)}</td></tr>`;
+  }).join('')||'<tr><td colspan="7">'+T('truthNoEvents')+'</td></tr>';
 }
 async function fetchPinnacle(){
   const key=(localStorage.getItem('coach-odds-key')||'').trim();
   const status=document.getElementById('keyStatus');
-  if(!key){status.textContent='Feed: not connected · key stays only on this phone';return}
+  if(!key){keyStatusK('feedNotConnected');return}
   const mapKey = sport==='SOCCER' ? (leagueFilter==='ALL'?'EPL':leagueFilter) : sport;
-  const sk=ODDS_SPORT[mapKey]; if(!sk){status.textContent='Feed: no Pinnacle mapping for this board yet';return}
-  status.textContent='Feed: connecting to Pinnacle via The Odds API…';
+  const sk=ODDS_SPORT[mapKey]; if(!sk){keyStatusK('feedNoMapping');return}
+  keyStatusK('feedConnecting');
   try{
     const res=await fetch(`https://api.the-odds-api.com/v4/sports/${sk}/odds/?apiKey=${encodeURIComponent(key)}&regions=us,eu&markets=h2h&bookmakers=pinnacle&oddsFormat=american`);
     if(!res.ok) throw new Error('HTTP '+res.status);
@@ -1501,16 +1510,16 @@ async function fetchPinnacle(){
       const rec={}; o.forEach(x=>{ if(x.name===g.home_team)rec.home=x.price; else if(x.name===g.away_team)rec.away=x.price; else if(x.name==='Draw')rec.draw=x.price; });
       pinnacleLive[g.home_team+'|'+g.away_team]=rec; });
     const n=Object.keys(pinnacleLive).length;
-    document.getElementById('truthMode').textContent = n? 'Showing REAL Pinnacle lines from the live feed.' : 'Feed answered but returned no Pinnacle events for this board right now — showing sample sharp lines.';
-    status.textContent='Feed: connected · '+n+' Pinnacle events loaded';
+    truthModeK(n?'truthReal':'truthNoEventsFeed');
+    keyStatusK('feedConnected',n);
     renderTruth();
-  }catch(e){ status.textContent='Feed: connection failed ('+e.message+') · check the key and try again'; }
+  }catch(e){ keyStatusK('feedFailed',e.message); }
 }
 document.getElementById('saveKey').addEventListener('click',()=>{
-  const v=document.getElementById('oddsKey').value.trim(); if(!v){toast('Paste your free Odds API key first');return}
-  localStorage.setItem('coach-odds-key',v); toast('Feed key saved on this phone'); fetchPinnacle();
+  const v=document.getElementById('oddsKey').value.trim(); if(!v){toast(T('toastPasteKey'));return}
+  localStorage.setItem('coach-odds-key',v); toast(T('toastKeySaved')); fetchPinnacle();
 });
-if(localStorage.getItem('coach-odds-key')){document.getElementById('keyStatus').textContent='Feed: key saved · tap a sport/league to refresh Pinnacle lines';}
+if(localStorage.getItem('coach-odds-key')){keyStatusK('feedKeySaved');}
 // refresh truth meter whenever the board re-renders
 const _render=render; render=function(){_render(); renderTruth(); if(localStorage.getItem('coach-odds-key')) fetchPinnacle();};
 
@@ -1534,16 +1543,16 @@ function liveGames(){
   SOCCER.slice(0,8).forEach((ev,i)=>{
     const st=i%3; const hs=lh(ev.home.n)%3, as=lh(ev.away.n+'x')%3;
     const scorer=ev.home.n;
-    out.push({key:'soc'+i,sport:ev.lg,teams:ev.home.n+' vs '+ev.away.n,score:hs+' – '+as,
-      status:st===0?("LIVE "+(18+i*9)+"'"):st===1?'FT':ev.time,
-      evt:st===2?'Not started':(hs>0?('Goal · '+scorer+' '+ev.home.n):'No goals yet')});
+    out.push({key:'soc'+i,sport:ev.lg,teams:ev.home.n+' vs '+ev.away.n,score:hs+' – '+as,live:st===0,
+      status:st===0?(T('live').toUpperCase()+' '+(18+i*9)+"'"):st===1?'FT':fmtTime(ev.time),
+      evt:st===2?T('notStarted'):(hs>0?(T('goalWord')+' · '+scorer+' '+ev.home.n):T('noGoalsYet'))});
   });
   Object.keys(DATA).forEach(sp=>{ (DATA[sp]||[]).slice(0,2).forEach((ev,i)=>{
     const [a,b]=ev.teams; const st=(a.name.length+i)%3;
     const s1=lh(a.name)%28, s2=lh(b.name)%28;
-    out.push({key:sp+i,sport:sp,teams:a.name+' @ '+b.name,score:st===2?'–':(s1+' – '+s2),
-      status:st===0?'LIVE · Q'+(1+i):st===1?'FT':ev.time,
-      evt:st===2?'Not started':('Last score · '+a.name)});
+    out.push({key:sp+i,sport:ev.league,teams:a.name+' @ '+b.name,score:st===2?'–':(s1+' – '+s2),live:st===0,
+      status:st===0?(T('live').toUpperCase()+' · Q'+(1+i)):st===1?'FT':fmtTime(ev.time),
+      evt:st===2?T('notStarted'):(T('lastScore')+' · '+a.name)});
   });});
   return out;
 }
@@ -1551,14 +1560,14 @@ let followSet=new Set(JSON.parse(localStorage.getItem('coach-follow')||'[]'));
 function saveFollow(){localStorage.setItem('coach-follow',JSON.stringify([...followSet]));document.getElementById('followCount').textContent=followSet.size}
 function renderLive(){
   const games=liveGames();
-  document.getElementById('liveCount').textContent=games.filter(g=>g.status.includes('LIVE')).length;
+  document.getElementById('liveCount').textContent=games.filter(g=>g.live).length;
   document.getElementById('liveList').innerHTML=games.map(g=>`
-    <div class="scorecard"><div><div class="teams">${g.teams}</div><div class="meta">${g.sport} · ${g.status}</div><div class="evt">${g.evt}</div></div>
+    <div class="scorecard"><div><div class="teams">${g.teams}</div><div class="meta">${TM(g.sport)} · ${g.status}</div><div class="evt">${g.evt}</div></div>
     <div class="sc">${g.score}</div>
-    <button class="bell ${followSet.has(g.key)?'on':''}" data-follow="${g.key}" title="Follow this game">🔔</button></div>`).join('');
+    <button class="bell ${followSet.has(g.key)?'on':''}" data-follow="${g.key}" title="${T('followTitle')}">🔔</button></div>`).join('');
   document.querySelectorAll('[data-follow]').forEach(b=>b.addEventListener('click',()=>{
     const k=b.dataset.follow; followSet.has(k)?followSet.delete(k):followSet.add(k); saveFollow(); renderLive();
-    toast(followSet.has(k)?'Following — alerts on':'Unfollowed');
+    toast(followSet.has(k)?T('toastFollowing'):T('toastUnfollowed'));
   }));
   saveFollow();
 }
@@ -1566,13 +1575,13 @@ function renderAlerts(){
   const prefs=[...document.querySelectorAll('.npref')].filter(c=>c.checked).map(c=>c.value);
   const games=liveGames().filter(g=>followSet.has(g.key));
   const box=document.getElementById('alertList');
-  if(!games.length){box.innerHTML='<div class="alertrow">No games followed yet. Open Live Scores and tap the bell on the games you care about.</div>';return}
+  if(!games.length){box.innerHTML='<div class="alertrow">'+T('alertsNone')+'</div>';return}
   box.innerHTML=games.map(g=>{
     const rows=[];
-    if(prefs.includes('goals')&&g.evt!=='Not started'&&g.evt!=='No goals yet') rows.push('⚽ '+g.evt+' — '+g.teams+' ('+g.score+')');
-    if(prefs.includes('finals')&&g.status==='FT') rows.push('🏁 Final: '+g.teams+' '+g.score);
-    if(prefs.includes('picks')) rows.push('🎯 Model is watching '+g.teams+' — see the Truth Meter for the edge');
-    return rows.length?rows.map(r=>`<div class="alertrow">${r}</div>`).join(''):`<div class="alertrow">${g.teams} — followed, no alerts yet (${g.status})</div>`;
+    if(prefs.includes('goals')&&g.evt!==T('notStarted')&&g.evt!==T('noGoalsYet')) rows.push('⚽ '+g.evt+' — '+g.teams+' ('+g.score+')');
+    if(prefs.includes('finals')&&g.status==='FT') rows.push('🏁 '+T('finalWord')+': '+g.teams+' '+g.score);
+    if(prefs.includes('picks')) rows.push(T('modelWatching').replace('{t}',g.teams));
+    return rows.length?rows.map(r=>`<div class="alertrow">${r}</div>`).join(''):`<div class="alertrow">${T('followedNoAlerts').replace('{t}',g.teams).replace('{s}',g.status)}</div>`;
   }).join('');
 }
 document.querySelectorAll('.npref').forEach(c=>c.addEventListener('change',renderAlerts));
@@ -1581,36 +1590,36 @@ const dec=toDecimal;
 function buildPlans(){
   const bank=parseFloat(document.getElementById('planBank').value)||100;
   const target=parseFloat(document.getElementById('planTarget').value)||500;
-  apSport='ALL'; apCat='ML'; const pool=apCandidates().map(x=>({label:x.label,meta:x.detail+' · '+x.sport,odds:x.price,prob:x.conf})).sort((a,b)=>b.prob-a.prob);
+  apSport='ALL'; apCat='ML'; const pool=apCandidates().map(x=>({label:x.label,meta:x.detail+' · '+TM(x.sport),odds:x.price,prob:x.conf})).sort((a,b)=>b.prob-a.prob);
   const card=(cls,risk,title,rows,totalStake,pot,note)=>{
     const profit=pot-totalStake;
     return `<div class="plancard ${cls}"><div style="display:flex;justify-content:space-between;align-items:center"><h3>${title}</h3><span class="risk">${risk}</span></div>
     ${rows}
-    <div class="ptotal"><span>Total staked</span><b>${money(totalStake)}</b></div>
-    <div class="ptotal"><span>Potential return</span><b>${money(pot)}</b></div>
-    <div class="ptotal"><span>Potential profit</span><b style="color:var(--win)">${money(profit)}</b></div>
+    <div class="ptotal"><span>${T('totalStaked')}</span><b>${money(totalStake)}</b></div>
+    <div class="ptotal"><span>${T('potential')}</span><b>${money(pot)}</b></div>
+    <div class="ptotal"><span>${T('potentialProfit')}</span><b style="color:var(--win)">${money(profit)}</b></div>
     <p style="font-size:.66rem;color:var(--ink-3);line-height:1.55;margin:8px 0 0">${note}</p></div>`;
   };
   // LOW: top favorites as singles, ~10% of bankroll each (min $5)
   const low=pool.filter(x=>x.prob>=.62).slice(0,3);
   const lowStake=Math.max(5,Math.round(bank*.10));
-  const lowRows=low.map(x=>`<div class="prow"><span>${x.label}<br><span style="color:var(--ink-3);font-size:.66rem">${x.meta} · model ${Math.round(x.prob*100)}% est.</span></span><b>${money(lowStake)} @ ${priceTxt(x.odds)}</b></div>`).join('');
+  const lowRows=low.map(x=>`<div class="prow"><span>${x.label}<br><span style="color:var(--ink-3);font-size:.66rem">${x.meta} · ${T('modelWord')} ${Math.round(x.prob*100)}% ${T('est')}</span></span><b>${money(lowStake)} @ ${priceTxt(x.odds)}</b></div>`).join('');
   const lowPot=low.reduce((s,x)=>s+lowStake*dec(x.odds),0);
   // MEDIUM: 3-leg parlay, 5% of bankroll
   const med=pool.filter(x=>x.prob>=.55).slice(1,4);
   const medOdds=med.reduce((s,x)=>s*dec(x.odds),1); const medStake=Math.max(5,Math.round(bank*.05));
-  const medRows=med.map(x=>`<div class="prow"><span>${x.label}<br><span style="color:var(--ink-3);font-size:.66rem">${x.meta} · model ${Math.round(x.prob*100)}% est.</span></span><b>${priceTxt(x.odds)}</b></div>`).join('')+`<div class="prow"><span>Combined odds</span><b>${medOdds.toFixed(2)}</b></div><div class="prow"><span>Stake to chase the $${target} target at these odds</span><b>${money(target/Math.max(.01,medOdds-1))}</b></div>`;
+  const medRows=med.map(x=>`<div class="prow"><span>${x.label}<br><span style="color:var(--ink-3);font-size:.66rem">${x.meta} · ${T('modelWord')} ${Math.round(x.prob*100)}% ${T('est')}</span></span><b>${priceTxt(x.odds)}</b></div>`).join('')+`<div class="prow"><span>${T('combined')}</span><b>${medOdds.toFixed(2)}</b></div><div class="prow"><span>${T('stakeChase').replace('%%',target)}</span><b>${money(target/Math.max(.01,medOdds-1))}</b></div>`;
   // HIGH: 4-leg longshot parlay, 2.5% of bankroll
   const high=pool.slice(3,7);
   const highOdds=high.reduce((s,x)=>s*dec(x.odds),1); const highStake=Math.max(2,Math.round(bank*.025));
-  const highRows=high.map(x=>`<div class="prow"><span>${x.label}<br><span style="color:var(--ink-3);font-size:.66rem">${x.meta} · model ${Math.round(x.prob*100)}% est.</span></span><b>${priceTxt(x.odds)}</b></div>`).join('')+`<div class="prow"><span>Combined odds</span><b>${highOdds.toFixed(2)}</b></div>`;
+  const highRows=high.map(x=>`<div class="prow"><span>${x.label}<br><span style="color:var(--ink-3);font-size:.66rem">${x.meta} · ${T('modelWord')} ${Math.round(x.prob*100)}% ${T('est')}</span></span><b>${priceTxt(x.odds)}</b></div>`).join('')+`<div class="prow"><span>${T('combined')}</span><b>${highOdds.toFixed(2)}</b></div>`;
   document.getElementById('planGrid').innerHTML =
-    card('low','Low risk','Steady Singles',lowRows,lowStake*low.length,lowPot,'Singles on the model\u2019s strongest favorites. Each bet stands alone — one loss doesn\u2019t kill the others. Slowest growth, fewest bad nights.') +
-    card('med','Medium risk','Value Parlay',medRows,medStake,medStake*medOdds,'Three solid picks combined. All three must win. The middle row shows the exact stake that would return your $'+target+' profit target if this parlay hits.') +
-    card('high','High risk','Longshot Parlay',highRows,highStake,highStake*highOdds,'Four picks, one ticket, big number. This loses most of the time — that\u2019s why the stake is the smallest. Lottery money only, never rent money.');
+    card('low',T('riskLow'),T('planLowTitle'),lowRows,lowStake*low.length,lowPot,T('planLowNote')) +
+    card('med',T('riskMed'),T('planMedTitle'),medRows,medStake,medStake*medOdds,T('planMedNote').replace('%%',target)) +
+    card('high',T('riskHigh'),T('planHighTitle'),highRows,highStake,highStake*highOdds,T('planHighNote'));
 }
 document.getElementById('planBuild').addEventListener('click',buildPlans);
-document.getElementById('liveCount').textContent=liveGames().filter(g=>g.status.includes('LIVE')).length;
+document.getElementById('liveCount').textContent=liveGames().filter(g=>g.live).length;
 saveFollow();
 
 
@@ -1620,33 +1629,34 @@ saveFollow();
 const VAPID_PUBLIC = 'BMoLguC3D5f_3MFztZE7fX8ErBm30HwPGGrOjhdzcgS_oAnMcqTVfwOD1uKg9XsRts933g-OCKeC3dX3cgYoh2M';
 const PUSH_SENDER_URL = ''; // free Supabase sender endpoint — wired when the sender is deployed
 function urlB64ToUint8(b64){const pad='='.repeat((4-b64.length%4)%4);const raw=atob((b64+pad).replace(/-/g,'+').replace(/_/g,'/'));const out=new Uint8Array(raw.length);for(let i=0;i<raw.length;i++)out[i]=raw.charCodeAt(i);return out}
-function pushStatus(t){const e=document.getElementById('pushStatus'); if(e) e.textContent=t}
+let _psK='pushOff',_psA='';
+function pushStatusK(k,a){_psK=k;_psA=(a===undefined?'':a);const e=document.getElementById('pushStatus'); if(e) e.textContent=T(k).replace('{m}',_psA)}
 async function enablePush(){
   try{
-    if(!('serviceWorker' in navigator)||!('PushManager' in window)){pushStatus('Push: not supported in this browser — open COACH from the home-screen icon');toast('Open COACH from the home-screen icon first');return}
+    if(!('serviceWorker' in navigator)||!('PushManager' in window)){pushStatusK('pushNotSupported');toast(T('toastPushIcon'));return}
     const reg=await navigator.serviceWorker.register('sw.js');
     await navigator.serviceWorker.ready;
     const perm=await Notification.requestPermission();
-    if(perm!=='granted'){pushStatus('Push: permission not granted — check the browser/site settings');return}
+    if(perm!=='granted'){pushStatusK('pushPermDenied');return}
     let sub=await reg.pushManager.getSubscription();
     if(!sub) sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:urlB64ToUint8(VAPID_PUBLIC)});
     localStorage.setItem('coach-push-sub',JSON.stringify(sub));
     if(PUSH_SENDER_URL){ try{ await fetch(PUSH_SENDER_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({subscription:sub,follows:[...followSet]})}); }catch(e){} }
-    pushStatus('Push: ON for this device · free');
-    toast('Free push is ON');
-  }catch(e){ pushStatus('Push: setup hit a problem ('+e.message+')'); }
+    pushStatusK('pushOn');
+    toast(T('toastPushOn'));
+  }catch(e){ pushStatusK('pushProblem',e.message); }
 }
 async function testPush(){
   try{
     const reg=await navigator.serviceWorker.getRegistration();
-    if(!reg){toast('Enable free push first');return}
-    await reg.showNotification('COACH · Test alert',{body:'⚽ Goal · Manchester City — this is how goal alerts will look. Free push works.',icon:'icon-192.png',badge:'icon-192.png'});
-  }catch(e){ toast('Enable free push first'); }
+    if(!reg){toast(T('toastEnableFirst'));return}
+    await reg.showNotification(T('testAlertTitle'),{body:T('testAlertBody'),icon:'icon-192.png',badge:'icon-192.png'});
+  }catch(e){ toast(T('toastEnableFirst')); }
 }
 document.getElementById('pushBtn').addEventListener('click',enablePush);
 document.getElementById('pushTest').addEventListener('click',testPush);
 if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js').catch(()=>{}); 
-  navigator.serviceWorker.getRegistration().then(async reg=>{ if(reg){ const sub=await reg.pushManager.getSubscription().catch(()=>null); if(sub&&Notification.permission==='granted') pushStatus('Push: ON for this device · free'); } });
+  navigator.serviceWorker.getRegistration().then(async reg=>{ if(reg){ const sub=await reg.pushManager.getSubscription().catch(()=>null); if(sub&&Notification.permission==='granted') pushStatusK('pushOn'); } });
 }
 
 
@@ -1674,21 +1684,37 @@ document.getElementById('scrDn').addEventListener('click',()=>window.scrollTo({t
    ============================================================ */
 function applyLang(){
   document.querySelectorAll('.langbtn').forEach(b=>b.classList.toggle('on',b.dataset.lang===LANG));
-  const q=s=>document.querySelector(s);
-  const set=(s,v)=>{const e=q(s); if(e) e.textContent=v};
-  set('.acct .v', T('paper')); // first acct value = mode
-  const ks=document.querySelectorAll('.acct .k'); if(ks[1]) ks[1].textContent=T('balance');
-  const btns=document.querySelectorAll('.top-right .btn'); if(btns[0]) btns[0].textContent=T('deposit'); if(btns[1]) btns[1].textContent=T('account');
-  const si=q('.search input'); if(si) si.placeholder=T('search');
-  set('.slip-head h2', T('slip'));
-  document.querySelectorAll('.slip-tab').forEach(t=>t.textContent=T(t.dataset.tab));
-  const sl=q('.stake-row label'); if(sl) sl.textContent=T('stake');
+  document.documentElement.lang = LANG==='pt' ? 'pt-BR' : LANG;
+  document.title = T('appTitle');
+  document.querySelectorAll('[data-i18n]').forEach(e=>{e.textContent=T(e.dataset.i18n)});
+  document.querySelectorAll('[data-i18n-html]').forEach(e=>{e.innerHTML=T(e.dataset.i18nHtml)});
+  document.querySelectorAll('[data-i18n-ph]').forEach(e=>{e.placeholder=T(e.dataset.i18nPh)});
+  document.querySelectorAll('[data-i18n-title]').forEach(e=>{e.title=T(e.dataset.i18nTitle)});
   const tr=document.querySelectorAll('.t-row span'); if(tr[0]) tr[0].textContent=T('totalOdds'); if(tr[1]) tr[1].textContent=T('potential');
-  const ob=q('#openBookBtn'); if(ob) ob.textContent=T('openBook');
-  const aw=q('.ap-win .k'); if(aw) aw.textContent=T('youCanWin');
-  render(); if(typeof renderAuto==='function') renderAuto(); if(typeof renderTruth==='function') renderTruth(); updateSlip();
+  const ob=document.getElementById('openBookBtn'); if(ob) ob.textContent=T('openBook');
+  document.querySelectorAll('.rail-item').forEach(b=>{b.textContent=T('sp'+b.dataset.sport)});
+  document.querySelectorAll('.slip-tab').forEach(t=>t.textContent=T(t.dataset.tab));
+  const asl=document.getElementById('apStakeLbl'); if(asl) asl.textContent=T('stake')+' $';
+  const ssl=document.getElementById('slipStakeLbl'); if(ssl) ssl.textContent=T('stake');
+  const sbl=document.getElementById('slipBookLbl'); if(sbl) sbl.textContent=T('book');
+  const tg=document.getElementById('apToggle'); if(tg) tg.textContent=(typeof apOn==='undefined'||apOn)?T('autoOn'):T('autoOff');
+  const dk={board:'dockBoard',live:'dockLive',plans:'dockPlans',alerts:'dockAlerts'};
+  document.querySelectorAll('.dock-item').forEach(b=>{if(dk[b.dataset.view]) b.textContent=T(dk[b.dataset.view])});
+  const bb=document.getElementById('betBall'); if(bb){ bb.title=T('openBookTitle'); bb.setAttribute('aria-label',T('openBookTitle')); }
+  const nav=document.querySelector('.betdock'); if(nav) nav.setAttribute('aria-label',T('viewsWord'));
+  if(typeof keyStatusK==='function') keyStatusK(_ksK,_ksA);
+  if(typeof pushStatusK==='function') pushStatusK(_psK,_psA);
+  if(typeof truthModeK==='function') truthModeK(_tmK);
+  applyTheme();
+  renderLeagueBar(); render();
+  if(typeof renderAuto==='function') renderAuto();
+  if(typeof renderBooks==='function') renderBooks();
+  updateSlip();
+  if(typeof renderLive==='function') renderLive();
+  if(typeof renderAlerts==='function') renderAlerts();
+  const cv=document.querySelector('.viewtab.on'); if(cv&&cv.dataset.view==='plans'&&typeof buildPlans==='function') buildPlans();
 }
-document.querySelectorAll('.langbtn').forEach(b=>b.addEventListener('click',()=>{LANG=b.dataset.lang; localStorage.setItem('coach-lang',LANG); applyLang(); toast('Language: '+LANG.toUpperCase())}));
+document.querySelectorAll('.langbtn').forEach(b=>b.addEventListener('click',()=>{LANG=b.dataset.lang; localStorage.setItem('coach-lang',LANG); applyLang(); toast(T('languageWord')+': '+LANG.toUpperCase())}));
 /* theme */
 function applyTheme(){
   const light=localStorage.getItem('coach-theme')==='light';
@@ -1735,6 +1761,7 @@ renderTruth();
   });
   document.querySelectorAll('.viewtab').forEach(function(t){t.addEventListener('click',function(){setTimeout(sync,0);});});
   sync();
+  if(typeof applyLang==='function') applyLang();
 })();
 </script>
 </body>
