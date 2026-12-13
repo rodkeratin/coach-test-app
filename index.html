@@ -1538,9 +1538,10 @@ function recordMyBet(){
 function myBetStats(){
   const settled=myBets.filter(b=>b.status!=='open');
   const w=settled.filter(b=>b.status==='won').length, l=settled.filter(b=>b.status==='lost').length;
-  const staked=settled.reduce((sm,b)=>sm+b.stake,0);
+  const staked=myBets.reduce((sm,b)=>sm+b.stake,0);
+  const settledStaked=settled.reduce((sm,b)=>sm+b.stake,0);
   const net=settled.reduce((sm,b)=>sm+(b.profit||0),0);
-  return {w:w,l:l,staked:staked,net:net,roi:staked>0?net/staked*100:0};
+  return {w:w,l:l,staked:staked,net:net,roi:settledStaked>0?net/settledStaked*100:0};
 }
 const mbSign=n=>(n<0?'-':'+')+money(Math.abs(n));
 function renderMyBets(){
