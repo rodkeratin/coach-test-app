@@ -695,6 +695,110 @@ html{font-size:22.4px}
 .vidcard h4{font-size:.95rem;line-height:1.4;margin:0;color:var(--ink);font-weight:700}
 .vidcard .vdate{font-size:.8rem;color:var(--ink-3)}
 .newstap{font-size:.85rem;color:var(--ink-3);line-height:1.55;margin-top:4px}
+
+/* ================= MOBILE FIT PASS (2026-12-13) — everything fits inside its bubble ================= */
+/* Global guards: no element may widen the page; wide content scrolls inside its own bubble */
+html,body{overflow-x:hidden;max-width:100vw}
+body{width:100%}
+img,svg,video,iframe{max-width:100%}
+table{max-width:100%}
+.tablewrap{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.topbar,.rail-wrap,.league-bar,.betdock{max-width:100vw}
+.topbar-inner,.rail,.league-inner,.wrap,.viewtabs,.viewpage,.testnotice{min-width:0;max-width:100%}
+.event,.scorecard,.scdetail,.truth,.autopanel,.slip,.plancard,.alertrow,.ncard,.vidcard,.mb-bet{min-width:0;overflow-wrap:break-word}
+.team-name{min-width:0;overflow-wrap:break-word}
+.team-rec{flex:none}
+.odd{min-width:0}
+.odd .l,.odd .p{overflow-wrap:anywhere}
+.ev-league{min-width:0;overflow-wrap:anywhere}
+.ev-time{white-space:nowrap}
+.stake-input{min-width:0}
+.bk-row{flex-wrap:wrap}
+.scorers{flex-wrap:wrap}
+.possrow{flex-wrap:wrap}
+.watchdoor{min-width:0}
+.watchdoor .wd-name,.watchdoor .wd-sub{overflow-wrap:break-word}
+.vidcard{min-width:0}
+.vidcard h4{min-width:0;overflow-wrap:break-word}
+.mb-stats>div{min-width:0}
+.mb-stats span{overflow-wrap:anywhere}
+.dt-head{flex-wrap:wrap;gap:6px}
+.statrow{min-width:0}
+.keyrow>*{min-width:0}
+
+/* Dock: center ball ONLY ~20% bigger than the other dock items (58px -> 70px), subtle rise, NO BET label */
+@media(max-width:900px){
+  body{padding-bottom:108px}
+  .betdock{gap:4px;padding:10px 8px calc(10px + env(safe-area-inset-bottom))}
+  .dock-item{width:58px;height:58px}
+  .betring{width:min(70px,20vw);height:min(70px,20vw);margin:-16px auto 0}
+  .betbtn{width:100%;height:100%}
+  .betring svg{width:40px;height:40px}
+  .toast{bottom:104px}
+  .scrollbtns{bottom:118px;right:10px}
+  .scrollbtns button{width:42px;height:42px}
+}
+
+/* ---- Phones (<=640px): header stacks, tabs wrap, cards keep everything inside ---- */
+@media(max-width:640px){
+  /* Header: brand row, then MODE/BALANCE + DEPOSIT/ACCOUNT in a 2x2 grid — nothing cut off */
+  .topbar-inner{display:flex;flex-wrap:wrap;gap:8px 10px;padding:10px 12px}
+  .brand{font-size:.98rem;letter-spacing:.24em;gap:10px}
+  .brand svg{width:38px;height:38px}
+  .topctl{order:3;width:100%;overflow-x:auto;scrollbar-width:none}
+  .topctl::-webkit-scrollbar{display:none}
+  .top-right{order:2;width:100%;margin-left:0;display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;align-items:start}
+  .acct{padding-right:0;border-right:none;min-width:0}
+  .acct .k{font-size:.5rem}
+  .acct .v{font-size:.74rem;white-space:normal;overflow-wrap:break-word}
+  .top-right .btn{width:100%;padding:9px 6px;font-size:.58rem;letter-spacing:.1em;text-align:center}
+  /* Sports + league rails: intentional horizontal scroll, tighter items */
+  .rail{padding:0 8px}
+  .rail-item{padding:14px 11px;font-size:.58rem;letter-spacing:.14em}
+  .league-inner{padding:10px 8px}
+  .league{padding:6px 11px;font-size:.54rem;letter-spacing:.12em}
+  /* Panel tabs: wrap into rows so EVERY tab is fully visible — no clipped tab at the edge */
+  .viewtabs{display:flex;flex-wrap:wrap;overflow:visible;padding:12px 12px 2px;gap:8px}
+  .viewtab{flex:1 1 28%;min-width:0;padding:9px 4px;font-size:.5rem;letter-spacing:.05em;gap:5px;justify-content:center}
+  .viewtab .badge{padding:1px 5px}
+  /* Floating scroll arrows: removed on phones (they covered card content) */
+  .scrollbtns{display:none}
+  /* Score cards: bell/chevron move to a corner so the match row gets the full card width */
+  .scorecard{grid-template-columns:minmax(0,1fr);position:relative;padding:12px 12px}
+  .sc-end{position:absolute;top:8px;right:8px;gap:6px}
+  .bell{width:34px;height:34px;font-size:.85rem}
+  .sc-match{gap:6px}
+  .sc-shield{width:34px;height:40px;font-size:.55rem}
+  .sc-tname{font-size:.7rem;overflow-wrap:break-word}
+  .scorecard .sc{font-size:1.3rem}
+  .scorecard .evt{overflow-wrap:anywhere}
+  .scdetail{padding:12px 12px 14px}
+  /* News: title row wraps, watch doors stack their text inside the bubble */
+  .newshead{flex-wrap:wrap;gap:8px}
+  .newshead .newstitle{font-size:1.02rem;letter-spacing:.1em}
+  .newslive{margin-left:0}
+  .watchdoors{flex-wrap:wrap}
+  .watchdoor{flex:1 1 140px;padding:12px}
+  .watchdoor .wd-name{font-size:.92rem}
+  .ncard{padding:13px}
+  .ncard-time{margin-left:0}
+  .ncard-top{flex-wrap:wrap}
+  /* My Bets stat bubbles: smaller labels so all four fit */
+  .mb-stats span{font-size:.44rem;letter-spacing:.08em}
+  .mb-stats b{font-size:.82rem}
+  /* Truth Meter table scrolls inside its own bubble */
+  .truth table{min-width:560px}
+  .truth td{white-space:normal;overflow-wrap:break-word}
+}
+
+/* ---- Small phones (<=400px): panel tabs go 2 per row, dock stays inside the screen ---- */
+@media(max-width:400px){
+  .viewtab{flex:1 1 44%}
+  .brand{font-size:.9rem;letter-spacing:.18em}
+  .dock-item{width:54px;height:54px;font-size:.46rem}
+  .betring{width:min(66px,19vw);height:min(66px,19vw);margin:-14px auto 0}
+  .betring svg{width:38px;height:38px}
+}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#101010">
