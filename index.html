@@ -867,7 +867,7 @@ table{max-width:100%}
 .fprow{display:flex;align-items:center;gap:9px;padding:6px 2px;border-top:1px solid var(--line)}
 .fprow .fp-name{flex:1;min-width:0;font-size:.82rem;font-weight:600}
 .fprow .sc-shield{width:24px;height:28px;font-size:.52rem}
-.stadbanner{width:100%;height:96px;object-fit:cover;border-radius:10px;border:1px solid var(--line);display:block;margin:0 0 12px;background:#0A0F0A}
+.stadbanner{width:100%;height:96px;object-fit:cover;object-position:50% 40%;border-radius:10px;border:1px solid var(--line);display:block;margin:0 0 12px;background:#0A0F0A}
 .stadbanner.dt{height:84px;margin:0 0 12px}
 /* ================= CALENDAR · DAY GAMES ================= */
 .calbar{border:1px solid var(--line);border-radius:10px;background:var(--surface);padding:10px 12px 12px;margin:0 0 10px}
@@ -950,20 +950,31 @@ table{max-width:100%}
    photo — just the stadium, one small real ball and the white player chip
    traveling low across the pitch, exactly like his video.
    Framing: the stadium bleeds to the detail card's edges (negative margins
-   cancel the .scdetail side padding; page outer margins stay) and the photo
-   is zoomed 109% at 50% 40% so the bowl touches the frame the way the video
-   frames it — roof at the top, VASCO stand at the bottom.
-   Geometry: painted line-box corners in the photo are TL(310,203) TR(893,203)
-   BL(280,439) BR(920,439) px of 1200x600; through the crop transform
-   container% = photo% x 1.09 + (-4.5, -3.6) they land at TL(23.65,33.27)
-   TR(76.62,33.27) BL(20.93,76.15) BR(79.07,76.15) — the VP_BOX constants.
+   cancel the .scdetail side padding; page outer margins stay).
+   STADIUM SWAP (Rodrigo, 2026-12-13 19:53): the art is now the U-shaped
+   Vasco bowl (1920x1280, 3:2) — one big cross on the top roof, one on the
+   right stand, clean VASCO letters on the bottom roof — framed EXACTLY like
+   FJV 52 Florida frames the same image: the ENTIRE stadium visible at
+   100% 100%, nothing cropped, aspect-ratio 3/2, scorebug top-center over
+   the pitch. Coach Pro and FJV soccer details now share one layout.
+   Geometry (measured on the 1920x1280 art): painted line box L x=327px
+   (17.03%), R x=1514px (78.85%), T y=309px (24.14%), B y=973px (76.02%) —
+   the VP_BOX constants (container % = photo %, no crop transform).
    Scene coordinates live in pitch space; vpMap() bilinear-maps them onto
-   that trapezoid so the ball stays on the grass inside the painted lines.
-   Painted penalty spots: pitch-space x=17.4 / 82.8 (affine-invariant). */
-.vp-wrap .pitch.stad{height:auto;aspect-ratio:2/1;border:none;border-radius:0;
+   that box so the ball stays on the grass inside the painted lines.
+   Painted penalty spots at photo (455,646) / (1394,647) px = pitch-space
+   x=10.8 / 89.9. Painted goal mouth: pitch-space y 44.9–58.3. */
+.vp-wrap .pitch.stad{height:auto;aspect-ratio:3/2;border:none;border-radius:0;
   margin-left:-18px;margin-right:-18px;
-  background:#0A0F0A url("stadium-wide.jpg") 50% 40%/109% 109% no-repeat;
+  background:#0A0F0A url("stadium-wide.jpg") 50% 50%/100% 100% no-repeat;
   box-shadow:inset 0 0 0 1px var(--line)}
+/* scorebug — broadcast-style score + clock ON the stadium photo, top-center
+   over the pitch (same component/position as FJV 52 Florida's sheet). */
+.pitch.stad .scorebug{position:absolute;top:calc(24.14% - 14px);left:50%;transform:translateX(-50%);z-index:7;display:inline-flex;align-items:center;gap:7px;background:rgba(8,8,8,.78);border:1px solid rgba(255,255,255,.28);border-radius:8px;padding:5px 10px;color:#fff;font-size:13.5px;font-weight:700;letter-spacing:.4px;line-height:1;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.45)}
+.pitch.stad .scorebug .sb-dot{width:7px;height:7px;border-radius:50%;background:#ff4655;flex:none}
+.pitch.stad .scorebug .sb-dot.off{display:none}
+.pitch.stad .scorebug .sb-clock{color:#ff4655;font-weight:800}
+.pitch.stad .scorebug .sb-clock.plain{color:#fff;font-weight:700}
 @media(max-width:640px){
   .vp-wrap .pitch.stad{margin-left:-12px;margin-right:-12px}
 }
@@ -2345,13 +2356,15 @@ function pitchHtml(g){
   const hasMom=!!(g.momentum&&g.momentum.length);
   const last=hasMom?g.momentum.length-1:-1, f=hasMom?momFrame(g,last):{v:0,left:50,atk:''};
   const ha=g.ha||scInitials(g.home), aa=g.aa||scInitials(g.away), hc=g.hc||'#5B8DB8', ac=g.ac||'#B84A5B';
+  const sbClock=g.live?(g.kind==='soccer'?`<span class="sb-clock" data-lck="${g.key}">${clockTxt(g)}</span>`:`<span class="sb-clock plain">${g.status||''}</span>`):`<span class="sb-clock plain">FT</span>`;
   return `<div class="vp-wrap" data-vp="${g.key}">
   <div class="vpill"><span class="vpill-in"><span class="vdot"></span><span class="vpill-t"></span></span></div>
   <div class="pitch stad">
+    <div class="scorebug"><span class="sb-dot${g.live?'':' off'}"></span><span class="sb-main">${ha} ${g.score} ${aa}</span>${sbClock}</div>
     <div class="pflash"></div>
     <div class="pchip"><span class="pchip-n"></span><span class="pchip-av"></span></div>
     <div class="pkeep"></div><div class="pcardmk"></div>
-    <div class="pball" style="left:50.1%;top:54.7%"></div></div>
+    <div class="pball" style="left:47.9%;top:50.1%"></div></div>
   <div class="brief"><div class="brief-h"><span class="bdot"></span>${T('liveBrief')}</div><div class="brief-t"></div></div>
   <div class="atkrow"><span class="atk-t">${ha}</span><span class="atkLbl">${f.atk?((f.atk==='h'?g.home:g.away)+' '+T('attacking')):''}</span><span class="atk-t">${aa}</span></div>
   ${hasMom?`<div class="momtitle">${T('momentumWord')}</div>
@@ -2379,14 +2392,15 @@ const _vpState = {};
    one-shot scenes. The Odds API feed carries score/status only, so a
    goal scene names the scoring TEAM — never an invented scorer. */
 const _goalEvents = {}, _kickEvents = {};
-/* Stadium geometry, measured from stadium-wide.jpg (1200x600) and mapped
-   through the REV 2 crop (background 50% 40% / 109% 109%): painted line-box
-   corners in container % — TL(23.65,33.27) TR(76.62,33.27) BL(20.93,76.15)
-   BR(79.07,76.15). Scene coordinates live in pitch space (0..100 x 0..100);
-   vpMap() bilinear-maps them onto the photo's trapezoid so the ball stays
-   on the grass inside the painted lines at any screen width.
-   Painted penalty spots: pitch-space x=17.4 / 82.8. */
-const VP_BOX = {tlx:23.65, trx:76.62, blx:20.93, brx:79.07, ty:33.27, by:76.15};
+/* Stadium geometry, measured from stadium-wide.jpg (1920x1280, the
+   U-shaped Vasco bowl, framed 100% 100% with no crop — container % =
+   photo %): painted line box L 17.03% / R 78.85% / T 24.14% / B 76.02%.
+   Scene coordinates live in pitch space (0..100 x 0..100); vpMap()
+   bilinear-maps them onto that box so the ball stays on the grass
+   inside the painted lines at any screen width.
+   Painted penalty spots: pitch-space x=10.8 / 89.9; painted goal mouth:
+   pitch-space y 44.9–58.3 (goal/penalty/save finishes aim at y=48–50). */
+const VP_BOX = {tlx:17.03, trx:78.85, blx:17.03, brx:78.85, ty:24.14, by:76.02};
 function vpMap(x,y){
   const fx=x/100, fy=y/100;
   const tx=VP_BOX.tlx+(VP_BOX.trx-VP_BOX.tlx)*fx;
@@ -2447,10 +2461,10 @@ function vpSteps(sc){
   const X=function(x){ return R?x:100-x; };
   switch(sc.type){
     case 'corner': return [{x:X(70),y:42,d:800},{x:X(98),y:6,d:1150,pin:1},{x:X(98),y:6,d:150,hold:750,pin:1},{x:X(88),y:50,d:750}];
-    case 'save': return [{x:X(68),y:44,d:650},{x:X(99.3),y:46,d:420,shot:1,out:1},{x:X(84),y:72,d:700}];
+    case 'save': return [{x:X(68),y:44,d:650},{x:X(99.3),y:48,d:420,shot:1,out:1},{x:X(84),y:72,d:700}];
     case 'foul': return [{x:X(38),y:56,d:900},{x:X(46),y:58,d:350,hold:1500,card:1}];
-    case 'penalty': return [{x:X(60),y:50,d:800},{x:X(82.8),y:50,d:600},{x:X(82.8),y:50,d:150,hold:900},{x:X(102.3),y:40,d:380,shot:1,out:1}];
-    case 'goal': return [{x:X(74),y:48,d:600},{x:X(102.3),y:44,d:420,shot:1,out:1},{x:X(102.3),y:44,d:150,hold:1100,out:1}];
+    case 'penalty': return [{x:X(60),y:50,d:800},{x:X(89.9),y:50,d:600},{x:X(89.9),y:50,d:150,hold:900},{x:X(102.3),y:50,d:380,shot:1,out:1}];
+    case 'goal': return [{x:X(74),y:48,d:600},{x:X(102.3),y:50,d:420,shot:1,out:1},{x:X(102.3),y:50,d:150,hold:1100,out:1}];
     case 'kickoff': return [{x:50,y:50,d:600},{x:57,y:47,d:900},{x:50,y:50,d:900}];
     case 'halftime': return [{x:50,y:50,d:600}];
     case 'fulltime': return [{x:50,y:50,d:600}];

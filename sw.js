@@ -1,5 +1,9 @@
 /* Coach Pro service worker — Web Push + fresh-page delivery */
-/* version: 2026-12-13-livefix2
+/* version: 2026-12-13-stadium
+   Cache bump for the stadium-art swap: the byte change installs this SW,
+   activate deletes the previous cache, so the new stadium-wide.jpg is
+   fetched fresh on the first open under this SW instead of being served
+   stale-while-revalidate from the old cache. */
    The previous SW had NO fetch handler, so nothing ever fought the
    browser/HTTP cache or iOS's habit of resurrecting the page it already
    had in memory: a deploy could sit on the server while the phone kept
@@ -8,7 +12,7 @@
    cached copy only when offline. A new sw.js byte-change installs this
    SW, skipWaiting + clients.claim put it in charge immediately, and the
    versioned cache name retires anything an older SW stored. */
-const CACHE = 'coachpro-v2026-12-13-livefix2';
+const CACHE = 'coachpro-v2026-12-13-stadium';
 self.addEventListener('install', e => self.skipWaiting());
 self.addEventListener('activate', e => e.waitUntil((async () => {
   const keys = await caches.keys();
