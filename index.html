@@ -623,7 +623,7 @@ html{font-size:22.4px}
 .minbtn{background:none;border:1px solid var(--line-2);color:var(--ink-2);border-radius:50%;width:32px;height:32px;cursor:pointer;font-size:.85rem;line-height:1;flex:0 0 auto;padding:0}
 .minbtn:hover{border-color:var(--gold-line);color:var(--gold-2)}
 .panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.truth.collapsed>*:not(.minhead),.autopanel.collapsed>*:not(.ap-head),.slip.collapsed>*:not(.slip-head),.panel.collapsed>*:not(.panel-head),.event.closed>*:not(.ev-head){display:none!important}
+.homecal.collapsed>*:not(.minhead),.truth.collapsed>*:not(.minhead),.autopanel.collapsed>*:not(.ap-head),.slip.collapsed>*:not(.slip-head),.panel.collapsed>*:not(.panel-head),.event.closed>*:not(.ev-head){display:none!important}
 .ap-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
 /* ================= FLOATING SCROLL ARROWS ================= */
 .scrollbtns{position:fixed;right:14px;bottom:88px;display:flex;flex-direction:column;gap:9px;z-index:900}
@@ -883,6 +883,12 @@ table{max-width:100%}
 /* ================= HOME CALENDAR ================= */
 .homecal{border:1px solid var(--line);border-radius:10px;background:var(--surface);padding:12px 12px 14px;margin:0 0 14px}
 .homecal .section-head{margin:0 0 4px;padding:0}
+.homecal .minhead{margin:0 0 4px}
+.minhead,.ap-head,.slip-head,.panel-head{cursor:pointer}
+.hctours-head{display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer}
+.hctours-chev{color:var(--ink-2);font-size:.85rem;flex:0 0 auto}
+.hctours.closed .regchips{display:none}
+.lgsub-h{font-weight:700;font-size:.74rem;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-2);margin:8px 4px 6px}
 .homecal-sub{font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);margin:8px 0 8px}
 .homecal-tours-h{font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);margin:12px 0 8px}
 .regchips{display:flex;flex-wrap:wrap;gap:6px}
@@ -1137,12 +1143,14 @@ table{max-width:100%}
   <main>
     <!-- HOME CALENDAR (2026-12-14): featured games + full calendar on Home -->
     <div class="homecal">
-      <div class="section-head"><h1 data-i18n="homeCalTitle">📅 Calendar</h1></div>
+      <div class="minhead"><h1 data-i18n="homeCalTitle">📅 Calendar</h1><button class="minbtn" data-minpanel data-i18n-title="minimizeTitle" title="Minimize / expand">▾</button></div>
       <div class="homecal-sub" data-i18n="homeCalFeat">Featured games today</div>
       <div id="homeFeat"><div class="alertrow" data-i18n="calLoading">Loading games…</div></div>
       <button class="cal-pick" id="homeCalBtn" style="margin-top:4px"><span aria-hidden="true">📅</span><span data-i18n="homeCalOpen">Open the calendar</span><span class="cal-pick-chev">&#8250;</span></button>
-      <div class="homecal-tours-h" data-i18n="homeCalTours">Tournaments in this calendar</div>
-      <div class="regchips" id="homeRegChips"></div>
+      <div class="hctours" id="hcTours">
+        <div class="homecal-tours-h hctours-head" id="hcToursHead"><span data-i18n="homeCalTours">Tournaments in this calendar</span><span class="hctours-chev" id="hcToursChev">▾</span></div>
+        <div class="regchips" id="homeRegChips"></div>
+      </div>
     </div>
     <div class="truth collapsed">
       <div class="minhead"><h2 data-i18n="truthTitle">Pinnacle Truth Meter</h2><button class="minbtn" data-minpanel data-i18n-title="minimizeTitle" title="Minimize / expand">▸</button></div>
@@ -3645,6 +3653,32 @@ const CAL_FEEDS=[
   {lg:'NBA',path:'basketball/nba',soccer:0},{lg:'NFL',path:'football/nfl',soccer:0},
   {lg:'MLB',path:'baseball/mlb',soccer:0},{lg:'NHL',path:'hockey/nhl',soccer:0}
 ];
+/* CALENDAR · ALL SPORTS (2026-12-14, Rodrigo): the calendar must
+   show EVERY game the app shows — all sports, not just soccer.
+   CAL_FEEDS_ALL adds the ESPN scoreboard equivalents of the college
+   sports the Live view already tracks via fetchAllScores
+   (ALL_SCORE_SPORTS): college basketball, college football, college
+   baseball, college hockey — the same paths FJV's calendar already
+   runs (NCAAB with its groups=50 full-Division-I parameter). Same
+   ESPN source, same proxy-first espnJson route, still one parallel
+   Promise.all — no new external source, no serial loop. Bet Plans
+   keep using CAL_FEEDS exactly as before. */
+const CAL_FEEDS_EXTRA=[
+  {lg:'NCAAB',path:'basketball/mens-college-basketball',soccer:0,qs:'&groups=50&limit=300'},
+  {lg:'NCAAF',path:'football/college-football',soccer:0},
+  {lg:'NCAA_BB',path:'baseball/college-baseball',soccer:0},
+  {lg:'NCAA_HK',path:'hockey/mens-college-hockey',soccer:0}
+];
+const CAL_FEEDS_ALL=CAL_FEEDS.concat(CAL_FEEDS_EXTRA);
+const calFeedUrl=(f,key)=>ESPN_API+f.path+'/scoreboard?dates='+key+(f.qs||'');
+/* calGamesCache entries written from the FULL feed set are marked
+   here, so a day first loaded by Bet Plans (CAL_FEEDS only) is
+   re-fetched in full when the calendar itself asks for it. */
+const calFullCache={};
+/* Day-view grouping: sport first (ALL_ORDER / ALL_ICON, same as the
+   All Sports · Live view), then tournament/league inside soccer. */
+const CAL_GRP={EPL:'SOCCER',ESP:'SOCCER',ITA:'SOCCER',GER:'SOCCER',FRA:'SOCCER',UCL:'SOCCER',MLS:'SOCCER',MEX:'SOCCER',NED:'SOCCER',BRA:'SOCCER',PAU:'SOCCER',CAR:'SOCCER',MIN:'SOCCER',GAU:'SOCCER',NBA:'NBA',NCAAB:'NCAAB',MLB:'MLB',NCAA_BB:'NCAA_BB',NFL:'NFL',NCAAF:'NCAAF',NHL:'NHL',NCAA_HK:'NCAA_HK'};
+function calGroupOf(g){ return CAL_GRP[g.sport]||(g.kind==='soccer'?'SOCCER':g.sport); }
 const _loc=()=>LANG==='pt'?'pt-BR':LANG;
 const _d0=d=>{const x=new Date(d);x.setHours(0,0,0,0);return x;};
 const _addD=(d,n)=>{const x=_d0(d);x.setDate(x.getDate()+n);return x;};
@@ -3745,15 +3779,15 @@ async function loadDayGames(){
   const key=_dkey(calSel), myId=++calReqId;
   renderCalStatus();
   const list=document.getElementById('liveList'); if(!list) return;
-  if(calGamesCache[key]){ renderDayGames(); return; }
+  if(calGamesCache[key]&&calFullCache[key]){ renderDayGames(); return; }
   list.innerHTML='<div class="alertrow">'+T('calLoading')+'</div>';
-  const jobs=CAL_FEEDS.map(f=>espnJson(ESPN_API+f.path+'/scoreboard?dates='+key));
+  const jobs=CAL_FEEDS_ALL.map(f=>espnJson(calFeedUrl(f,key)));
   const datas=await Promise.all(jobs);
   if(myId!==calReqId) return;
   const games=[];
-  datas.forEach((d,i)=>{ if(d&&d.events) d.events.forEach(ev=>{ const g=mapEspnGame(ev,CAL_FEEDS[i]); if(g) games.push(g); }); });
+  datas.forEach((d,i)=>{ if(d&&d.events) d.events.forEach(ev=>{ const g=mapEspnGame(ev,CAL_FEEDS_ALL[i]); if(g) games.push(g); }); });
   games.sort((a,b)=>a._ts-b._ts);
-  calGamesCache[key]=games;
+  calGamesCache[key]=games; calFullCache[key]=1;
   renderDayGames();
 }
 function calStadHtml(g){
@@ -3783,11 +3817,27 @@ function renderDayGames(){
   const lc=document.getElementById('liveCount'); if(lc) lc.textContent=liveBadgeCount();
   const vis=favOnly?games.filter(g=>favTeams.has(g.home)||favTeams.has(g.away)):games;
   if(!vis.length){ list.innerHTML='<div class="alertrow">'+T('calNoGames')+'</div>'; syncButtons(); return; }
-  const secs=[],byLg={},others=[];
-  vis.forEach(g=>{ if(g.kind==='soccer'){ const nm=leagueNameOf(g); if(!byLg[nm]){ byLg[nm]=[]; secs.push(nm); } byLg[nm].push(g); } else others.push(g); });
   let dateTag=''; try{ dateTag=new Intl.DateTimeFormat(_loc(),{weekday:'short',month:'short',day:'numeric'}).format(calSel).toUpperCase(); }catch(e){}
-  let html=secs.map(nm=>'<div class="lgsec"><div class="lgsec-h"><span class="lg-ic">'+(nm==='Champions League'?'\u2B50':'\uD83C\uDFC6')+'</span><span>'+nm+'</span><span style="color:var(--ink-3);font-weight:600;letter-spacing:.08em">'+dateTag+'</span></div>'+byLg[nm].map(dayCardHtml).join('')+'</div>').join('');
-  html+=others.map(dayCardHtml).join('');
+  /* Group by SPORT first (ALL_ORDER / ALL_ICON — the same grouping
+     as All Sports · Live), then by tournament/league inside the
+     sport. Soccer carries many leagues, so it gets league
+     sub-headings; the other sports are one league each and sit
+     directly under their sport heading. */
+  const byGrp={};
+  vis.forEach(g=>{ const gr=calGroupOf(g); (byGrp[gr]=byGrp[gr]||[]).push(g); });
+  const grpOrder=ALL_ORDER.filter(gr=>byGrp[gr]&&byGrp[gr].length).concat(Object.keys(byGrp).filter(gr=>ALL_ORDER.indexOf(gr)<0));
+  let html=grpOrder.map(gr=>{
+    const gs=byGrp[gr];
+    let inner='';
+    if(gr==='SOCCER'){
+      const lgs=[],byLg={};
+      gs.forEach(g=>{ const nm=leagueNameOf(g); if(!byLg[nm]){ byLg[nm]=[]; lgs.push(nm); } byLg[nm].push(g); });
+      inner=lgs.map(nm=>'<div class="lgsub-h">'+(nm==='Champions League'?'\u2B50':'\uD83C\uDFC6')+' '+nm+'</div>'+byLg[nm].map(dayCardHtml).join('')).join('');
+    } else {
+      inner=gs.map(dayCardHtml).join('');
+    }
+    return '<div class="lgsec"><div class="lgsec-h"><span class="lg-ic">'+(ALL_ICON[gr]||'\uD83C\uDFC6')+'</span><span>'+T('sp'+gr)+'</span><span class="badge">'+gs.length+'</span><span style="color:var(--ink-3);font-weight:600;letter-spacing:.08em">'+dateTag+'</span></div>'+inner+'</div>';
+  }).join('');
   list.innerHTML=html;
   list.querySelectorAll('[data-favteam]').forEach(b=>b.addEventListener('click',()=>{
     const t=b.dataset.favteam; favTeams.has(t)?favTeams.delete(t):favTeams.add(t); saveFavTeams(); renderDayGames();
@@ -3834,8 +3884,9 @@ renderCalStrip();
    view already existed in Live Scores — Home opens the same
    sheet in 'home' mode (days from today through Dec 2027) and
    lands on that same day view. Featured games are today's real
-   ESPN games only (CAL_FEEDS, proxy-first espnJson, shared
-   calGamesCache) — never invented, and the load is async so
+   ESPN games only (CAL_FEEDS_ALL — every sport the app tracks,
+   proxy-first espnJson, shared calGamesCache) — never invented,
+   and the load is async so
    Home still paints instantly. Regionals: ESPN carries
    Paulista/Carioca/Mineiro/Gaúcho (already in CAL_FEEDS and
    ESTADUAL_FEEDS); the other eight states have no ESPN feed —
@@ -3849,7 +3900,7 @@ const HOME_REGIONALS=[
   {name:'Campeonato Cearense',feed:0},{name:'Campeonato Goiano',feed:0},
   {name:'Campeonato Paraense',feed:0},{name:'Campeonato Alagoano',feed:0}
 ];
-const HOME_FEAT_LG={UCL:0,BRA:1,PAU:2,CAR:2,MIN:2,GAU:2,EPL:3,ESP:4,ITA:5,GER:6,FRA:7,MLS:8,MEX:9,NED:10,NBA:20,NFL:21,MLB:22,NHL:23};
+const HOME_FEAT_LG={UCL:0,BRA:1,PAU:2,CAR:2,MIN:2,GAU:2,EPL:3,ESP:4,ITA:5,GER:6,FRA:7,MLS:8,MEX:9,NED:10,NBA:20,NFL:21,MLB:22,NHL:23,NCAAB:24,NCAAF:25,NCAA_BB:26,NCAA_HK:27};
 function homeFeatPick(games){
   const rank=g=>((g.live?0:(g.completed?2:1))*100)+((HOME_FEAT_LG[g.sport]!=null)?HOME_FEAT_LG[g.sport]:50);
   return (games||[]).slice().sort((a,b)=>(rank(a)-rank(b))||(a._ts-b._ts)).slice(0,6);
@@ -3869,14 +3920,14 @@ function homeFeatRender(games){
 async function homeFeatLoad(force){
   const box=document.getElementById('homeFeat'); if(!box) return;
   const key=_dkey(new Date());
-  if(!force&&calGamesCache[key]){ homeFeatRender(calGamesCache[key]); return; }
+  if(!force&&calGamesCache[key]&&calFullCache[key]){ homeFeatRender(calGamesCache[key]); return; }
   if(_homeFeatBusy) return; _homeFeatBusy=true;
   try{
-    const datas=await Promise.all(CAL_FEEDS.map(f=>espnJson(ESPN_API+f.path+'/scoreboard?dates='+key)));
+    const datas=await Promise.all(CAL_FEEDS_ALL.map(f=>espnJson(calFeedUrl(f,key))));
     const games=[];
-    datas.forEach((d,i)=>{ if(d&&d.events) d.events.forEach(ev=>{ const g=mapEspnGame(ev,CAL_FEEDS[i]); if(g) games.push(g); }); });
+    datas.forEach((d,i)=>{ if(d&&d.events) d.events.forEach(ev=>{ const g=mapEspnGame(ev,CAL_FEEDS_ALL[i]); if(g) games.push(g); }); });
     games.sort((a,b)=>a._ts-b._ts);
-    calGamesCache[key]=games; _homeFeatAt=Date.now();
+    calGamesCache[key]=games; calFullCache[key]=1; _homeFeatAt=Date.now();
     homeFeatRender(games);
   }catch(e){ /* honest empty state stays */ }
   _homeFeatBusy=false;
@@ -4261,10 +4312,32 @@ if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js').catc
    MINIMIZE / EXPAND + SCROLL ARROWS
    ============================================================ */
 document.querySelectorAll('[data-minpanel]').forEach(b=>b.addEventListener('click',()=>{
-  const panel=b.closest('.truth,.autopanel,.slip,.panel'); if(!panel) return;
+  const panel=b.closest('.truth,.autopanel,.slip,.panel,.homecal'); if(!panel) return;
   const closed=panel.classList.toggle('collapsed');
   b.textContent=closed?'▸':'▾';
 }));
+/* Accordion heads (Rodrigo): tapping anywhere on a panel's header —
+   not just the round button — opens/closes the panel. Clicks that
+   land on a real control inside the head (a button, input, select
+   or link, e.g. Auto Bet's AUTO toggle) keep their own job and
+   never toggle the panel; the round button's own handler above
+   still runs when the button itself is tapped. */
+document.querySelectorAll('[data-minpanel]').forEach(b=>{
+  const head=b.closest('.minhead,.ap-head,.slip-head,.panel-head'); if(!head) return;
+  head.addEventListener('click',e=>{
+    if(e.target.closest('button,input,select,textarea,a')) return;
+    b.click();
+  });
+});
+/* Home calendar: the tournaments list is its own little accordion. */
+(function(){
+  const head=document.getElementById('hcToursHead'), wrap=document.getElementById('hcTours'), chev=document.getElementById('hcToursChev');
+  if(!head||!wrap) return;
+  head.addEventListener('click',()=>{
+    const closed=wrap.classList.toggle('closed');
+    if(chev) chev.textContent=closed?'▸':'▾';
+  });
+})();
 document.getElementById('events').addEventListener('click',e=>{
   const b=e.target.closest('[data-evtmin]'); if(!b) return;
   const card=b.closest('.event'); const closed=card.classList.toggle('closed');
