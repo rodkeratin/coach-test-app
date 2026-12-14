@@ -1689,7 +1689,7 @@ function render(){
   let html = '';
 
   if(sport === 'SOCCER'){
-    bar.classList.add('show');
+    bar.classList.toggle('show', document.getElementById('view-board').style.display!=='none');
     const list = SOCCER
       .map((e, i) => ({e, i}))
       .filter(x => leagueFilter === 'ALL' || x.e.lg === leagueFilter);
@@ -1839,8 +1839,13 @@ document.getElementById('rail').addEventListener('click', e => {
   sport = btn.dataset.sport;
   if(sport !== 'SOCCER') leagueFilter = 'ALL';
   render();
+  /* The rail picks the BOARD's sport: ALL SPORTS · LIVE is the only
+     rail entry that opens the live view, so picking a sport while the
+     live view is up returns to that sport's board. (Pass 2 re-rendered
+     the live list per sport instead, which kept the live view on
+     screen when the board was expected back.) */
   const lv=document.getElementById('view-live');
-  if(lv&&lv.classList.contains('on')){ if(needsAllFetch()) fetchAllScores(); renderLive(); }
+  if(lv&&lv.classList.contains('on')) showView('board');
 });
 
 document.getElementById('leagueInner').addEventListener('click', e => {
@@ -2106,9 +2111,19 @@ const _render=render; render=function(){_render(); renderTruth(); if(localStorag
    ============================================================ */
 function showView(v){
   document.querySelectorAll('.viewtab').forEach(t=>t.classList.toggle('on',t.dataset.view===v));
+  document.querySelectorAll('.dock-item').forEach(b=>b.classList.toggle('on',b.dataset.view===v));
   document.getElementById('view-board').style.display = v==='board'?'grid':'none';
+  /* The soccer league chips belong to the board only — the bar sits
+     outside #view-board, so without this it stayed painted over the
+     live view under the underlined ALL SPORTS · LIVE rail item. */
+  document.getElementById('leagueBar').classList.toggle('show', v==='board'&&sport==='SOCCER');
   ['live','plans','alerts','news'].forEach(x=>document.getElementById('view-'+x).classList.toggle('on',x===v));
-  if(v==='live'){ _liveOpened=true; if(allLiveMode||needsAllFetch()) fetchAllScores(); else fetchScores(); renderLive(); } if(v==='plans') buildPlans(); if(v==='alerts') renderAlerts(); if(v==='news') openNews();
+  /* Entering Live Scores (dock button or top tab) ALWAYS opens the
+     all-sports live-only view — the same list the rail's ALL SPORTS ·
+     LIVE entry builds. It used to keep whatever allLiveMode the rail
+     last set, so the dock button opened the selected sport's full
+     scores list (live + FT + upcoming) instead of the live view. */
+  if(v==='live'){ _liveOpened=true; allLiveMode=true; if(!calIsToday()) calSelect(new Date()); fetchAllScores(); renderLive(); } if(v==='plans') buildPlans(); if(v==='alerts') renderAlerts(); if(v==='news') openNews();
   window.scrollTo({top:0,behavior:'smooth'});
 }
 document.querySelectorAll('.viewtab').forEach(t=>t.addEventListener('click',()=>showView(t.dataset.view)));
@@ -2727,9 +2742,17 @@ function mapScores(sk,label,data){
       scorers:null,stats:null,momentum:[],baseSec:0,_ct:Date.parse(g.commence_time)||0};
   });
 }
+/* The Live Scores badge has ONE meaning everywhere: how many games are
+   live right now across ALL sports — the exact list the all-sports live
+   view shows, counted from the same source renderAllLive reads. (It used
+   to be overwritten by whichever screen rendered last: the per-sport
+   list wrote its own sport's count and the calendar wrote the selected
+   day's count, so the badge rarely matched the live view.) */
+function liveBadgeCount(){ const src=(liveMode==='real')?allGames:liveGames(); return src.filter(g=>g.live).length; }
 function renderLiveStatus(){
-  const e=document.getElementById('liveFeedStatus'); if(!e) return;
-  e.textContent=liveMode==='real'?T('feedReal').replace('{t}',realStamp):T('feedSample');
+  const e=document.getElementById('liveFeedStatus');
+  if(e) e.textContent=liveMode==='real'?T('feedReal').replace('{t}',realStamp):T('feedSample');
+  const b=document.getElementById('liveCount'); if(b) b.textContent=liveBadgeCount();
 }
 async function fetchScores(){
   const key=(localStorage.getItem('coach-odds-key')||'').trim();
@@ -2817,7 +2840,7 @@ function renderAllLive(){
   const hasKey=!!(localStorage.getItem('coach-odds-key')||'').trim();
   const src=(liveMode==='real')?allGames:liveGames();
   const live=src.filter(g=>g.live);
-  document.getElementById('liveCount').textContent=live.length;
+  document.getElementById('liveCount').textContent=liveBadgeCount();
   const vis=favOnly?live.filter(g=>favTeams.has(g.home)||favTeams.has(g.away)):live;
   const list=document.getElementById('liveList');
   if(!vis.length){
@@ -2909,7 +2932,7 @@ function renderLive(){
   if(allLiveMode){ renderAllLive(); return; }
   const games=pickLiveGames();
   renderLiveStatus();
-  document.getElementById('liveCount').textContent=games.filter(g=>g.live).length;
+  document.getElementById('liveCount').textContent=liveBadgeCount();
   const openKeys=new Set([...document.querySelectorAll('.scwrap.open')].map(w=>w.dataset.key));
   const vis=favOnly?games.filter(g=>favTeams.has(g.home)||favTeams.has(g.away)):games;
   if(!vis.length){
@@ -3136,7 +3159,7 @@ function renderDayGames(){
   renderCalStatus();
   const list=document.getElementById('liveList'); if(!list) return;
   const games=calGamesCache[_dkey(calSel)]||[];
-  const lc=document.getElementById('liveCount'); if(lc) lc.textContent=games.filter(g=>g.live).length;
+  const lc=document.getElementById('liveCount'); if(lc) lc.textContent=liveBadgeCount();
   const vis=favOnly?games.filter(g=>favTeams.has(g.home)||favTeams.has(g.away)):games;
   if(!vis.length){ list.innerHTML='<div class="alertrow">'+T('calNoGames')+'</div>'; syncButtons(); return; }
   const secs=[],byLg={},others=[];
@@ -3304,7 +3327,7 @@ document.getElementById('planGrid').addEventListener('click',e=>{
   const hb=e.target.closest('[data-planhr]');
   if(hb){ const d=_planHr[hb.dataset.planhr]; if(d) openHrRows(d.rows,d.copy); }
 });
-document.getElementById('liveCount').textContent=liveGames().filter(g=>g.live).length;
+document.getElementById('liveCount').textContent=liveBadgeCount();
 saveFollow();
 
 
