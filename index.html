@@ -980,6 +980,42 @@ table{max-width:100%}
 }
 .stad .pkeep{z-index:5}
 
+/* ================= ARENA FIELDS (2026-12-13) — FJV's arena photos for the other sports =================
+   Same treatment as the soccer stadium: the photo fills the frame
+   edge-to-edge at 100% 100%, scorebug top-center, one ball + the white
+   player chip traveling inside the painted playing area. The frame is
+   2:1 exactly like FJV's sheet (the photos are 1100x563), so the arena
+   engine's waypoint tables — FJV's, measured on these exact photos —
+   stay valid: container % = photo %, no crop transform. College
+   variants wear their parent sport's arena (NCAAB→NBA, NCAAF→NFL,
+   college hockey→NHL, college baseball→MLB). UFC has no ball: a gold
+   octagon marker drifts in the cage center instead, like FJV. */
+.vp-wrap .pitch.arena{height:auto;aspect-ratio:2/1;border:none;border-radius:12px;
+  margin-left:-18px;margin-right:-18px;
+  background-color:#0B0D0B;background-position:50% 50%;background-size:100% 100%;background-repeat:no-repeat;
+  box-shadow:inset 0 0 0 1px var(--line)}
+.vp-wrap .pitch.arena.a-nba{background-image:url("arena-nba.jpg")}
+.vp-wrap .pitch.arena.a-nfl{background-image:url("arena-nfl.jpg")}
+.vp-wrap .pitch.arena.a-nhl{background-image:url("arena-nhl.jpg")}
+.vp-wrap .pitch.arena.a-mlb{background-image:url("arena-mlb.jpg")}
+.vp-wrap .pitch.arena.a-ufc{background-image:url("arena-ufc.jpg")}
+@media(max-width:640px){
+  .vp-wrap .pitch.arena{margin-left:-12px;margin-right:-12px}
+}
+.pitch.arena .scorebug{position:absolute;top:8px;left:50%;transform:translateX(-50%);z-index:7;display:inline-flex;align-items:center;gap:7px;background:rgba(8,8,8,.78);border:1px solid rgba(255,255,255,.28);border-radius:8px;padding:5px 10px;color:#fff;font-size:13.5px;font-weight:700;letter-spacing:.4px;line-height:1;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.45)}
+.pitch.arena .scorebug .sb-dot{width:7px;height:7px;border-radius:50%;background:#ff4655;flex:none}
+.pitch.arena .scorebug .sb-dot.off{display:none}
+.pitch.arena .scorebug .sb-clock{color:#ff4655;font-weight:800}
+.pitch.arena .scorebug .sb-clock.plain{color:#fff;font-weight:700}
+/* ball skins per sport (FJV's) — replace the soccer-ball skin */
+.pitch.a-nba .pball{background:#E07B39;background-image:none;border:2px solid #7A3E14;box-shadow:0 1px 3px rgba(0,0,0,.55)}
+.pitch.a-nfl .pball{width:19px;height:12px;background:#7A4A21;background-image:none;border:1px solid #4A2C10;box-shadow:0 1px 3px rgba(0,0,0,.55)}
+.pitch.a-nhl .pball{width:13px;height:13px;background:#101010;background-image:none;border:1px solid #555;box-shadow:0 1px 3px rgba(0,0,0,.6)}
+.pitch.a-mlb .pball{background:#FFFFFF;background-image:none;border:2px solid #C8102E;box-shadow:0 1px 3px rgba(0,0,0,.5)}
+.pitch.a-ufc .pball{display:none}
+.pmark{position:absolute;width:16px;height:16px;border-radius:50%;background:#FFD94D;border:2px solid #141414;box-shadow:0 0 10px rgba(255,217,77,.85);transform:translate(-50%,-50%);z-index:5;display:none;transition:left 1s ease,top 1s ease}
+.pmark.on{display:block}
+
 /* ---- MOBILE TIGHTENING — fit the phone screen, nothing cut at the right edge ---- */
 @media(max-width:900px){
   .rail{flex-wrap:wrap;overflow:visible;padding:0 6px}
@@ -2385,6 +2421,27 @@ function pitchHtml(g){
   ${hasMom?`<div class="momtitle">${T('momentumWord')}</div>
   <div class="momstrip">${g.momentum.map((v,m)=>`<span class="mbar ${v>=0?'up':'dn'}${m===last?' now':''}" data-mi="${m}"><i style="height:${Math.max(4,Math.abs(v)/2)}%;background:${v>=0?hc:ac}"></i></span>`).join('')}</div>`:''}</div>`;
 }
+/* Arena class for a non-soccer game: college variants wear their parent
+   sport's arena (NCAAB→NBA, NCAAF→NFL, college hockey→NHL, college
+   baseball→MLB). Sample games carry the sport key on grp; real-feed
+   games carry it on sport. Returns null for soccer/unknown — those
+   never route to an arena surface. */
+const ARENA_CLASS={NBA:'nba',NCAAB:'nba',NFL:'nfl',NCAAF:'nfl',NHL:'nhl',NCAA_HK:'nhl',MLB:'mlb',NCAA_BB:'mlb',UFC:'ufc',MMA:'ufc'};
+function arenaClass(g){ return ARENA_CLASS[g.grp||'']||ARENA_CLASS[g.sport||'']||null; }
+function arenaHtml(g){
+  const cls=arenaClass(g); if(!cls) return '';
+  const ha=g.ha||scInitials(g.home), aa=g.aa||scInitials(g.away);
+  const sbClock=g.live?`<span class="sb-clock plain">${g.status||''}</span>`:`<span class="sb-clock plain">FT</span>`;
+  return `<div class="vp-wrap" data-vp="${g.key}" data-arena="${cls}">
+  <div class="vpill"><span class="vpill-in"><span class="vdot"></span><span class="vpill-t"></span></span></div>
+  <div class="pitch arena a-${cls}">
+    <div class="scorebug"><span class="sb-dot${g.live?'':' off'}"></span><span class="sb-main">${ha} ${g.score} ${aa}</span>${sbClock}</div>
+    <div class="pchip"><span class="pchip-n"></span><span class="pchip-av"></span></div>
+    <div class="pmark"></div>
+    <div class="pball" style="left:50%;top:52%"></div></div>
+  <div class="brief"><div class="brief-h"><span class="bdot"></span>${T('liveBrief')}</div><div class="brief-t"></div></div>
+  <div class="atkrow"><span class="atk-t">${ha}</span><span class="atkLbl"></span><span class="atk-t">${aa}</span></div></div>`;
+}
 /* ================================================================
    ANIMATED LIVE STADIUM — event scenes on the stadium photo.
    The pitch IS the approved stadium artwork (stadium-wide.jpg);
@@ -2599,6 +2656,140 @@ function vpStatic(wrap,g,sc){
   if(chip&&chip.classList.contains('on')){ chip.style.transitionDuration='0s,0s'; vpChipPos(wrap,c.x,c.y); }
   st.x=c.x; st.y=c.y;
 }
+/* ================================================================
+   ARENA ENGINE — NBA / NFL / NHL / MLB / UFC on FJV's arena photos,
+   the counterpart of the stadium engine above (startVp dispatches
+   here when the wrap carries data-arena). Same honesty rules as the
+   stadium: the feeds carry no ball tracking, so the marker runs a
+   flow picture derived from the game's own state — attacking side
+   from momentum when the game carries it, otherwise alternating
+   possessions — and the chip carries the attacking TEAM's name,
+   never an invented player. Waypoint tables are FJV's, measured on
+   these exact photos (container % = photo %; the frame is the same
+   2:1 at 100% 100%), so the ball stays inside the court's painted
+   playing area. MLB runs FJV's pitcher→batter→2B→pitcher loop over
+   the painted diamond points; UFC has no ball — the gold octagon
+   marker drifts around the cage center and the chip names the
+   fighters, exactly like FJV. Shares the _vpState registry with the
+   stadium engine, so stopVp / tab-hidden pausing work unchanged. */
+const AR_PTS={ nba:[[30,56],[52,44],[74,58],[88,50],[55,52]],
+               nhl:[[26,62],[50,40],[76,60],[90,48],[55,55]],
+               nfl:[[22,50],[42,42],[63,57],[84,48],[50,52]] };
+const AR_MLB={ home:[50.0,72.4], mound:[50.0,56.9], b2:[50.0,44.1] };
+const AR_UFC_PTS=[[44,46],[56,54],[52,42],[46,56],[50,50]];
+function arSteps(cls,side,vary){
+  const base=AR_PTS[cls]; if(!base) return [{x:50,y:52,d:1000}];
+  const R=side!=='a', X=x=>R?x:100-x;
+  if(!vary) return base.map(p=>({x:X(p[0]),y:p[1],d:1200}));
+  const rnd=(a,b)=>a+Math.random()*(b-a);
+  const pts=base.map(p=>({ x:Math.round(Math.max(6,Math.min(94,X(p[0]+rnd(-7,7))))),
+                           y:Math.round(Math.max(14,Math.min(86,p[1]+rnd(-9,9)))),
+                           d:Math.round(rnd(560,1150)) }));
+  if(Math.random()<0.4&&pts.length>3) pts.splice(1+Math.floor(Math.random()*(pts.length-2)),1);
+  return pts;
+}
+function arChipPos(vw,x,y){
+  const chip=vw.querySelector('.pchip'); if(!chip||!chip.classList.contains('on')) return;
+  // FJV's measured half-width clamp: the pill stays fully inside the
+  // arena whatever the team name's length.
+  const stage=chip.offsetParent; let edge=15;
+  if(stage&&stage.clientWidth) edge=Math.min(48,((chip.offsetWidth/2+4)/stage.clientWidth)*100);
+  chip.style.left=Math.max(edge,Math.min(100-edge,x-2))+'%';
+  chip.style.top='calc('+y+'% + 12px)';
+}
+function arSetChip(vw,g,side){
+  const chip=vw.querySelector('.pchip'); if(!chip) return;
+  const name=side==='a'?g.away:g.home;
+  if(!name){ chip.classList.remove('on'); return; }
+  chip.classList.add('on');
+  const n=chip.querySelector('.pchip-n'); if(n) n.textContent=name;
+  const av=chip.querySelector('.pchip-av');
+  if(av){ av.style.background=side==='a'?(g.ac||'#B84A5B'):(g.hc||'#5B8DB8'); av.textContent=scInitials(name); }
+  const lbl=vw.querySelector('.atkLbl'); if(lbl) lbl.textContent=name+' '+T('attacking');
+}
+function arSetHead(vw,g,pillTxt){
+  const t=vw.querySelector('.vpill-t'); if(t) t.textContent=pillTxt||'';
+  const bt=vw.querySelector('.brief-t'); if(bt) bt.textContent=g.evt||g.status||'';
+}
+function arMove(vw,st,x,y,dur){
+  const ball=vw.querySelector('.pball'); if(!ball) return;
+  ball.style.transitionDuration=(dur/1000)+'s,'+(dur/1000)+'s';
+  ball.style.left=x+'%'; ball.style.top=y+'%';
+  const chip=vw.querySelector('.pchip');
+  if(chip&&chip.classList.contains('on')) chip.style.transitionDuration=(dur/1000)+'s,'+(dur/1000)+'s';
+  arChipPos(vw,x,y);
+  st.x=x; st.y=y;
+}
+function arStatic(vw,g,cls,st){
+  // Finished game or reduced motion: park the marker on the surface.
+  if(cls==='ufc'){
+    const mk=vw.querySelector('.pmark');
+    if(mk){ mk.style.transitionDuration='0s,0s'; mk.style.left='50%'; mk.style.top='50%'; mk.classList.add('on'); }
+    arSetChip(vw,g,'h');
+    const chip=vw.querySelector('.pchip');
+    if(chip){ const n=chip.querySelector('.pchip-n'); if(n) n.textContent=g.home+' vs '+g.away; const av=chip.querySelector('.pchip-av'); if(av){ av.style.background='#3A3A3A'; av.textContent=scInitials(g.home); } const lbl=vw.querySelector('.atkLbl'); if(lbl) lbl.textContent=''; }
+    arChipPos(vw,50,50);
+  } else if(cls==='mlb'){
+    const ball=vw.querySelector('.pball');
+    if(ball){ ball.style.transitionDuration='0s,0s'; ball.style.left=AR_MLB.mound[0]+'%'; ball.style.top=AR_MLB.mound[1]+'%'; }
+    arSetChip(vw,g,'h'); const lbl=vw.querySelector('.atkLbl'); if(lbl) lbl.textContent='';
+    arChipPos(vw,AR_MLB.mound[0],AR_MLB.mound[1]);
+    if(st){ st.x=AR_MLB.mound[0]; st.y=AR_MLB.mound[1]; }
+  } else {
+    const s=arSteps(cls,st.side||'h',false), last=s[s.length-1];
+    const ball=vw.querySelector('.pball');
+    if(ball){ ball.style.transitionDuration='0s,0s'; ball.style.left=last.x+'%'; ball.style.top=last.y+'%'; }
+    arSetChip(vw,g,st.side||'h');
+    arChipPos(vw,last.x,last.y);
+    if(st){ st.x=last.x; st.y=last.y; }
+  }
+  arSetHead(vw,g, g.live?(g.status||T('live')):T('finalWord'));
+}
+function startArena(wrap,g,vw,st){
+  const cls=vw.dataset.arena;
+  st.side=(g.momentum&&g.momentum.length)?(momFrame(g,g.momentum.length-1).atk||'h'):'h';
+  if(VP_RM||!g.live){ arStatic(vw,g,cls,st); return; }
+  arSetHead(vw,g,g.status||T('live'));
+  if(cls==='ufc'){
+    const mk=vw.querySelector('.pmark');
+    if(mk){ mk.style.left='50%'; mk.style.top='50%'; mk.classList.add('on'); }
+    arSetChip(vw,g,'h');
+    const chip=vw.querySelector('.pchip');
+    if(chip){ const n=chip.querySelector('.pchip-n'); if(n) n.textContent=g.home+' vs '+g.away; const av=chip.querySelector('.pchip-av'); if(av){ av.style.background='#3A3A3A'; av.textContent=scInitials(g.home); } const lbl=vw.querySelector('.atkLbl'); if(lbl) lbl.textContent=''; }
+    arChipPos(vw,50,50);
+    let i=0;
+    const mv=function(){
+      if(!vw.isConnected||_vpState[g.key]!==st) return;
+      const p=AR_UFC_PTS[i%AR_UFC_PTS.length]; i++;
+      if(mk){ mk.style.transitionDuration='1.1s,1.1s'; mk.style.left=p[0]+'%'; mk.style.top=p[1]+'%'; }
+      arChipPos(vw,p[0],p[1]);
+      st.timer=setTimeout(mv,1100);
+    };
+    mv(); return;
+  }
+  arSetChip(vw,g,st.side);
+  if(cls==='mlb'){ const lbl=vw.querySelector('.atkLbl'); if(lbl) lbl.textContent=''; }
+  const stepsFor=function(){
+    if(cls==='mlb'){ const jr=d=>Math.round(d*(0.75+Math.random()*0.4)); return [{x:AR_MLB.mound[0],y:AR_MLB.mound[1],d:jr(1000)},{x:AR_MLB.home[0],y:AR_MLB.home[1],d:jr(850)},{x:AR_MLB.b2[0],y:AR_MLB.b2[1],d:jr(1300)},{x:AR_MLB.mound[0],y:AR_MLB.mound[1],d:jr(1300)}]; }
+    return arSteps(cls,st.side,true);
+  };
+  const cycle=function(){
+    if(!vw.isConnected||_vpState[g.key]!==st) return;
+    const steps=stepsFor(); let i=0;
+    const next=function(){
+      if(!vw.isConnected||_vpState[g.key]!==st) return;
+      if(i>=steps.length){
+        // possession flips for the next cycle; the chip follows the ball
+        if(cls!=='mlb'){ st.side=st.side==='h'?'a':'h'; arSetChip(vw,g,st.side); }
+        st.timer=setTimeout(cycle,380); return;
+      }
+      const s=steps[i++]; arMove(vw,st,s.x,s.y,s.d);
+      st.timer=setTimeout(next,s.d);
+    };
+    next();
+  };
+  cycle();
+}
 function startVp(wrap){
   const key=wrap.dataset.key; if(!key) return;
   const g=(liveGames()||[]).find(x=>x.key===key)||(typeof realGames!=='undefined'?realGames:[]).find(x=>x.key===key)||(typeof allGames!=='undefined'?allGames:[]).find(x=>x.key===key);
@@ -2607,6 +2798,7 @@ function startVp(wrap){
   const _b=vw.querySelector('.pball'); const _bx=_b?parseFloat(_b.style.left)||50:50;
   const st=_vpState[key]={x:_bx,y:50,hist:[],timer:null};
   wrap.dataset.vpOn='1';
+  if(vw.dataset.arena){ startArena(wrap,g,vw,st); return; }
   if(VP_RM||!g.live){ vpStatic(vw,g,pitchScene(g)); return; }
   if(liveMode==='real'){
     const sc=pitchScene(g);
@@ -2684,14 +2876,24 @@ function hlBtn(g){
 }
 function detailHtml(g){
   if(g.kind==='real'){
-    const SOCLBL=['EPL','ESP','ITA','GER','FRA','UCL'];
+    const SOCLBL=['EPL','ESP','ITA','GER','FRA','UCL','MLS','MEX','BRA','NED'];
     if(SOCLBL.indexOf(g.sport)>=0&&g.started){
       const head=g.live?`<span class="livedot"></span> ${T('live').toUpperCase()} <span class="lclock">${g.status}</span>`:'FT';
       return `<div class="dt-head"><span class="dt-clock">${head}</span><span class="dt-score">${g.score}</span></div>`+pitchHtml(g)+pbpHtml(g)+(g.completed?hlBtn(g):'');
     }
+    if(g.started&&arenaClass(g)){
+      const head=g.live?`<span class="livedot"></span> ${T('live').toUpperCase()}${g.status&&g.status!==T('live').toUpperCase()?` <span class="lclock">${g.status}</span>`:''}`:'FT';
+      return `<div class="dt-head"><span class="dt-clock">${head}</span><span class="dt-score">${g.score}</span></div>`+arenaHtml(g)+pbpHtml(g)+(g.completed?hlBtn(g):'');
+    }
     return `<div class="dt-basic"><div class="dt-score">${g.score}</div><div class="evt">${g.evt}</div></div>`+(g.completed?hlBtn(g):'');
   }
-  if(g.kind!=='soccer') return `<div class="dt-basic"><div class="dt-score">${g.score}</div><div class="evt">${g.status} · ${g.evt}</div></div>`+(g.status==='FT'?hlBtn(g):'');
+  if(g.kind!=='soccer'){
+    if(g.started&&arenaClass(g)){
+      const head=g.live?`<span class="livedot"></span> ${g.status}`:'FT';
+      return `<div class="dt-head"><span class="dt-clock">${head}</span><span class="dt-score">${g.score}</span></div>`+arenaHtml(g)+(g.status==='FT'?hlBtn(g):'');
+    }
+    return `<div class="dt-basic"><div class="dt-score">${g.score}</div><div class="evt">${g.status} · ${g.evt}</div></div>`+(g.status==='FT'?hlBtn(g):'');
+  }
   if(!g.started) return `<div class="dt-basic"><div class="evt">${T('notStarted')} · ${g.status}</div></div>`;
   const head=g.live?`<span class="livedot"></span> ${T('live').toUpperCase()} <span class="lclock" data-lck="${g.key}">${clockTxt(g)}</span>`:'FT';
   return `<div class="dt-head"><span class="dt-clock">${head}</span><span class="dt-score">${g.score}</span></div>`+pitchHtml(g)+scorersHtml(g)+statsHtml(g)+pbpHtml(g)+(g.status==='FT'?hlBtn(g):'');
@@ -2700,13 +2902,13 @@ function detailHtml(g){
 /* ============================================================
    REAL SCORES FEED — The Odds API (same key as the Truth Meter)
    ============================================================ */
-const SCORE_SPORTS=[['soccer_epl','EPL'],['soccer_spain_la_liga','ESP'],['soccer_italy_serie_a','ITA'],['soccer_germany_bundesliga','GER'],['soccer_france_ligue_one','FRA'],['soccer_uefa_champs_league','UCL'],['basketball_nba','NBA']];
+const SCORE_SPORTS=[['soccer_epl','EPL'],['soccer_spain_la_liga','ESP'],['soccer_italy_serie_a','ITA'],['soccer_germany_bundesliga','GER'],['soccer_france_ligue_one','FRA'],['soccer_uefa_champs_league','UCL'],['soccer_usa_mls','MLS'],['soccer_mexico_ligamx','MEX'],['soccer_brazil_campeonato','BRA'],['soccer_netherlands_eredivisie','NED'],['basketball_nba','NBA']];
 let liveMode='sample', realGames=[], realStamp='', _scoresAt=0, _liveOpened=false;
 let allLiveMode=false, allGames=[], _allAt=0, _allBusy=false; const _allDead=new Set();
 function realKickoff(ct){
   try{ return new Date(ct).toLocaleString(LANG==='pt'?'pt-BR':LANG,{weekday:'short',hour:'numeric',minute:'2-digit'}); }catch(e){ return ''+ct; }
 }
-const SCORE_MAXH={'basketball_nba':3,'basketball_ncaab':3,'baseball_mlb':4.5,'baseball_ncaa':4.5,'americanfootball_nfl':3.75,'americanfootball_ncaaf':3.75,'icehockey_nhl':3,'icehockey_ncaa':3,'soccer_epl':2.75,'soccer_spain_la_liga':2.75,'soccer_italy_serie_a':2.75,'soccer_germany_bundesliga':2.75,'soccer_france_ligue_one':2.75,'soccer_uefa_champs_league':2.75};
+const SCORE_MAXH={'basketball_nba':3,'basketball_ncaab':3,'baseball_mlb':4.5,'baseball_ncaa':4.5,'americanfootball_nfl':3.75,'americanfootball_ncaaf':3.75,'icehockey_nhl':3,'icehockey_ncaa':3,'soccer_epl':2.75,'soccer_spain_la_liga':2.75,'soccer_italy_serie_a':2.75,'soccer_germany_bundesliga':2.75,'soccer_france_ligue_one':2.75,'soccer_uefa_champs_league':2.75,'soccer_usa_mls':2.75,'soccer_mexico_ligamx':2.75,'soccer_brazil_campeonato':2.75,'soccer_netherlands_eredivisie':2.75};
 /* Clock-overflow caps (elapsed minutes since the start): past this point
    the sport's own game clock cannot still be running — for soccer, the
    implied match minute (elapsed minus the half-time break) beyond 130';
@@ -2794,7 +2996,7 @@ async function fetchScores(){
    does not offer (404/422) are marked dead for the session and
    simply never appear in real mode.
    ============================================================ */
-const ALL_SCORE_SPORTS=[['soccer_epl','EPL','SOCCER'],['soccer_spain_la_liga','ESP','SOCCER'],['soccer_italy_serie_a','ITA','SOCCER'],['soccer_germany_bundesliga','GER','SOCCER'],['soccer_france_ligue_one','FRA','SOCCER'],['soccer_uefa_champs_league','UCL','SOCCER'],['basketball_nba','NBA','NBA'],['basketball_ncaab','NCAAB','NCAAB'],['baseball_mlb','MLB','MLB'],['baseball_ncaa','NCAA_BB','NCAA_BB'],['americanfootball_nfl','NFL','NFL'],['americanfootball_ncaaf','NCAAF','NCAAF'],['icehockey_nhl','NHL','NHL'],['icehockey_ncaa','NCAA_HK','NCAA_HK']];
+const ALL_SCORE_SPORTS=[['soccer_epl','EPL','SOCCER'],['soccer_spain_la_liga','ESP','SOCCER'],['soccer_italy_serie_a','ITA','SOCCER'],['soccer_germany_bundesliga','GER','SOCCER'],['soccer_france_ligue_one','FRA','SOCCER'],['soccer_uefa_champs_league','UCL','SOCCER'],['soccer_usa_mls','MLS','SOCCER'],['soccer_mexico_ligamx','MEX','SOCCER'],['soccer_brazil_campeonato','BRA','SOCCER'],['soccer_netherlands_eredivisie','NED','SOCCER'],['basketball_nba','NBA','NBA'],['basketball_ncaab','NCAAB','NCAAB'],['baseball_mlb','MLB','MLB'],['baseball_ncaa','NCAA_BB','NCAA_BB'],['americanfootball_nfl','NFL','NFL'],['americanfootball_ncaaf','NCAAF','NCAAF'],['icehockey_nhl','NHL','NHL'],['icehockey_ncaa','NCAA_HK','NCAA_HK']];
 const ALL_ORDER=['SOCCER','NBA','NCAAB','MLB','NCAA_BB','NFL','NCAAF','NHL','NCAA_HK'];
 const ALL_ICON={'SOCCER':'\u26BD','NBA':'\uD83C\uDFC0','NCAAB':'\uD83C\uDFC0','MLB':'\u26BE','NCAA_BB':'\u26BE','NFL':'\uD83C\uDFC8','NCAAF':'\uD83C\uDFC8','NHL':'\uD83C\uDFD2','NCAA_HK':'\uD83C\uDFD2'};
 function allGroupOf(g){
@@ -2915,7 +3117,7 @@ function finishLiveRender(){
    the SELECTED sport's games — never another sport's list. Sports the
    per-sport scores fetch does not cover (everything except soccer + NBA)
    read from the all-sports fetch instead. */
-const SOC_LBL=['EPL','ESP','ITA','GER','FRA','UCL'];
+const SOC_LBL=['EPL','ESP','ITA','GER','FRA','UCL','MLS','MEX','BRA','NED'];
 const ALLFETCH_SPORTS=['NCAAB','MLB','NCAA_BB','NFL','NCAAF','NHL','NCAA_HK'];
 function needsAllFetch(){ return ALLFETCH_SPORTS.indexOf(sport)>=0; }
 function pickLiveGames(){

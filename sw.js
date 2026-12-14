@@ -1,6 +1,10 @@
 /* Coach Pro service worker — Web Push + fresh-page delivery */
-/* version: 2026-12-13-stadium
-   Cache bump for the stadium-art swap: the byte change installs this SW,
+/* version: 2026-12-13-livefix3
+   Cache bump for the live-coverage fix (Liga MX/MLS/BRA/NED scores keys
+   added to the index) on top of the arena-art port below
+   (arena-nba/nfl/nhl/mlb/ufc.jpg are
+   new files; the versioned cache name retires anything older). Earlier
+   bump for the stadium-art swap: the byte change installs this SW,
    activate deletes the previous cache, so the new stadium-wide.jpg is
    fetched fresh on the first open under this SW instead of being served
    stale-while-revalidate from the old cache.
@@ -12,7 +16,7 @@
    cached copy only when offline. A new sw.js byte-change installs this
    SW, skipWaiting + clients.claim put it in charge immediately, and the
    versioned cache name retires anything an older SW stored. */
-const CACHE = 'coachpro-v2026-12-13-liveview';
+const CACHE = 'coachpro-v2026-12-13-livefix3';
 self.addEventListener('install', e => self.skipWaiting());
 self.addEventListener('activate', e => e.waitUntil((async () => {
   const keys = await caches.keys();
