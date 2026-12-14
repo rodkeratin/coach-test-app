@@ -3341,7 +3341,7 @@ async function testPush(){
 document.getElementById('pushBtn').addEventListener('click',enablePush);
 document.getElementById('pushTest').addEventListener('click',testPush);
 if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js').catch(()=>{}); 
-  navigator.serviceWorker.getRegistration().then(async reg=>{ if(reg){ const sub=await reg.pushManager.getSubscription().catch(()=>null); if(sub&&Notification.permission==='granted') pushStatusK('pushOn'); } });
+  navigator.serviceWorker.getRegistration().then(async reg=>{ if(reg){ const sub=await reg.pushManager.getSubscription().catch(()=>null); if(sub&&Notification.permission==='granted'){ pushStatusK('pushOn'); if(PUSH_SENDER_URL){ fetch(PUSH_SENDER_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.assign({subscription:sub},followsPayload()))}).catch(()=>{}); } } } });
 }
 
 
