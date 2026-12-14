@@ -16,7 +16,7 @@
    cached copy only when offline. A new sw.js byte-change installs this
    SW, skipWaiting + clients.claim put it in charge immediately, and the
    versioned cache name retires anything an older SW stored. */
-const CACHE = 'coachpro-v2026-12-13-plans';
+const CACHE = 'coachpro-v2026-12-13-estaduais';
 self.addEventListener('install', e => self.skipWaiting());
 self.addEventListener('activate', e => e.waitUntil((async () => {
   const keys = await caches.keys();
