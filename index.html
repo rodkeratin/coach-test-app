@@ -2590,8 +2590,12 @@ function stopVp(key){
 }
 document.addEventListener('visibilitychange',function(){
   if(document.hidden){ Object.keys(_vpState).forEach(k=>{ const st=_vpState[k]; if(st&&st.timer) clearTimeout(st.timer); }); }
-  else{ document.querySelectorAll('.scwrap.open').forEach(w=>{ if(w.querySelector('.vp-wrap')) startVp(w); }); }
+  else{ document.querySelectorAll('.scwrap.open').forEach(w=>{ if(w.querySelector('.vp-wrap')) startVp(w); }); if(_liveOpened) fetchScores(); }
 });
+/* A phone that slept (or a page restored from the back/forward cache) used
+   to sit on its last render indefinitely — the 60s poll only runs while
+   the page is awake. Refetch on resume; fetchScores self-throttles to 60s. */
+window.addEventListener('pageshow',function(){ if(_liveOpened) fetchScores(); });
 function scorersHtml(g){
   if(!g.scorers.length) return `<div class="secttl">${T('scorers')}</div><div class="dim" style="text-align:center;font-size:.8rem;color:var(--ink-3);margin-top:5px">${T('noGoalsYet')}</div>`;
   const col=side=>g.scorers.filter(s=>s.side===side).map(s=>`<div>${s.name} ${s.minute}'</div>`).join('')||'<div class="dim">—</div>';
@@ -2648,7 +2652,15 @@ function mapScores(sk,label,data){
     const sc={}; (g.scores||[]).forEach(x=>{ sc[x.name]=x.score; });
     const hasScore=!!(g.scores&&g.scores.length&&sc[g.home_team]!==undefined&&sc[g.away_team]!==undefined);
     const hs=hasScore?+sc[g.home_team]:0, as=hasScore?+sc[g.away_team]:0;
-    const completed=!!g.completed;
+    const ctMs=Date.parse(g.commence_time)||0;
+    // The feed's completed flag can lag long after the final whistle, and
+    // until now it was the app's ONLY way to learn a game had ended — so a
+    // stale flag left finished games stuck on LIVE. A game that started
+    // more than a sport's maximum realistic duration ago (NBA 3.5h, soccer
+    // 4h — beyond any overtime or delay) cannot still be in play: call it
+    // finished even if the flag has not caught up yet.
+    const maxMs=(label==='NBA'?3.5:4)*3600*1000;
+    const completed=!!g.completed||(hasScore&&ctMs>0&&(Date.now()-ctMs)>maxMs);
     const live=!completed&&hasScore;
     const status=completed?'FT':(live?T('live').toUpperCase():realKickoff(g.commence_time));
     return {key:'real-'+sk+'-'+g.id,kind:'real',sport:label,home:g.home_team,away:g.away_team,
