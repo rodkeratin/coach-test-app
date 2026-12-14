@@ -2103,6 +2103,7 @@ renderAuto();
    ============================================================ */
 const ODDS_SPORT={EPL:'soccer_epl',ESP:'soccer_spain_la_liga',ITA:'soccer_italy_serie_a',GER:'soccer_germany_bundesliga',FRA:'soccer_france_ligue_one',UCL:'soccer_uefa_champs_league',MLS:'soccer_usa_mls',MEX:'soccer_mexico_ligamx',NED:'soccer_netherlands_eredivisie',BRA:'soccer_brazil_campeonato',NBA:'basketball_nba',NCAAB:'basketball_ncaab',NFL:'americanfootball_nfl',NCAAF:'americanfootball_ncaaf',MLB:'baseball_mlb',NHL:'icehockey_nhl'};
 let pinnacleLive={}; // eventKey -> {home,draw,away} american prices from feed
+let _pinBusy=false;
 let _ksK='feedNotConnected',_ksA='';
 function keyStatusK(k,a){_ksK=k;_ksA=(a===undefined?'':a);const e=document.getElementById('keyStatus');if(e)e.textContent=T(k).replace('{n}',_ksA).replace('{m}',_ksA);}
 let _tmK='truthSample';
@@ -2146,6 +2147,8 @@ async function fetchPinnacle(){
   if(!key){keyStatusK('feedNotConnected');return}
   const mapKey = sport==='SOCCER' ? (leagueFilter==='ALL'?'EPL':leagueFilter) : sport;
   const sk=ODDS_SPORT[mapKey]; if(!sk){keyStatusK('feedNoMapping');return}
+  if(_pinBusy) return; /* SPEED: render() re-fires fetchPinnacle on every board render — never stack a second identical odds fetch on top of one already in flight */
+  _pinBusy=true;
   keyStatusK('feedConnecting');
   try{
     const res=await fetch(`https://api.the-odds-api.com/v4/sports/${sk}/odds/?apiKey=${encodeURIComponent(key)}&regions=us,eu&markets=h2h&bookmakers=pinnacle&oddsFormat=american`);
@@ -2159,6 +2162,7 @@ async function fetchPinnacle(){
     keyStatusK('feedConnected',n);
     renderTruth();
   }catch(e){ keyStatusK('feedFailed',e.message); }
+  _pinBusy=false;
 }
 document.getElementById('saveKey').addEventListener('click',()=>{
   const v=document.getElementById('oddsKey').value.trim(); if(!v){toast(T('toastPasteKey'));return}
@@ -3184,6 +3188,7 @@ function detailHtml(g){
    ============================================================ */
 const SCORE_SPORTS=[['soccer_epl','EPL'],['soccer_spain_la_liga','ESP'],['soccer_italy_serie_a','ITA'],['soccer_germany_bundesliga','GER'],['soccer_france_ligue_one','FRA'],['soccer_uefa_champs_league','UCL'],['soccer_usa_mls','MLS'],['soccer_mexico_ligamx','MEX'],['soccer_brazil_campeonato','BRA'],['soccer_netherlands_eredivisie','NED'],['basketball_nba','NBA']];
 let liveMode='sample', realGames=[], realStamp='', _scoresAt=0, _liveOpened=false;
+let _scoresBusy=false;
 /* ============================================================
    ESTADUAIS — Brazilian state championships (Paulista, Carioca,
    Mineiro, Gaúcho). ESPN-only competitions: The Odds API carries
@@ -3196,12 +3201,63 @@ let liveMode='sample', realGames=[], realStamp='', _scoresAt=0, _liveOpened=fals
    ============================================================ */
 let estadualGames=[], _estAt=0, _estBusy=false;
 const ESTADUAL_FEEDS=[{lg:'PAU',path:'soccer/bra.camp.paulista',soccer:1,noOdds:1},{lg:'CAR',path:'soccer/bra.camp.carioca',soccer:1,noOdds:1},{lg:'MIN',path:'soccer/bra.camp.mineiro',soccer:1,noOdds:1},{lg:'GAU',path:'soccer/bra.camp.gaucho',soccer:1,noOdds:1}];
+/* ============================================================
+   SPEED (2026-12-14) — refresh-path fixes.
+   1) Every feed fetch is timeout-bounded: a hung request used to
+      stall the whole refresh indefinitely (fetch has no default
+      timeout).
+   2) ESPN data now goes through the project's own espn-proxy
+      first — the same pipe FJV uses. Direct site.api.espn.com
+      requests are refused/hung by Akamai on Rodrigo's iPhone
+      (the documented FJV v15.4 root cause), which made the
+      calendar and the estaduais crawl. Same ESPN source, same
+      JSON — only the pipe changed; direct stays as the fallback.
+   3) The last good scores persist in localStorage and paint
+      instantly on open (stale-while-revalidate); the network
+      refresh lands in the background. Saves are best-effort.
+   ============================================================ */
+const ESPN_PROXY='https://kwqtkzcmszpmjwphlwnt.supabase.co/functions/v1/espn-proxy?u=';
+function fetchJsonT(url,ms){
+  return new Promise((resolve,reject)=>{
+    const ctrl=(typeof AbortController!=='undefined')?new AbortController():null;
+    const timer=ctrl?setTimeout(()=>{ try{ ctrl.abort(); }catch(e){} },ms):null;
+    fetch(url,ctrl?{signal:ctrl.signal}:undefined).then(r=>{
+      if(timer) clearTimeout(timer);
+      if(!r.ok){ const e=new Error('http '+r.status); e.status=r.status; throw e; }
+      return r.json();
+    }).then(resolve,err=>{ if(timer) clearTimeout(timer); reject(err); });
+  });
+}
+async function espnJson(url){
+  try{ return await fetchJsonT(ESPN_PROXY+encodeURIComponent(url),6000); }catch(e){}
+  try{ return await fetchJsonT(url,7000); }catch(e){ return null; }
+}
+const LIVE_CACHE_KEY='coach-live-cache';
+function liveCacheSave(){
+  try{
+    if(liveMode!=='real'&&!estadualGames.length) return;
+    localStorage.setItem(LIVE_CACHE_KEY,JSON.stringify({v:1,savedAt:Date.now(),liveMode:liveMode,realStamp:realStamp,real:realGames,all:allGames,est:estadualGames}));
+  }catch(e){}
+}
+function liveCacheLoad(){
+  try{
+    const raw=localStorage.getItem(LIVE_CACHE_KEY); if(!raw) return;
+    const o=JSON.parse(raw); if(!o||!o.savedAt) return;
+    if(Date.now()-o.savedAt>10*60*1000) return; /* older than 10 min: too stale to paint */
+    if(Array.isArray(o.real)) realGames=o.real;
+    if(Array.isArray(o.all)) allGames=o.all;
+    if(Array.isArray(o.est)) estadualGames=o.est;
+    if(o.liveMode==='real'&&(realGames.length||allGames.length)){ liveMode='real'; realStamp=o.realStamp||''; _scoresAt=o.savedAt; _allAt=o.savedAt; }
+    if(estadualGames.length) _estAt=o.savedAt;
+    renderLiveStatus();
+  }catch(e){}
+}
 async function fetchEstaduais(){
   if(_estBusy||Date.now()-_estAt<45000) return;
   _estBusy=true;
   try{
     const key=_dkey(new Date());
-    const datas=await Promise.all(ESTADUAL_FEEDS.map(f=>fetch(ESPN_API+f.path+'/scoreboard?dates='+key).then(r=>r.ok?r.json():null).catch(()=>null)));
+    const datas=await Promise.all(ESTADUAL_FEEDS.map(f=>espnJson(ESPN_API+f.path+'/scoreboard?dates='+key)));
     const games=[];
     datas.forEach((d,i)=>{ if(d&&d.events) d.events.forEach(ev=>{ const g=mapEspnGame(ev,ESTADUAL_FEEDS[i]); if(!g) return;
       if(g.live&&(Date.now()-g._ts)>2.75*3600*1000){ g.live=false; g.completed=true; g.status=T('finalWord'); g.evt=T('finalWord')+' \u00B7 '+(''+g.score).replace(/ /g,''); }
@@ -3210,7 +3266,7 @@ async function fetchEstaduais(){
       games.push(g);
     }); });
     games.sort((a,b)=>(b.live-a.live)||(a._ts-b._ts));
-    estadualGames=games; _estAt=Date.now();
+    estadualGames=games; _estAt=Date.now(); liveCacheSave();
   }catch(e){}
   _estBusy=false;
   renderLiveStatus();
@@ -3272,14 +3328,23 @@ async function fetchScores(){
   const key=(localStorage.getItem('coach-odds-key')||'').trim();
   if(!key){ liveMode='sample'; renderLiveStatus(); return; }
   if(liveMode==='real'&&Date.now()-_scoresAt<60000) return;
+  if(_scoresBusy) return;
+  _scoresBusy=true;
   try{
     const all=[];
-    for(const pair of SCORE_SPORTS){
-      const res=await fetch('https://api.the-odds-api.com/v4/sports/'+pair[0]+'/scores/?apiKey='+encodeURIComponent(key)+'&daysFrom=1');
-      if(!res.ok) continue;
-      const data=await res.json();
-      all.push(...mapScores(pair[0],pair[1],data));
-    }
+    /* SPEED: the 11 sport requests used to run one after another
+       (refresh time = the SUM of 11 round trips, and a single hung
+       request stalled the whole refresh — no timeout anywhere).
+       They now run in parallel with an 8s per-request timeout and
+       still assemble in SCORE_SPORTS order; one sport failing no
+       longer discards the others. */
+    const perSport=await Promise.all(SCORE_SPORTS.map(async pair=>{
+      try{
+        const data=await fetchJsonT('https://api.the-odds-api.com/v4/sports/'+pair[0]+'/scores/?apiKey='+encodeURIComponent(key)+'&daysFrom=1',8000);
+        return mapScores(pair[0],pair[1],data);
+      }catch(e){ return []; }
+    }));
+    perSport.forEach(list=>all.push(...list));
     if(all.length){
       // Detect real match-state changes between polls for the stadium
       // scenes: a goal (either score went up) and a kick-off (a match
@@ -3291,10 +3356,11 @@ async function fetchScores(){
         if(ng.live&&!pg.live&&!pg.completed) _kickEvents[ng.key]=Date.now();
       });
       all.sort((a,b)=>(b.live-a.live)||(a._ct-b._ct));
-      realGames=all; liveMode='real'; _scoresAt=Date.now();
+      realGames=all; liveMode='real'; _scoresAt=Date.now(); liveCacheSave();
       realStamp=new Date().toLocaleTimeString(LANG==='pt'?'pt-BR':LANG,{hour:'numeric',minute:'2-digit'});
     } else { liveMode='sample'; }
   }catch(e){ liveMode='sample'; }
+  _scoresBusy=false;
   renderLiveStatus();
   const lv=document.getElementById('view-live'); if(lv&&lv.classList.contains('on')) renderLive();
 }
@@ -3324,13 +3390,18 @@ async function fetchAllScores(){
   _allBusy=true;
   try{
     const all=[];
-    for(const [sk,label,grp] of ALL_SCORE_SPORTS){
-      if(_allDead.has(sk)) continue;
-      const res=await fetch('https://api.the-odds-api.com/v4/sports/'+sk+'/scores/?apiKey='+encodeURIComponent(key)+'&daysFrom=1');
-      if(!res.ok){ if(res.status===404||res.status===422) _allDead.add(sk); continue; }
-      const data=await res.json();
-      mapScores(sk,label,data).forEach(g=>{ g.grp=grp; all.push(g); });
-    }
+    /* SPEED: same fix as fetchScores — the 18 sport requests used
+       to run sequentially with no timeout. Now parallel, 8s each,
+       assembled in ALL_SCORE_SPORTS order; 404/422 still marks the
+       sport dead for the session, exactly as before. */
+    const perSport=await Promise.all(ALL_SCORE_SPORTS.map(async ([sk,label,grp])=>{
+      if(_allDead.has(sk)) return [];
+      try{
+        const data=await fetchJsonT('https://api.the-odds-api.com/v4/sports/'+sk+'/scores/?apiKey='+encodeURIComponent(key)+'&daysFrom=1',8000);
+        return mapScores(sk,label,data).map(g=>{ g.grp=grp; return g; });
+      }catch(e){ if(e&&e.status&&(e.status===404||e.status===422)) _allDead.add(sk); return []; }
+    }));
+    perSport.forEach(list=>all.push(...list));
     if(all.length){
       const prev={}; allGames.forEach(pg=>{ prev[pg.key]=pg; });
       all.forEach(ng=>{
@@ -3339,7 +3410,7 @@ async function fetchAllScores(){
         if(ng.live&&!pg.live&&!pg.completed) _kickEvents[ng.key]=Date.now();
       });
       all.sort((a,b)=>(b.live-a.live)||(a._ct-b._ct));
-      allGames=all; liveMode='real';
+      allGames=all; liveMode='real'; liveCacheSave();
       realStamp=new Date().toLocaleTimeString(LANG==='pt'?'pt-BR':LANG,{hour:'numeric',minute:'2-digit'});
     }
     _allAt=Date.now();
@@ -3658,7 +3729,7 @@ async function loadDayGames(){
   const list=document.getElementById('liveList'); if(!list) return;
   if(calGamesCache[key]){ renderDayGames(); return; }
   list.innerHTML='<div class="alertrow">'+T('calLoading')+'</div>';
-  const jobs=CAL_FEEDS.map(f=>fetch(ESPN_API+f.path+'/scoreboard?dates='+key).then(r=>r.ok?r.json():null).catch(()=>null));
+  const jobs=CAL_FEEDS.map(f=>espnJson(ESPN_API+f.path+'/scoreboard?dates='+key));
   const datas=await Promise.all(jobs);
   if(myId!==calReqId) return;
   const games=[];
@@ -3891,7 +3962,7 @@ async function planRealPool(){
 async function planDayPool(d){
   const key=_dkey(d);
   if(!calGamesCache[key]){
-    const jobs=CAL_FEEDS.map(f=>fetch(ESPN_API+f.path+'/scoreboard?dates='+key).then(r=>r.ok?r.json():null).catch(()=>null));
+    const jobs=CAL_FEEDS.map(f=>espnJson(ESPN_API+f.path+'/scoreboard?dates='+key));
     const datas=await Promise.all(jobs);
     const games=[];
     datas.forEach((dd,i)=>{ if(dd&&dd.events) dd.events.forEach(ev=>{ const g=mapEspnGame(ev,CAL_FEEDS[i]); if(g) games.push(g); }); });
@@ -4164,6 +4235,7 @@ document.getElementById('themeBtn').addEventListener('click',()=>{
 /* ============================================================
    INIT
    ============================================================ */
+liveCacheLoad();
 renderLeagueBar();
 applyTheme();
 applyLang();
