@@ -1076,6 +1076,105 @@ table{max-width:100%}
 <meta name="theme-color" content="#101010">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<style id="vn-css">
+/* ================= COACH PRO vNEXT (2026-12-23) ================= */
+.vn-doors{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:0 0 14px}
+.vn-door{min-height:56px;border:1px solid var(--gold-line);background:var(--gold-soft);color:var(--ink);border-radius:10px;font-family:var(--sans);font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;padding:10px 6px;line-height:1.3}
+.vn-door small{display:block;font-size:.6rem;font-weight:600;color:var(--ink-3);letter-spacing:.04em;text-transform:none;margin-top:3px}
+.vn-door.on{background:var(--surface-2);border-color:var(--ink)}
+.vn-door.hr{border-color:#E0001E;color:#FF5A6A}
+.vn-panel{border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:14px;margin-bottom:14px}
+.vn-panel h2{font-family:var(--sans);font-size:.85rem;letter-spacing:.14em;text-transform:uppercase;margin:0 0 8px}
+.vn-panel h3{font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;margin:14px 0 6px;color:var(--ink-2)}
+.vn-sub{font-size:.74rem;color:var(--ink-2);line-height:1.55;margin:0 0 10px}
+.vn-badge{display:inline-block;font-size:.58rem;font-weight:800;letter-spacing:.1em;padding:2px 8px;border-radius:20px;vertical-align:2px}
+.vn-badge.sample{background:#5A4A12;color:#FFD94D}
+.vn-badge.real{background:#14421F;color:#7BC47F}
+.vn-badge.value{background:#E0001E;color:#fff;font-size:.66rem;padding:3px 10px}
+.vn-badge.skip{background:var(--surface-2);color:var(--ink-3);border:1px solid var(--line)}
+.vn-keyrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.vn-keyrow input{flex:1 1 200px;min-height:44px;background:var(--surface-2);border:1px solid var(--line);border-radius:8px;color:var(--ink);padding:8px 12px;font-size:.85rem;min-width:0}
+.vn-keyrow input[type=number]{flex:0 1 110px}
+.vn-btn{min-height:44px;padding:8px 16px;border-radius:8px;border:1px solid var(--gold-line);background:var(--gold-soft);color:var(--ink);font-family:var(--sans);font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+.vn-btn.hr{background:#E0001E;border-color:#E0001E;color:#fff}
+.vn-btn:disabled{opacity:.45;cursor:default}
+.vn-status{font-size:.66rem;color:var(--ink-3);letter-spacing:.05em}
+.vn-jan{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-end}
+.vn-jan .vn-fld{display:flex;flex-direction:column;gap:4px}
+.vn-jan label{font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3)}
+.vn-jan input{width:110px;min-height:44px;background:var(--surface-2);border:1px solid var(--line);border-radius:8px;color:var(--ink);padding:8px 10px;font-size:1rem}
+.vn-big{font-size:1.25rem;font-weight:800}
+.vn-note{font-size:.72rem;color:var(--ink-2);line-height:1.5;margin-top:8px}
+.vn-card{border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:14px;margin-bottom:12px;overflow:hidden}
+.vn-card.live{border-color:#E0001E}
+.vn-chead{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:6px}
+.vn-lg{font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3)}
+.vn-time{font-size:.7rem;color:var(--ink-2)}
+.vn-teams{font-size:1.02rem;font-weight:800;line-height:1.35;overflow-wrap:anywhere}
+.vn-score{font-family:var(--cond);font-size:1.3rem;color:var(--gold-2)}
+.vn-sides{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.vn-sides.two{grid-template-columns:repeat(2,1fr)}
+.vn-side{border:1px solid var(--line);border-radius:10px;padding:9px 8px;background:var(--surface-2);text-align:center;min-width:0}
+.vn-side .nm{font-size:.68rem;font-weight:700;line-height:1.3;overflow-wrap:anywhere;min-height:2em}
+.vn-side .pr{font-size:1.05rem;font-weight:800;margin:2px 0}
+.vn-side .mp{font-size:.64rem;color:var(--ink-2);line-height:1.45}
+.vn-side .mp b{color:var(--ink)}
+.vn-side.val{border-color:#E0001E;box-shadow:0 0 0 1px #E0001E inset}
+.vn-mv{font-size:.8rem;font-weight:800}
+.vn-mv.up{color:var(--win)} .vn-mv.dn{color:#FF5A6A} .vn-mv.flat{color:var(--ink-3)}
+.vn-lock{margin-top:8px;width:100%;min-height:40px;border-radius:8px;border:1px solid var(--gold-line);background:none;color:var(--ink);font-size:.66rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;padding:6px}
+.vn-lock:disabled{opacity:.5}
+.vn-meta{display:flex;gap:6px 14px;flex-wrap:wrap;font-size:.7rem;color:var(--ink-2);margin-top:10px;line-height:1.5}
+.vn-meta b{color:var(--ink)}
+.vn-form{font-family:var(--cond);letter-spacing:.18em;font-weight:700}
+.vn-form .W{color:var(--win)} .vn-form .L{color:#FF5A6A} .vn-form .D{color:var(--ink-3)}
+.vn-inj{font-size:.7rem;color:#FFB74D;line-height:1.5;margin-top:6px}
+.vn-ctx{font-size:.68rem;color:var(--ink-3);line-height:1.55;margin-top:8px;border-top:1px dashed var(--line);padding-top:8px;overflow-wrap:anywhere}
+.vn-news-it{font-size:.72rem;line-height:1.5;margin-top:6px}
+.vn-news-it a{color:var(--ink);text-decoration:none;border-bottom:1px dotted var(--gold-line)}
+.vn-news-it .src{color:var(--ink-3);font-size:.62rem;letter-spacing:.08em;text-transform:uppercase}
+.vn-ds{margin-top:10px}
+.vn-ds-out{font-size:.76rem;line-height:1.6;color:var(--ink-2);background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:8px;white-space:pre-wrap;overflow-wrap:anywhere}
+.vn-steps{font-size:.78rem;line-height:1.75;color:var(--ink-2);margin:8px 0 0;padding-left:20px}
+.vn-steps b{color:var(--ink)}
+.vn-leg{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding:8px 0;font-size:.8rem}
+.vn-leg small{display:block;color:var(--ink-3);font-size:.66rem}
+.vn-leg .pr{font-weight:800;white-space:nowrap}
+.vn-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.vn-stat{border:1px solid var(--line);border-radius:10px;background:var(--surface-2);padding:10px 6px;text-align:center;min-width:0}
+.vn-stat span{display:block;font-size:.56rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3)}
+.vn-stat b{font-size:1.05rem}
+.vn-chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.vn-chip{min-height:40px;padding:6px 14px;border-radius:20px;border:1px solid var(--line);background:none;color:var(--ink-2);font-size:.7rem;font-weight:700;cursor:pointer}
+.vn-chip.on{border-color:var(--ink);color:var(--ink);background:var(--gold-soft)}
+.vn-led{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px;background:var(--surface);font-size:.78rem;line-height:1.55;overflow-wrap:anywhere}
+.vn-led .res{font-weight:800}
+.vn-led .won{color:var(--win)} .vn-led .lost{color:#FF5A6A} .vn-led .open{color:var(--ink-3)} .vn-led .push{color:#FFB74D}
+.vn-multi-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.vn-mcell{border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--surface-2);min-width:0}
+.vn-mcell .t{font-size:.78rem;font-weight:700;line-height:1.4;overflow-wrap:anywhere}
+.vn-mcell .s{font-family:var(--cond);font-size:1.25rem;margin:2px 0}
+.vn-mcell .m{font-size:.64rem;color:var(--ink-3)}
+.vn-pick-live{display:flex;gap:8px;align-items:center;font-size:.76rem;padding:6px 0;border-top:1px solid var(--line)}
+.vn-pick-live input{width:20px;height:20px;flex:none}
+.vn-prop{border-top:1px solid var(--line);padding:9px 0;font-size:.78rem;line-height:1.55}
+.vn-prop b{font-size:.85rem}
+.vn-prop .hits{font-family:var(--cond);letter-spacing:.03em}
+.vn-verdict{font-size:.95rem;font-weight:800;letter-spacing:.05em}
+.vn-verdict.hold{color:var(--win)} .vn-verdict.take{color:#FF5A6A}
+.vn-empty{font-size:.78rem;color:var(--ink-3);line-height:1.6;padding:8px 0}
+.vn-river{font-size:.74rem;line-height:1.6}
+.vn-river a{color:var(--ink);text-decoration:none;border-bottom:1px dotted var(--gold-line)}
+.vn-river .src{color:var(--ink-3);font-size:.6rem;letter-spacing:.08em;text-transform:uppercase}
+@media(max-width:640px){
+  .vn-sides{grid-template-columns:repeat(3,1fr);gap:6px}
+  .vn-side .pr{font-size:.95rem}
+  .vn-stats{grid-template-columns:repeat(2,1fr)}
+  .vn-doors{gap:6px}
+  .vn-door{font-size:.68rem;min-height:52px}
+}
+</style>
+
 </head>
 <body>
 
@@ -1133,9 +1232,11 @@ table{max-width:100%}
 <!-- ================= MAIN ================= -->
 <div class="testnotice" data-i18n="testNotice">Test app · Paper mode — tap any odds to build a slip · No real book connected · All model outputs are estimates, never guarantees · est.</div>
 <div class="viewtabs">
+  <button class="viewtab" data-view="today" id="vtToday">Today</button>
   <button class="viewtab on" data-view="board" id="vtBoard" data-i18n="viewBoard">Board</button>
   <button class="viewtab" data-view="live" id="vtLive"><span class="livedot"></span><span id="vtLiveTxt" data-i18n="viewLive">Live Scores</span><span class="badge" id="liveCount">0</span></button>
   <button class="viewtab" data-view="plans" id="vtPlans" data-i18n="viewPlans">Bet Plans</button>
+  <button class="viewtab" data-view="ledger" id="vtLedger">Ledger</button>
   <button class="viewtab" data-view="alerts" id="vtAlerts">🔔 <span data-i18n="viewAlerts">Alerts</span> <span class="badge" id="followCount">0</span></button>
   <button class="viewtab" data-view="news" id="vtNews" data-i18n="viewNews">News</button>
 </div>
@@ -1342,6 +1443,81 @@ table{max-width:100%}
   <div id="newsList"></div>
   <div id="newsVideos"></div>
 </div>
+<div class="viewpage" id="view-today">
+  <div class="vn-doors">
+    <button class="vn-door on" id="vnDoorToday">Today<small>Today's Card</small></button>
+    <button class="vn-door" id="vnDoorLedger">Ledger<small>Accuracy Ledger</small></button>
+    <button class="vn-door hr" id="vnDoorHR">Hard Rock<small>Take it to Hard Rock Bet</small></button>
+  </div>
+
+  <div class="vn-panel" id="vnJanPanel">
+    <h2 id="vnJanTitle">January Test</h2>
+    <div class="vn-jan">
+      <div class="vn-fld"><label id="vnBankLbl">Bankroll $</label><input id="vnBank" type="number" min="10" step="10" value="100"></div>
+      <div class="vn-fld"><label id="vnCapLbl">Stake cap / pick (3%)</label><div class="vn-big" id="vnCapVal">$3.00</div></div>
+      <div class="vn-fld"><label id="vnFeedLbl">Odds feed</label><div id="vnFeedBadge"><span class="vn-badge sample">SAMPLE FEED</span></div></div>
+    </div>
+    <div class="vn-note" id="vnScaleNote"></div>
+    <div class="vn-keyrow">
+      <input id="vnDsKey" type="password" autocomplete="off" placeholder="DeepSeek API key — stays only on this device">
+      <button class="vn-btn" id="vnDsSave">Save DeepSeek key</button>
+      <span class="vn-status" id="vnDsStatus"></span>
+    </div>
+    <p class="vn-note" id="vnDsNote">DeepSeek is the analyst, not the brain: it only ever receives public game numbers (model %, form, injuries) — never anything personal. The app works fully without it.</p>
+  </div>
+
+  <div class="vn-panel" id="vnBuilderPanel">
+    <h2 id="vnBuilderTitle">Bet Builder</h2>
+    <p class="vn-sub" id="vnBuilderSub">A recipe built from today's strongest value picks. Coach Pro never places a bet — you build it yourself in Hard Rock Bet, step by step.</p>
+    <div id="vnBuilder"></div>
+  </div>
+
+  <div class="vn-panel" id="vnMultiPanel">
+    <h2 id="vnMultiTitle">Multiview · Live</h2>
+    <p class="vn-sub" id="vnMultiSub">Pick up to 4 live games and watch them on one screen.</p>
+    <div id="vnMultiPick"></div>
+    <div class="vn-multi-grid" id="vnMultiGrid"></div>
+  </div>
+
+  <div class="vn-panel" id="vnCashPanel">
+    <h2 id="vnCashTitle">Cash-Out Advisor</h2>
+    <p class="vn-sub" id="vnCashSub">For your open bets in My Bets: the model's live win chance vs the price you locked. Advice only — Coach Pro never cashes a bet.</p>
+    <div id="vnCash"></div>
+  </div>
+
+  <div class="vn-panel" id="vnPropsPanel">
+    <h2 id="vnPropsTitle">NBA Props · Hit Rates</h2>
+    <p class="vn-sub" id="vnPropsSub">How often a player clears his line — last 5 / 10 / 20 games, home vs away. From ESPN game logs where available.</p>
+    <div id="vnProps"><div class="vn-empty">Loading…</div></div>
+  </div>
+
+  <div class="vn-panel" id="vnRiverPanel">
+    <h2 id="vnRiverTitle">News River</h2>
+    <p class="vn-sub" id="vnRiverSub">Headlines only, with the source — tap to read at the source. Injury and transfer headlines also appear on the game cards below.</p>
+    <div class="vn-river" id="vnRiver"></div>
+  </div>
+
+  <h2 style="font-family:var(--sans);font-size:.95rem;letter-spacing:.14em;text-transform:uppercase;margin:18px 0 4px" id="vnTodayH">Today's Card</h2>
+  <p class="vn-sub" id="vnTodaySub">Model % vs the market price. A red VALUE badge means the model beats the price by 4+ points. Lock a pick before the game and the Ledger grades it after the final whistle.</p>
+  <div id="vnTodayList"><div class="vn-empty">Loading today's games…</div></div>
+</div>
+
+<div class="viewpage" id="view-ledger">
+  <div class="vn-doors">
+    <button class="vn-door" id="vnDoorToday2">Today<small>Today's Card</small></button>
+    <button class="vn-door on" id="vnDoorLedger2">Ledger<small>Accuracy Ledger</small></button>
+    <button class="vn-door hr" id="vnDoorHR2">Hard Rock<small>Take it to Hard Rock Bet</small></button>
+  </div>
+  <div class="vn-panel">
+    <h2 id="vnLedgerTitle">Accuracy Ledger</h2>
+    <p class="vn-sub" id="vnLedgerSub">Every locked pick is graded after the game: Win / Loss / Push, plus CLV — did you beat the closing price? Flat stake = your January cap.</p>
+    <div class="vn-stats" id="vnLedStats"></div>
+    <div class="vn-chips" id="vnLedSport"></div>
+    <div class="vn-chips" id="vnLedSrc"></div>
+    <div id="vnLedList"></div>
+  </div>
+</div>
+
 <div class="scrollbtns"><button id="scrUp" data-i18n-title="titleTop" title="Back to top">▲</button><button id="scrDn" data-i18n-title="titleBottom" title="Go to bottom">▼</button></div>
 <div class="sheetwrap" id="calSheet" hidden>
   <div class="calsheet">
@@ -4432,6 +4608,774 @@ renderTruth();
   sync();
   if(typeof applyLang==='function') applyLang();
 })();
+</script>
+<script>
+/* ============================================================
+   COACH PRO vNEXT — Today's Card · Math Engine · DeepSeek
+   Analyst · Accuracy Ledger · Bet Builder · Cash-Out Advisor
+   · Multiview · NBA Props · Context · News Spine · Jan Test
+   (2026-12-23) — extends the app, changes no existing feature.
+   Money rules: Hard Rock Bet only, manual confirm only, the
+   app never places or cashes a bet, never holds a book
+   password or bank details. Prices are REAL only when they
+   come from the Odds API / ESPN published feed — everything
+   else is labelled SAMPLE FEED. Model numbers are computed
+   from feed data (records, form, odds) — never invented.
+   ============================================================ */
+const VN_I18N={
+en:{today:'Today',ledger:'Ledger',hardrock:'Hard Rock',todaysCard:'Today\'s Card',takeHR:'Take it to Hard Rock Bet',janTitle:'January Test',bankroll:'Bankroll $',capLbl:'Stake cap / pick (3%)',feedLbl:'Odds feed',sampleFeed:'SAMPLE FEED',realFeed:'REAL ODDS',dsSave:'Save DeepSeek key',dsPh:'DeepSeek API key — stays only on this device',dsNote:'DeepSeek is the analyst, not the brain: it only ever receives public game numbers (model %, form, injuries) — never anything personal. The app works fully without it.',dsSaved:'Key saved on this device',dsNone:'No DeepSeek key yet',dsNeed:'Add your DeepSeek key first (January Test panel, top of this page)',dsThink:'DeepSeek is thinking…',dsErr:'DeepSeek did not answer — check the key and your connection. The model pick above still stands.',deepDive:'Deep dive',lockPick:'Lock pick',locked:'Locked ✓',model:'Model',market:'Market',edge:'Edge',form:'Form',injuries:'Injuries',noInj:'No injuries in the feed',rest:'Rest',b2b:'Back-to-back',rested:'Rested',ctxRef:'Referee',ctxWx:'Weather',ctxVenue:'Venue',na:'—',newsCtx:'From the news river',builderTitle:'Bet Builder',builderSub:'A recipe built from today\'s strongest value picks. Coach Pro never places a bet — you build it yourself in Hard Rock Bet, step by step.',copyRecipe:'Copy recipe',addLegs:'Add legs to slip',openHR:'Open Hard Rock sheet',noValue:'No strong value on today\'s card — the builder uses the model\'s top leans instead. Small edges only: keep stakes at the cap.',combOdds:'Combined odds',estHit:'Model hit chance (legs multiplied)',steps:['Open Hard Rock Bet and sign in there (never inside Coach Pro).','Search each game below and tap the same selection at the book\'s price.','Check the combined odds in Hard Rock look close to the ones here.','Enter a stake at or under your cap shown above.','Confirm the bet in Hard Rock yourself — then mark it in My Bets here.'],multiTitle:'Multiview · Live',multiSub:'Pick up to 4 live games and watch them on one screen.',multiNone:'No live games right now.',cashTitle:'Cash-Out Advisor',cashSub:'For your open bets in My Bets: the model\'s live win chance vs the price you locked. Advice only — Coach Pro never cashes a bet.',cashNone:'No open bets in My Bets yet. Place a paper bet from the slip and it will appear here.',cashNotLive:'Not live yet',cashFinal:'Final — settle it in My Bets',hold:'HOLD',takeCash:'TAKE THE CASH-OUT',closeCall:'CLOSE CALL — your call',liveWin:'Live win chance',lockedAt:'You locked',propsTitle:'NBA Props · Hit Rates',propsSub:'How often a player clears his line — last 5 / 10 / 20 games, home vs away. From ESPN game logs where available.',propsNone:'No NBA props available right now.',line:'Line',home:'Home',away:'Away',riverTitle:'News River',riverSub:'Headlines only, with the source — tap to read at the source. Injury and transfer headlines also appear on the game cards below.',todaySub:'Model % vs the market price. A red VALUE badge means the model beats the price by 4+ points. Lock a pick before the game and the Ledger grades it after the final whistle.',todayNone:'No games on today\'s card right now.',ledgerTitle:'Accuracy Ledger',ledgerSub:'Every locked pick is graded after the game: Win / Loss / Push, plus CLV — did you beat the closing price? Flat stake = your January cap.',graded:'Graded',hitRate:'Hit rate',roiCap:'ROI at cap',avgClv:'Avg CLV',all:'All',soccer:'Soccer',nba:'NBA',other:'Other',srcAll:'All picks',srcModel:'Model only',srcAgreed:'Model + DeepSeek',ledEmpty:'No locked picks yet. Lock one from Today\'s Card and it will be graded here after the game.',scaleTest:'TEST PHASE — {n}/30 graded picks. Stay at $100 bankroll, $3 cap, until the Ledger proves the model.',scale200:'PROOF AT $100 — 30+ graded picks with a positive ROI. You may scale to $200 (cap $6/pick). Keep grading every pick.',scale250:'PROOF AT $200 — record still positive. You may scale to $250 (cap $7.50/pick). One bad week sends you back down.',scaleNeg:'30+ graded picks but ROI is not positive yet — do NOT scale up. Stay at $100 until the Ledger turns green.',beatClose:'beat the close',lostClose:'worse than the close',open:'OPEN',won:'WON',lost:'LOST',push:'PUSH',srcEspn:'ESPN published price',srcApi:'Odds API price',enginePrior:'market prior (no record data in feed)',season:'Season',sampleSeason:'Sample table',travel:'Travel',maxMulti:'Max 4 games in Multiview',verdict:'Verdict'},
+es:{today:'Hoy',ledger:'Registro',hardrock:'Hard Rock',todaysCard:'Tarjeta de hoy',takeHR:'Llevarlo a Hard Rock Bet',janTitle:'Prueba de enero',bankroll:'Banca $',capLbl:'Tope por apuesta (3%)',feedLbl:'Fuente de cuotas',sampleFeed:'CUOTAS DE MUESTRA',realFeed:'CUOTAS REALES',dsSave:'Guardar clave DeepSeek',dsPh:'Clave API de DeepSeek — queda solo en este dispositivo',dsNote:'DeepSeek es el analista, no el cerebro: solo recibe números públicos del juego (% del modelo, forma, lesiones) — nunca nada personal. La app funciona completa sin él.',dsSaved:'Clave guardada en este dispositivo',dsNone:'Aún no hay clave DeepSeek',dsNeed:'Primero agrega tu clave DeepSeek (panel Prueba de enero, arriba)',dsThink:'DeepSeek está pensando…',dsErr:'DeepSeek no respondió — revisa la clave y tu conexión. La selección del modelo sigue válida.',deepDive:'Análisis profundo',lockPick:'Fijar selección',locked:'Fijada ✓',model:'Modelo',market:'Mercado',edge:'Ventaja',form:'Forma',injuries:'Lesiones',noInj:'Sin lesiones en la fuente',rest:'Descanso',b2b:'Dos días seguidos',rested:'Descansado',ctxRef:'Árbitro',ctxWx:'Clima',ctxVenue:'Estadio',na:'—',newsCtx:'Del río de noticias',builderTitle:'Creador de apuestas',builderSub:'Una receta con las selecciones de mayor valor de hoy. Coach Pro nunca apuesta — tú la armas en Hard Rock Bet, paso a paso.',copyRecipe:'Copiar receta',addLegs:'Agregar patas al boleto',openHR:'Abrir hoja de Hard Rock',noValue:'No hay valor fuerte hoy — el creador usa las mejores inclinaciones del modelo. Ventajas pequeñas: apuesta solo el tope.',combOdds:'Cuota combinada',estHit:'Prob. del modelo (patas multiplicadas)',steps:['Abre Hard Rock Bet e inicia sesión allí (nunca dentro de Coach Pro).','Busca cada juego abajo y toca la misma selección al precio de la casa.','Verifica que la cuota combinada en Hard Rock se parezca a la de aquí.','Ingresa una apuesta igual o menor que tu tope de arriba.','Confirma la apuesta en Hard Rock tú mismo — y márcala en Mis apuestas aquí.'],multiTitle:'Multivista · En vivo',multiSub:'Elige hasta 4 juegos en vivo y míralos en una pantalla.',multiNone:'No hay juegos en vivo ahora.',cashTitle:'Asesor de cash-out',cashSub:'Para tus apuestas abiertas en Mis apuestas: la probabilidad en vivo del modelo vs el precio que fijaste. Solo consejo — Coach Pro nunca cobra una apuesta.',cashNone:'Aún no hay apuestas abiertas en Mis apuestas.',cashNotLive:'Aún no está en vivo',cashFinal:'Final — ciérrala en Mis apuestas',hold:'AGUANTAR',takeCash:'TOMAR EL CASH-OUT',closeCall:'MUY PAREJO — tú decides',liveWin:'Prob. de ganar en vivo',lockedAt:'Fijaste',propsTitle:'Props NBA · Aciertos',propsSub:'Qué tan seguido un jugador supera su línea — últimos 5 / 10 / 20 juegos, local vs visita. De los registros de ESPN cuando están disponibles.',propsNone:'No hay props de NBA ahora.',line:'Línea',home:'Local',away:'Visita',riverTitle:'Río de noticias',riverSub:'Solo titulares, con la fuente — toca para leer en la fuente. Lesiones y fichajes también aparecen en las tarjetas de abajo.',todaySub:'% del modelo vs precio del mercado. La insignia roja VALUE significa que el modelo supera el precio por 4+ puntos. Fija una selección antes del juego y el Registro la califica al final.',todayNone:'No hay juegos en la tarjeta de hoy ahora.',ledgerTitle:'Registro de precisión',ledgerSub:'Cada selección fijada se califica tras el juego: Ganada / Perdida / Nula, más CLV — ¿superaste el precio de cierre? Apuesta plana = tu tope de enero.',graded:'Calificadas',hitRate:'Aciertos',roiCap:'ROI al tope',avgClv:'CLV promedio',all:'Todo',soccer:'Fútbol',nba:'NBA',other:'Otro',srcAll:'Todas',srcModel:'Solo modelo',srcAgreed:'Modelo + DeepSeek',ledEmpty:'Aún no hay selecciones fijadas. Fija una en la Tarjeta de hoy y se calificará aquí tras el juego.',scaleTest:'FASE DE PRUEBA — {n}/30 selecciones calificadas. Quédate en banca de $100, tope $3, hasta que el Registro pruebe el modelo.',scale200:'PRUEBA EN $100 — 30+ selecciones calificadas con ROI positivo. Puedes subir a $200 (tope $6). Sigue calificando todo.',scale250:'PRUEBA EN $200 — el registro sigue positivo. Puedes subir a $250 (tope $7.50). Una mala semana te baja de nuevo.',scaleNeg:'30+ selecciones calificadas pero el ROI aún no es positivo — NO subas. Quédate en $100 hasta que el Registro esté en verde.',beatClose:'superaste el cierre',lostClose:'peor que el cierre',open:'ABIERTA',won:'GANADA',lost:'PERDIDA',push:'NULA',srcEspn:'Precio publicado por ESPN',srcApi:'Precio Odds API',enginePrior:'prior del mercado (sin datos de récord)',season:'Temporada',sampleSeason:'Tabla de muestra',travel:'Viaje',maxMulti:'Máximo 4 juegos en Multivista',verdict:'Veredicto'},
+pt:{today:'Hoje',ledger:'Registro',hardrock:'Hard Rock',todaysCard:'Card de hoje',takeHR:'Levar para a Hard Rock Bet',janTitle:'Teste de janeiro',bankroll:'Banca $',capLbl:'Teto por aposta (3%)',feedLbl:'Fonte de odds',sampleFeed:'ODDS DE AMOSTRA',realFeed:'ODDS REAIS',dsSave:'Salvar chave DeepSeek',dsPh:'Chave API do DeepSeek — fica só neste aparelho',dsNote:'O DeepSeek é o analista, não o cérebro: ele só recebe números públicos do jogo (% do modelo, forma, lesões) — nunca nada pessoal. O app funciona completo sem ele.',dsSaved:'Chave salva neste aparelho',dsNone:'Ainda sem chave DeepSeek',dsNeed:'Primeiro adicione sua chave DeepSeek (painel Teste de janeiro, no topo)',dsThink:'DeepSeek está pensando…',dsErr:'O DeepSeek não respondeu — confira a chave e sua conexão. O palpite do modelo continua válido.',deepDive:'Análise profunda',lockPick:'Travar palpite',locked:'Travado ✓',model:'Modelo',market:'Mercado',edge:'Vantagem',injuries:'Lesões',noInj:'Sem lesões no feed',rest:'Descanso',b2b:'Jogou ontem',rested:'Descansado',ctxRef:'Árbitro',ctxWx:'Tempo',ctxVenue:'Estádio',na:'—',newsCtx:'Do rio de notícias',builderTitle:'Montador de apostas',builderSub:'Uma receita com os palpites de maior valor de hoje. O Coach Pro nunca aposta — você monta na Hard Rock Bet, passo a passo.',copyRecipe:'Copiar receita',addLegs:'Adicionar pernas ao bilhete',openHR:'Abrir folha da Hard Rock',noValue:'Sem valor forte hoje — o montador usa os melhores palpites do modelo. Vantagens pequenas: aposte só o teto.',combOdds:'Odd combinada',estHit:'Chance do modelo (pernas multiplicadas)',steps:['Abra a Hard Rock Bet e entre lá (nunca dentro do Coach Pro).','Procure cada jogo abaixo e toque na mesma seleção pelo preço da casa.','Confira se a odd combinada na Hard Rock fica perto da daqui.','Digite uma aposta igual ou menor que seu teto acima.','Confirme a aposta na Hard Rock você mesmo — e marque em Minhas apostas aqui.'],multiTitle:'Multiview · Ao vivo',multiSub:'Escolha até 4 jogos ao vivo e veja tudo numa tela só.',multiNone:'Nenhum jogo ao vivo agora.',cashTitle:'Conselheiro de cash-out',cashSub:'Para suas apostas abertas em Minhas apostas: a chance ao vivo do modelo vs o preço que você travou. Só conselho — o Coach Pro nunca encerra aposta.',cashNone:'Ainda não há apostas abertas em Minhas apostas.',cashNotLive:'Ainda não começou',cashFinal:'Final — feche em Minhas apostas',hold:'SEGURAR',takeCash:'PEGAR O CASH-OUT',closeCall:'EMPATE TÉCNICO — você decide',liveWin:'Chance de vitória ao vivo',lockedAt:'Você travou',propsTitle:'Props NBA · Acertos',propsSub:'Com que frequência o jogador passa da linha — últimos 5 / 10 / 20 jogos, casa vs fora. Dos logs da ESPN quando disponíveis.',propsNone:'Sem props da NBA agora.',line:'Linha',home:'Casa',away:'Fora',riverTitle:'Rio de notícias',riverSub:'Só manchetes, com a fonte — toque para ler na fonte. Lesões e mercado também aparecem nos cards abaixo.',todaySub:'% do modelo vs preço do mercado. O selo vermelho VALUE significa que o modelo bate o preço por 4+ pontos. Trave um palpite antes do jogo e o Registro avalia depois do apito final.',todayNone:'Sem jogos no card de hoje agora.',ledgerTitle:'Registro de precisão',ledgerSub:'Cada palpite travado é avaliado após o jogo: Vitória / Derrota / Push, mais CLV — você bateu o preço de fechamento? Aposta fixa = seu teto de janeiro.',graded:'Avaliados',hitRate:'Acertos',roiCap:'ROI no teto',avgClv:'CLV médio',all:'Tudo',soccer:'Futebol',nba:'NBA',other:'Outro',srcAll:'Todos',srcModel:'Só modelo',srcAgreed:'Modelo + DeepSeek',ledEmpty:'Nenhum palpite travado ainda. Trave um no Card de hoje e ele será avaliado aqui após o jogo.',scaleTest:'FASE DE TESTE — {n}/30 palpites avaliados. Fique na banca de $100, teto $3, até o Registro provar o modelo.',scale200:'PROVA NOS $100 — 30+ palpites avaliados com ROI positivo. Pode subir para $200 (teto $6). Continue avaliando tudo.',scale250:'PROVA NOS $200 — registro segue positivo. Pode subir para $250 (teto $7,50). Uma semana ruim te devolve para baixo.',scaleNeg:'30+ palpites avaliados mas o ROI ainda não é positivo — NÃO suba. Fique nos $100 até o Registro ficar verde.',beatClose:'bateu o fechamento',lostClose:'pior que o fechamento',open:'ABERTO',won:'VENCEU',lost:'PERDEU',push:'PUSH',srcEspn:'Preço publicado ESPN',srcApi:'Preço Odds API',enginePrior:'prior do mercado (sem dados de campanha)',season:'Temporada',sampleSeason:'Tabela de amostra',travel:'Viagem',maxMulti:'Máximo de 4 jogos no Multiview',verdict:'Veredito'}};
+const VT=k=>(VN_I18N[LANG]&&VN_I18N[LANG][k])||VN_I18N.en[k]||k;
+const vnEsc=s=>(''+(s==null?'':s)).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const vnNorm=s=>(''+(s||'')).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9 ]+/g,' ').replace(/\s+/g,' ').trim();
+const vnClamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const vnPhi=x=>{const t=1/(1+0.2316419*Math.abs(x));const d=0.3989423*Math.exp(-x*x/2);let p=d*t*(0.3193815+t*(-0.3565638+t*(1.781478+t*(-1.821256+t*1.330274))));return x>0?1-p:p;};
+const vnPois=(lam,k)=>{let f=1;for(let i=2;i<=k;i++)f*=i;return Math.exp(-lam)*Math.pow(lam,k)/f;};
+
+/* ---------- January test state ---------- */
+let vnBankroll=parseFloat(localStorage.getItem('coach-vn-bankroll')||'100')||100;
+const vnCap=()=>+(vnBankroll*0.03).toFixed(2);
+
+/* ---------- Ledger state ---------- */
+let vnLedger=[]; try{ vnLedger=JSON.parse(localStorage.getItem('coach-vn-ledger')||'[]'); }catch(e){ vnLedger=[]; }
+function vnSaveLedger(){ try{ localStorage.setItem('coach-vn-ledger',JSON.stringify(vnLedger)); }catch(e){} }
+let vnLedSportF='all', vnLedSrcF='all';
+
+/* ---------- Math engine ----------
+   Soccer: Elo (from win% + form points-per-game) -> expected
+   goals -> Poisson goal matrix with Dixon-Coles correction
+   for the four low-score cells. NBA: pace x efficiency
+   (Four-Factors proxies from win%), margin ~ Normal(12.5),
+   rest/back-to-back adjustments in points. Inputs come from
+   the feed (records / form / market). When a team has no
+   record data at all, the de-vigged market is the prior and
+   the card says so — the engine never invents a record. */
+function vnWinPct(rec){
+  if(!rec) return null;
+  const m=(''+rec).match(/(\d+)\s*-\s*(\d+)(?:\s*-\s*(\d+))?/); if(!m) return null;
+  const w=+m[1], l=+m[2], d=m[3]!=null?+m[3]:0;
+  if(m[3]!=null){ const pts=w*3+d, gp=w+l+d; return gp? (pts/(gp*3))*1.55 : null; } /* soccer W-D-L order varies; treat 3-part as W-L-D fallback below */
+  const gp=w+l; return gp? w/gp : null;
+}
+function vnSoccerRecPct(rec){ /* ESPN soccer records are W-D-L in the summary "12-5-3" only when 3 parts; 2 parts = W-L */
+  if(!rec) return null;
+  const m=(''+rec).match(/(\d+)\s*-\s*(\d+)(?:\s*-\s*(\d+))?/); if(!m) return null;
+  const a=+m[1], b=+m[2], c=m[3]!=null?+m[3]:null;
+  if(c!=null){ const gp=a+b+c; return gp? (a*3+b)/(gp*3) : null; }
+  const gp=a+b; return gp? a/gp : null;
+}
+function vnFormPPG(form){ if(!form||!form.length) return null; let p=0; form.slice(-5).forEach(r=>{ p+= r==='W'?3 : r==='D'?1 : 0; }); return p/Math.min(5,form.length); }
+function vnElo(pct,form){ let e=1500; if(pct!=null) e+=(pct-0.5)*430; const ppg=vnFormPPG(form); if(ppg!=null) e+=(ppg-1.45)*55; return e; }
+function vnEngineSoccer(g){
+  let pH=vnSoccerRecPct(g.recH), pA=vnSoccerRecPct(g.recA), prior=false;
+  if(pH==null&&pA==null&&g.sides&&g.sides.length===3){ /* market prior */
+    const tot=g.sides.reduce((s,x)=>s+imp(x.price),0); pH=imp(g.sides[0].price)/tot*1.0; pA=imp(g.sides[2].price)/tot*1.0; prior=true;
+    /* convert implied share to a pseudo win% scale */
+    pH=0.28+pH*0.44; pA=0.28+pA*0.44;
+  }
+  const eloH=vnElo(pH,g.formH), eloA=vnElo(pA,g.formA);
+  const diff=(eloH-eloA)+62; /* home edge in Elo points */
+  const restAdj=((g.restH!=null&&g.restH===0)?-14:0)-((g.restA!=null&&g.restA===0)?-14:0);
+  const xgH=vnClamp(1.38*Math.exp((diff+restAdj)/640),0.25,3.8);
+  const xgA=vnClamp(1.38*Math.exp(-(diff+restAdj)/640),0.2,3.4);
+  const rho=-0.08, N=8; let pHwin=0,pDraw=0,pAwin=0,pOver=0;
+  for(let i=0;i<=N;i++) for(let j=0;j<=N;j++){
+    let p=vnPois(xgH,i)*vnPois(xgA,j);
+    if(i===0&&j===0)p*=1-xgH*xgA*rho; else if(i===0&&j===1)p*=1+xgH*rho; else if(i===1&&j===0)p*=1+xgA*rho; else if(i===1&&j===1)p*=1-rho;
+    if(i>j)pHwin+=p; else if(i===j)pDraw+=p; else pAwin+=p;
+    if(i+j>=3)pOver+=p;
+  }
+  const s=pHwin+pDraw+pAwin||1;
+  return {type:'soccer',probs:[pHwin/s,pDraw/s,pAwin/s],xg:[xgH,xgA],over25:pOver/s,prior:prior};
+}
+function vnEngineNBA(g){
+  let pH=vnWinPct(g.recH), pA=vnWinPct(g.recA), prior=false;
+  if((pH==null||pA==null)&&g.sides&&g.sides.length===2){
+    const tot=g.sides.reduce((s,x)=>s+imp(x.price),0); prior=true;
+    if(pH==null)pH=imp(g.sides[0].price)/tot; if(pA==null)pA=imp(g.sides[1].price)/tot;
+  }
+  if(pH==null)pH=0.5; if(pA==null)pA=0.5;
+  const ortgH=114.2+(pH-0.5)*15, drtgH=114.2-(pH-0.5)*15;
+  const ortgA=114.2+(pA-0.5)*15, drtgA=114.2-(pA-0.5)*15;
+  const ffH={efg:0.545+(pH-0.5)*0.06,tov:0.125-(pH-0.5)*0.02,orb:0.255+(pH-0.5)*0.04,ftr:0.26+(pH-0.5)*0.05};
+  const ffA={efg:0.545+(pA-0.5)*0.06,tov:0.125-(pA-0.5)*0.02,orb:0.255+(pA-0.5)*0.04,ftr:0.26+(pA-0.5)*0.05};
+  let pace=99.5;
+  if(g.totalLine){ pace=vnClamp((g.totalLine/2)/1.142,88,112); }
+  let ptsH=pace*((ortgH+drtgA)/2)/100+1.9; /* home court */
+  let ptsA=pace*((ortgA+drtgH)/2)/100;
+  if(g.restH===0)ptsH-=2.2; if(g.restA===0)ptsA-=2.2;
+  if(g.restH!=null&&g.restH>=3)ptsH+=0.4; if(g.restA!=null&&g.restA>=3)ptsA+=0.4;
+  const pHome=vnPhi((ptsH-ptsA)/12.5);
+  return {type:'nba',probs:[pHome,1-pHome],pts:[ptsH,ptsA],pace:pace,ff:[ffH,ffA],prior:prior};
+}
+function vnEngine(g){
+  if(g.grp==='SOCCER') return vnEngineSoccer(g);
+  if(g.grp==='NBA') return vnEngineNBA(g);
+  return null; /* other sports: market shown, no model claim */
+}
+</script>
+
+<script>
+/* ================= vNEXT — game pool ================= */
+let vnPool=[], vnDayGames={}, vnInj={}, vnDsRes={}, vnWxCache={}, vnBuilt=false;
+const vnDayKey=off=>_dkey(_addD(new Date(),off));
+function vnRecOf(comp){
+  const rs=(comp&&comp.records)||[]; if(!rs.length) return null;
+  const o=rs.find(r=>/overall|total/i.test(r.name||''))||rs[0];
+  return o?(o.summary||null):null;
+}
+function vnFormOf(comp){
+  const f=comp&&comp.form; if(!f) return null;
+  const arr=(''+f).toUpperCase().replace(/[^WDL]/g,'').split('').slice(-5);
+  return arr.length?arr:null;
+}
+function vnPriceOC(o,side){
+  if(!o) return {open:null,close:null};
+  const ml=o.moneyline&&o.moneyline[side];
+  let op=null,cl=null;
+  if(ml){ cl=espnNum(ml.close&&ml.close.odds); op=espnNum(ml.open&&ml.open.odds); }
+  if(cl==null||op==null){ const t=side==='home'?o.homeTeamOdds:o.awayTeamOdds;
+    if(t){ if(cl==null)cl=espnNum(t.moneyLine); } }
+  if(cl==null)cl=op; if(op==null)op=cl;
+  return {open:op,close:cl};
+}
+function vnMapGame(ev,f){
+  const comp=(ev.competitions&&ev.competitions[0])||{};
+  const cs=comp.competitors||[]; if(cs.length<2) return null;
+  const H=cs.find(c=>c.homeAway==='home')||cs[0], A=cs.find(c=>c.homeAway==='away')||cs[1];
+  if(!H.team||!A.team) return null;
+  const st=(ev.status&&ev.status.type)||{};
+  const state=st.state||'pre';
+  const hs=(H.score!=null&&H.score!=='')?+H.score:null, as=(A.score!=null&&A.score!=='')?+A.score:null;
+  const hasScore=hs!=null&&as!=null&&state!=='pre';
+  const o=f.noOdds?null:((comp.odds&&comp.odds[0])||null);
+  const ph=vnPriceOC(o,'home'), pa=vnPriceOC(o,'away');
+  const sides=[];
+  if(ph.close!=null&&pa.close!=null){
+    sides.push({k:'home',name:H.team.displayName,price:ph.close,open:ph.open});
+    if(f.soccer&&o&&o.drawOdds){ const md=espnNum(o.drawOdds.moneyLine); if(md!=null) sides.push({k:'draw',name:T('draw'),price:md,open:md}); }
+    sides.push({k:'away',name:A.team.displayName,price:pa.close,open:pa.open});
+  }
+  let totalLine=null;
+  if(o&&o.overUnder!=null) totalLine=+o.overUnder;
+  const ven=(comp.venue)||{};
+  const refs=(comp.officials||[]).map(x=>x.displayName||'').filter(Boolean);
+  return {key:'espn-'+ev.id,grp:(typeof CAL_GRP!=='undefined'&&CAL_GRP[f.lg])||f.lg,lg:f.lg,
+    home:H.team.displayName,away:A.team.displayName,ha:H.team.abbreviation||'',aa:A.team.abbreviation||'',
+    ts:new Date(ev.date).getTime(),state:state,live:state==='in',completed:state==='post',
+    hs:hasScore?hs:null,as:hasScore?as:null,
+    statusTxt:state==='post'?'FT':(state==='in'?(st.detail||st.shortDetail||'LIVE'):calKick(new Date(ev.date))),
+    recH:vnRecOf(H),recA:vnRecOf(A),formH:vnFormOf(H),formA:vnFormOf(A),
+    sides:sides,priceSrc:sides.length?'espn':'none',totalLine:totalLine,
+    venue:ven.fullName||'',city:((ven.address&&ven.address.city)||''),ref:refs[0]||null,
+    restH:null,restA:null,travelH:false,travelA:false,sample:false};
+}
+function vnBoardGames(){
+  const out=[];
+  SOCCER.forEach((ev,i)=>{
+    const key='S'+i;
+    const _pl=pinnacleLive[ev.home.n+'|'+ev.away.n]; const live=(_pl&&_pl.home!=null)?_pl:null;
+    const rankPct=r=>{ const m=(''+(r||'')).match(/(\d+)/); if(!m) return 0.55; return vnClamp(0.88-(+m[1]-1)*0.035,0.32,0.9); };
+    const fp=(name,seed)=>{ const arr=[]; for(let j=0;j<5;j++){ const x=lh(name+seed+j)%10; arr.push(x<5?'W':(x<7?'D':'L')); } return arr; };
+    out.push({key:key,grp:'SOCCER',lg:ev.lg,home:ev.home.n,away:ev.away.n,ha:ev.home.a,aa:ev.away.a,
+      ts:Date.now(),state:'pre',live:false,completed:false,hs:null,as:null,statusTxt:fmtTime(ev.time),
+      recH:null,recA:null,formH:fp(ev.home.n,'f'),formA:fp(ev.away.n,'f'),
+      rankH:ev.home.r,rankA:ev.away.r,pctH:rankPct(ev.home.r),pctA:rankPct(ev.away.r),
+      sides:[{k:'home',name:ev.home.n,price:live?live.home:ev.x12.h,open:null},{k:'draw',name:T('draw'),price:live?live.draw:ev.x12.d,open:null},{k:'away',name:ev.away.n,price:live?live.away:ev.x12.a,open:null}],
+      priceSrc:live?'api':'sample',totalLine:parseFloat(ev.tot.line)||null,venue:'',city:'',ref:null,restH:null,restA:null,sample:!live});
+  });
+  Object.keys(DATA).forEach(sp=>{ (DATA[sp]||[]).forEach((ev,i)=>{
+    const t0=ev.teams[0], t1=ev.teams[1];
+    out.push({key:sp+'-'+i,grp:sp,lg:ev.league,home:t1.name,away:t0.name,ha:t1.abbr,aa:t0.abbr,
+      ts:Date.now(),state:ev.live?'in':'pre',live:!!ev.live,completed:false,hs:null,as:null,statusTxt:fmtTime(ev.time),
+      recH:t1.rec,recA:t0.rec,formH:null,formA:null,
+      sides:[{k:'home',name:t1.name,price:parseInt(t1.ml),open:null},{k:'away',name:t0.name,price:parseInt(t0.ml),open:null}],
+      priceSrc:'sample',totalLine:parseFloat(ev.line)||null,venue:'',city:'',ref:null,restH:null,restA:null,sample:true});
+  }); });
+  return out;
+}
+/* sample soccer engine needs win% — board games carry pctH/pctA from table position */
+const _vnEng0=vnEngineSoccer;
+vnEngineSoccer=function(g){
+  if(g.pctH!=null&&g.recH==null){ const keep={h:g.formH,a:g.formA};
+    const e=(function(){ const eloH=1500+(g.pctH-0.5)*430+(vnFormPPG(keep.h)||1.45-1.45)*0, eloA=1500+(g.pctA-0.5)*430;
+      const diff=(eloH-eloA)+62;
+      const xgH=vnClamp(1.38*Math.exp(diff/640),0.25,3.8), xgA=vnClamp(1.38*Math.exp(-diff/640),0.2,3.4);
+      const rho=-0.08; let pw=0,pd=0,pa=0,po=0;
+      for(let i=0;i<=8;i++)for(let j=0;j<=8;j++){ let p=vnPois(xgH,i)*vnPois(xgA,j);
+        if(i===0&&j===0)p*=1-xgH*xgA*rho; else if(i===0&&j===1)p*=1+xgH*rho; else if(i===1&&j===0)p*=1+xgA*rho; else if(i===1&&j===1)p*=1-rho;
+        if(i>j)pw+=p; else if(i===j)pd+=p; else pa+=p; if(i+j>=3)po+=p; }
+      const s=pw+pd+pa||1; return {type:'soccer',probs:[pw/s,pd/s,pa/s],xg:[xgH,xgA],over25:po/s,prior:false}; })();
+    return e;
+  }
+  return _vnEng0(g);
+};
+async function vnFetchDays(){
+  const offs=[-2,-1,0,1];
+  await Promise.all(offs.map(async off=>{
+    const key=vnDayKey(off); if(vnDayGames[key]) return;
+    const datas=await Promise.all(CAL_FEEDS.map(f=>espnJson(calFeedUrl(f,key))));
+    const games=[];
+    datas.forEach((d,i)=>{ if(d&&d.events) d.events.forEach(ev=>{ const g=vnMapGame(ev,CAL_FEEDS[i]); if(g) games.push(g); }); });
+    vnDayGames[key]=games;
+  }));
+  /* rest + travel from the surrounding days */
+  const all=[]; Object.keys(vnDayGames).forEach(k=>(vnDayGames[k]||[]).forEach(g=>all.push(g)));
+  all.forEach(g=>{
+    [['home','restH','travelH'],['away','restA','travelA']].forEach(([side,rk,tk])=>{
+      const team=g[side];
+      const prev=all.filter(x=>x.key!==g.key&&(x.home===team||x.away===team)&&x.ts<g.ts).sort((a,b)=>b.ts-a.ts)[0];
+      if(prev){ const days=Math.round((g.ts-prev.ts)/86400000); g[rk]=Math.max(0,days-1);
+        if(prev.home!==team&&g.city&&prev.city&&vnNorm(prev.city)!==vnNorm(g.city)) g[tk]=true; }
+    });
+  });
+  vnBuildPool();
+}
+function vnBuildPool(){
+  const today=vnDayGames[vnDayKey(0)]||[];
+  const board=vnBoardGames();
+  const used=new Set();
+  const out=[];
+  today.forEach(g=>{ out.push(g); used.add(vnNorm(g.home)+'|'+vnNorm(g.away)); });
+  board.forEach(g=>{ const k=vnNorm(g.home)+'|'+vnNorm(g.away); if(!used.has(k)) out.push(g); });
+  out.sort((a,b)=>(b.live-a.live)||(a.ts-b.ts));
+  vnPool=out; vnBuilt=true;
+  vnGradeLedger();
+  if(document.getElementById('view-today').classList.contains('on')) vnRenderToday();
+  vnRenderLedger();
+}
+/* ---------- injuries (ESPN injuries endpoints, best effort) ---------- */
+async function vnLoadInjuries(){
+  const paths=['basketball/nba','soccer/eng.1','soccer/esp.1','soccer/ita.1','soccer/ger.1','soccer/fra.1','soccer/uefa.champions','soccer/usa.1','soccer/mex.1','soccer/ned.1','soccer/bra.1'];
+  await Promise.all(paths.map(async p=>{
+    const j=await espnJson(ESPN_API+p+'/injuries'); if(!j) return;
+    const lists=j.injuries||j.teams||[];
+    (lists||[]).forEach(t=>{
+      const team=t.displayName||t.name||(t.team&&t.team.displayName)||'';
+      const arr=t.injuries||t.athletes||[];
+      if(!team||!arr.length) return;
+      vnInj[vnNorm(team)]=arr.slice(0,6).map(x=>({name:(x.athlete&&x.athlete.displayName)||x.name||'',status:x.status||''})).filter(x=>x.name);
+    });
+  }));
+  if(document.getElementById('view-today').classList.contains('on')) vnRenderToday();
+}
+function vnInjFor(team){ return vnInj[vnNorm(team)]||null; }
+/* ---------- weather (Open-Meteo, free, no key; outdoor only) ---------- */
+const VN_WX={0:'Clear',1:'Mostly clear',2:'Partly cloudy',3:'Cloudy',45:'Fog',48:'Fog',51:'Drizzle',53:'Drizzle',55:'Drizzle',61:'Rain',63:'Rain',65:'Heavy rain',71:'Snow',73:'Snow',75:'Snow',80:'Showers',81:'Showers',82:'Showers',95:'Thunderstorm'};
+async function vnWeather(g,el){
+  if(!g.city||g.grp==='NBA'||g.grp==='NHL'||g.grp==='NCAAB') return;
+  const ck=vnNorm(g.city); if(vnWxCache[ck]){ el.textContent=vnWxCache[ck]; return; }
+  try{
+    const geo=await fetchJsonT('https://geocoding-api.open-meteo.com/v1/search?count=1&name='+encodeURIComponent(g.city),5000);
+    const r=geo&&geo.results&&geo.results[0]; if(!r) throw 0;
+    const w=await fetchJsonT('https://api.open-meteo.com/v1/forecast?latitude='+r.latitude+'&longitude='+r.longitude+'&current=temperature_2m,weather_code',5000);
+    if(!w||!w.current) throw 0;
+    const txt=(VN_WX[w.current.weather_code]||'')+' · '+Math.round(w.current.temperature_2m)+'°C';
+    vnWxCache[ck]=txt; el.textContent=txt;
+  }catch(e){ el.textContent=VT('na'); }
+}
+/* ---------- news spine on cards ---------- */
+function vnTeamToken(name){ const toks=vnNorm(name).split(' ').filter(t=>t.length>=4&&!['city','real','club','united','state','county'].includes(t)); return toks.sort((a,b)=>b.length-a.length)[0]||''; }
+function vnNewsFor(g){
+  if(typeof newsItems==='undefined'||!newsItems.length) return [];
+  const toks=[vnTeamToken(g.home),vnTeamToken(g.away),'vasco'].filter(Boolean);
+  return newsItems.filter(it=>{ const t=vnNorm(it.title); return toks.some(tok=>tok&&t.indexOf(tok)>-1); }).slice(0,2);
+}
+function vnRenderRiver(){
+  const box=document.getElementById('vnRiver'); if(!box) return;
+  if(typeof newsItems==='undefined'||!newsItems.length){ box.innerHTML='<div class="vn-empty">'+vnEsc(T('newsLoading'))+'</div>'; return; }
+  box.innerHTML=newsItems.slice(0,6).map(it=>'<div style="padding:5px 0;border-top:1px solid var(--line)"><span class="src">'+vnEsc(it.source)+'</span> · <a href="'+vnEsc(it.link)+'" target="_blank" rel="noopener">'+vnEsc(it.title)+'</a></div>').join('');
+}
+</script>
+
+<script>
+/* ================= vNEXT — Today's Card render ================= */
+const VN_EDGE=0.04;
+function vnSideRows(g,eng){
+  if(!g.sides.length) return [];
+  const tot=g.sides.reduce((s,x)=>s+imp(x.price),0)||1;
+  return g.sides.map((s,i)=>{
+    const mkt=imp(s.price)/tot;
+    const mp=eng?eng.probs[i]:null;
+    const edge=(mp!=null)?mp-mkt:null;
+    let mv=null;
+    if(s.open!=null&&s.open!==s.price){ mv=imp(s.price)-imp(s.open); }
+    return {side:s,model:mp,mkt:mkt,edge:edge,mv:mv};
+  });
+}
+function vnFormHtml(form){
+  if(!form||!form.length) return '<span style="color:var(--ink-3)">—</span>';
+  return '<span class="vn-form">'+form.map(r=>'<span class="'+r+'">'+r+'</span>').join('')+'</span>';
+}
+function vnInjHtml(g){
+  const ih=vnInjFor(g.home), ia=vnInjFor(g.away);
+  if(!ih&&!ia) return '<div class="vn-inj">'+vnEsc(VT('injuries'))+': '+vnEsc(VT('noInj'))+'</div>';
+  const f=(team,arr)=>arr?('<b>'+vnEsc(team)+':</b> '+arr.map(x=>vnEsc(x.name)+(x.status?' ('+vnEsc(x.status)+')':'')).join(', ')):'';
+  return '<div class="vn-inj">🩹 '+[f(g.home,ih),f(g.away,ia)].filter(Boolean).join(' · ')+'</div>';
+}
+function vnCardHtml(g){
+  const eng=vnEngine(g);
+  const rows=vnSideRows(g,eng);
+  const feedBadge=g.priceSrc==='sample'?'<span class="vn-badge sample">'+vnEsc(VT('sampleFeed'))+'</span>':(g.priceSrc==='api'?'<span class="vn-badge real">'+vnEsc(VT('realFeed'))+' · '+vnEsc(VT('srcApi'))+'</span>':'<span class="vn-badge real">'+vnEsc(VT('realFeed'))+' · '+vnEsc(VT('srcEspn'))+'</span>');
+  const score=(g.hs!=null)?'<span class="vn-score">'+g.hs+' – '+g.as+'</span>':'';
+  const sidesHtml=rows.length?('<div class="vn-sides'+(rows.length===2?' two':'')+'">'+rows.map((r,i)=>{
+    const isVal=r.edge!=null&&r.edge>=VN_EDGE&&!g.completed&&!g.live;
+    const mvHtml=r.mv==null?'<span class="vn-mv flat">–</span>':(Math.abs(r.mv)<0.004?'<span class="vn-mv flat">→</span>':(r.mv>0?'<span class="vn-mv up">▲</span>':'<span class="vn-mv dn">▼</span>'));
+    const locked=vnLedger.some(e=>e.gameKey===g.key&&e.side===r.side.k&&e.status==='open');
+    const canLock=eng&&!g.completed&&!g.live&&g.state==='pre';
+    return '<div class="vn-side'+(isVal?' val':'')+'"><div class="nm">'+vnEsc(r.side.name)+'</div>'
+      +'<div class="pr">'+priceTxt(r.side.price)+' '+mvHtml+'</div>'
+      +'<div class="mp">'+vnEsc(VT('model'))+' <b>'+(r.model!=null?Math.round(r.model*100)+'%':'—')+'</b> · '+vnEsc(VT('market'))+' '+Math.round(r.mkt*100)+'%'
+      +(r.edge!=null?'<br>'+vnEsc(VT('edge'))+' <b>'+(r.edge>=0?'+':'')+(r.edge*100).toFixed(1)+'%</b>':'')
+      +(isVal?'<br><span class="vn-badge value">VALUE</span>':'')+'</div>'
+      +(canLock?'<button class="vn-lock" data-vnlock="'+vnEsc(g.key)+'" data-vnside="'+r.side.k+'" '+(locked?'disabled':'')+'>'+(locked?vnEsc(VT('locked')):vnEsc(VT('lockPick'))+' · '+money(vnCap()))+'</button>':'')
+      +'</div>';
+  }).join('')+'</div>'):'';
+  const engNote=eng?(eng.type==='soccer'
+      ? '<div class="vn-meta"><span>xG <b>'+eng.xg[0].toFixed(2)+' – '+eng.xg[1].toFixed(2)+'</b></span><span>Over 2.5 <b>'+Math.round(eng.over25*100)+'%</b></span>'+(eng.prior?'<span>'+vnEsc(VT('enginePrior'))+'</span>':'')+'</div>'
+      : '<div class="vn-meta"><span>'+vnEsc('Proj.')+' <b>'+eng.pts[0].toFixed(0)+' – '+eng.pts[1].toFixed(0)+'</b></span><span>Pace <b>'+eng.pace.toFixed(0)+'</b></span><span>eFG% <b>'+(eng.ff[0].efg*100).toFixed(1)+' / '+(eng.ff[1].efg*100).toFixed(1)+'</b></span>'+(eng.prior?'<span>'+vnEsc(VT('enginePrior'))+'</span>':'')+'</div>'):'';
+  const seasonNote=g.sample
+    ? '<span>'+vnEsc(VT('sampleSeason'))+': <b>'+vnEsc(g.rankH||'—')+' / '+vnEsc(g.rankA||'—')+'</b></span>'
+    : '<span>'+vnEsc(VT('season'))+': <b>'+vnEsc(g.recH||'—')+' / '+vnEsc(g.recA||'—')+'</b></span>';
+  const restTxt=r=>r==null?vnEsc(VT('na')):(r===0?'<b>'+vnEsc(VT('b2b'))+'</b>':r+'d');
+  const news=vnNewsFor(g);
+  const newsHtml=news.length?'<div style="margin-top:8px"><div class="vn-lg">'+vnEsc(VT('newsCtx'))+'</div>'+news.map(it=>'<div class="vn-news-it"><span class="src">'+vnEsc(it.source)+'</span> · <a href="'+vnEsc(it.link)+'" target="_blank" rel="noopener">'+vnEsc(it.title)+'</a></div>').join('')+'</div>':'';
+  const ds=vnDsRes[g.key];
+  return '<div class="vn-card'+(g.live?' live':'')+'" data-vncard="'+vnEsc(g.key)+'">'
+    +'<div class="vn-chead"><span class="vn-lg">'+vnEsc(g.lg||g.grp)+' · '+vnEsc(g.statusTxt||'')+'</span>'+feedBadge+'</div>'
+    +'<div class="vn-teams">'+vnEsc(g.home)+' vs '+vnEsc(g.away)+' '+score+'</div>'
+    +sidesHtml+engNote
+    +'<div class="vn-meta"><span>'+vnEsc(VT('form'))+' '+vnEsc(g.ha||'')+': '+vnFormHtml(g.formH)+'</span><span>'+vnEsc(g.aa||'')+': '+vnFormHtml(g.formA)+'</span>'+seasonNote
+    +'<span>'+vnEsc(VT('rest'))+': '+restTxt(g.restH)+' / '+restTxt(g.restA)+'</span>'
+    +((g.travelH||g.travelA)?'<span>✈ '+vnEsc(VT('travel'))+': <b>'+vnEsc(g.travelH?g.home:'')+(g.travelH&&g.travelA?', ':'')+vnEsc(g.travelA?g.away:'')+'</b></span>':'')
+    +'</div>'
+    +vnInjHtml(g)
+    +'<div class="vn-ctx">'+vnEsc(VT('ctxRef'))+': <b>'+vnEsc(g.ref||VT('na'))+'</b> · '+vnEsc(VT('ctxVenue'))+': <b>'+vnEsc(g.venue||VT('na'))+'</b> · '+vnEsc(VT('ctxWx'))+': <b data-vnwx="'+vnEsc(g.key)+'">'+vnEsc(VT('na'))+'</b></div>'
+    +newsHtml
+    +(eng?'<div class="vn-ds"><button class="vn-btn" data-vnds="'+vnEsc(g.key)+'">'+vnEsc(VT('deepDive'))+' · DeepSeek</button><div data-vndsout="'+vnEsc(g.key)+'">'+(ds?vnDsOutHtml(g,ds):'')+'</div></div>':'')
+    +'</div>';
+}
+function vnDsOutHtml(g,ds){
+  const badge=ds.verdict==='VALUE'?'<span class="vn-badge value">VALUE</span>':(ds.verdict==='SKIP'?'<span class="vn-badge skip">SKIP</span>':'');
+  return '<div class="vn-ds-out">'+badge+' '+vnEsc(ds.text)+'</div>';
+}
+function vnRenderToday(){
+  vnRenderJan();
+  const list=document.getElementById('vnTodayList'); if(!list) return;
+  const games=vnPool.filter(g=>g.state==='pre'||g.live);
+  list.innerHTML=games.length?games.map(vnCardHtml).join(''):'<div class="vn-empty">'+vnEsc(VT('todayNone'))+'</div>';
+  list.querySelectorAll('[data-vnwx]').forEach(el=>{ const g=vnPool.find(x=>x.key===el.dataset.vnwx); if(g) vnWeather(g,el); });
+  vnRenderBuilder(); vnRenderMulti(); vnRenderCash(); vnRenderRiver();
+}
+function vnRenderJan(){
+  const b=document.getElementById('vnBank'); if(b&&document.activeElement!==b) b.value=vnBankroll;
+  const cap=document.getElementById('vnCapVal'); if(cap) cap.textContent=money(vnCap());
+  const fb=document.getElementById('vnFeedBadge');
+  if(fb){ const real=Object.keys(typeof pinnacleLive!=='undefined'?pinnacleLive:{}).length>0||vnPool.some(g=>g.priceSrc==='espn');
+    fb.innerHTML=real?'<span class="vn-badge real">'+vnEsc(VT('realFeed'))+'</span>':'<span class="vn-badge sample">'+vnEsc(VT('sampleFeed'))+'</span>'; }
+  const ds=document.getElementById('vnDsStatus');
+  if(ds) ds.textContent=localStorage.getItem('coach-deepseek-key')?VT('dsSaved'):VT('dsNone');
+  const sn=document.getElementById('vnScaleNote'); if(sn) sn.textContent=vnScaleNote();
+}
+function vnScaleNote(){
+  const graded=vnLedger.filter(e=>e.status!=='open');
+  const n=graded.length;
+  const profit=graded.reduce((s,e)=>s+(e.status==='won'?e.stake*(toDecimal(e.price)-1):e.status==='lost'?-e.stake:0),0);
+  const staked=graded.reduce((s,e)=>s+e.stake,0);
+  const roi=staked?profit/staked:0;
+  if(n<30) return VT('scaleTest').replace('{n}',n);
+  if(roi<=0) return VT('scaleNeg');
+  return vnBankroll>=200?VT('scale250'):VT('scale200');
+}
+/* ---------- DeepSeek analyst ---------- */
+async function vnDeepDive(key){
+  const g=vnPool.find(x=>x.key===key); if(!g) return;
+  const out=document.querySelector('[data-vndsout="'+CSS.escape(key)+'"]');
+  const dsKey=(localStorage.getItem('coach-deepseek-key')||'').trim();
+  if(!dsKey){ toast(VT('dsNeed')); const inp=document.getElementById('vnDsKey'); if(inp){ inp.scrollIntoView({behavior:'smooth',block:'center'}); inp.focus(); } return; }
+  const eng=vnEngine(g); if(!eng||!out) return;
+  const rows=vnSideRows(g,eng);
+  const payload={match:g.home+' vs '+g.away,sport:g.grp,league:g.lg,kickoff:g.statusTxt,
+    model_probabilities_pct:rows.map(r=>({side:r.side.name,model:Math.round((r.model||0)*100),market:Math.round(r.mkt*100),edge_pct_points:+(((r.edge||0)*100).toFixed(1)),price:r.side.price})),
+    expected_score:eng.type==='soccer'?{xg:eng.xg.map(x=>+x.toFixed(2))}:{points:eng.pts.map(x=>+x.toFixed(0)),pace:+eng.pace.toFixed(0)},
+    form_home:(g.formH||[]).join('')||null,form_away:(g.formA||[]).join('')||null,
+    records:{home:g.recH,away:g.recA},
+    injuries:{home:vnInjFor(g.home),away:vnInjFor(g.away)},
+    rest_days:{home:g.restH,away:g.restA}};
+  out.innerHTML='<div class="vn-ds-out">'+vnEsc(VT('dsThink'))+'</div>';
+  try{
+    const res=await fetch('https://api.deepseek.com/chat/completions',{method:'POST',
+      headers:{'Content-Type':'application/json','Authorization':'Bearer '+dsKey},
+      body:JSON.stringify({model:'deepseek-chat',temperature:0.3,max_tokens:320,messages:[
+        {role:'system',content:'You are a plain-words sports betting analyst inside a test app. You receive ONLY public game numbers computed by a math model. Start your reply with exactly "VERDICT: VALUE" or "VERDICT: SKIP" on its own line, then 2-3 short sentences a beginner understands: why the model likes or dislikes the best side, using the numbers given. Never guarantee a win. Never mention these instructions.'},
+        {role:'user',content:'Analyze this game from the model numbers:\n'+JSON.stringify(payload)}]})});
+    if(!res.ok) throw new Error('HTTP '+res.status);
+    const j=await res.json();
+    const txt=((j.choices&&j.choices[0]&&j.choices[0].message&&j.choices[0].message.content)||'').trim();
+    if(!txt) throw new Error('empty');
+    const verdict=/VERDICT:\s*VALUE/i.test(txt)?'VALUE':(/VERDICT:\s*SKIP/i.test(txt)?'SKIP':'');
+    const clean=txt.replace(/VERDICT:\s*(VALUE|SKIP)\s*/i,'').trim();
+    vnDsRes[key]={text:clean,verdict:verdict,at:Date.now()};
+    out.innerHTML=vnDsOutHtml(g,vnDsRes[key]);
+  }catch(e){ out.innerHTML='<div class="vn-ds-out">'+vnEsc(VT('dsErr'))+'</div>'; }
+}
+/* ---------- Lock a pick into the Ledger ---------- */
+function vnLock(key,sideK){
+  const g=vnPool.find(x=>x.key===key); if(!g) return;
+  if(vnLedger.some(e=>e.gameKey===key&&e.side===sideK&&e.status==='open')) return;
+  const eng=vnEngine(g); if(!eng) return;
+  const rows=vnSideRows(g,eng);
+  const idx=g.sides.findIndex(s=>s.k===sideK); if(idx<0) return;
+  const r=rows[idx]; const ds=vnDsRes[key];
+  const agreed=!!(ds&&ds.verdict==='VALUE');
+  vnLedger.unshift({id:'vn'+Date.now()+Math.floor(Math.random()*999),ts:Date.now(),gameKey:key,
+    ev:g.home+' vs '+g.away,grp:g.grp,home:g.home,away:g.away,side:sideK,sideName:r.side.name,
+    price:r.side.price,modelP:+(r.model||0).toFixed(4),mktP:+r.mkt.toFixed(4),
+    stake:vnCap(),src:(ds?'agreed':'model'),dsReason:ds?ds.text:null,dsVerdict:ds?ds.verdict:null,
+    status:'open',closePrice:null,clv:null});
+  vnSaveLedger(); toast(VT('locked'));
+  vnRenderToday(); vnRenderLedger();
+}
+document.addEventListener('click',e=>{
+  const lk=e.target.closest('[data-vnlock]'); if(lk){ vnLock(lk.dataset.vnlock,lk.dataset.vnside); return; }
+  const db=e.target.closest('[data-vnds]'); if(db){ vnDeepDive(db.dataset.vnds); return; }
+});
+</script>
+
+<script>
+/* ================= vNEXT — Bet Builder ================= */
+let vnBuilderLegs=[];
+function vnBuilderCompute(){
+  const cand=[];
+  vnPool.filter(g=>g.state==='pre'&&!g.completed).forEach(g=>{
+    const eng=vnEngine(g); if(!eng) return;
+    vnSideRows(g,eng).forEach(r=>{ if(r.model!=null) cand.push({g:g,r:r}); });
+  });
+  cand.sort((a,b)=>(b.r.edge||0)-(a.r.edge||0));
+  const strong=cand.filter(x=>(x.r.edge||0)>=VN_EDGE);
+  const pool=strong.length>=2?strong:cand.filter(x=>(x.r.edge||0)>0);
+  const legs=[], seen=new Set();
+  pool.forEach(x=>{ if(legs.length>=3) return; if(seen.has(x.g.key)) return; seen.add(x.g.key); legs.push(x); });
+  return {legs:legs,strong:strong.length>=2};
+}
+function vnRenderBuilder(){
+  const box=document.getElementById('vnBuilder'); if(!box) return;
+  const {legs,strong}=vnBuilderCompute(); vnBuilderLegs=legs;
+  if(legs.length<2){ box.innerHTML='<div class="vn-empty">'+vnEsc(VT('todayNone'))+'</div>'; return; }
+  const comb=legs.reduce((a,x)=>a*toDecimal(x.r.side.price),1);
+  const hit=legs.reduce((a,x)=>a*(x.r.model||0),1);
+  box.innerHTML=(strong?'':'<div class="vn-note">'+vnEsc(VT('noValue'))+'</div>')
+    +legs.map((x,i)=>'<div class="vn-leg"><div><b>'+(i+1)+'. '+vnEsc(x.r.side.name)+'</b> <span class="vn-badge value">VALUE '+((x.r.edge*100).toFixed(1))+'%</span><small>'+vnEsc(x.g.home)+' vs '+vnEsc(x.g.away)+' · '+vnEsc(VT('model'))+' '+Math.round(x.r.model*100)+'%</small></div><span class="pr">'+priceTxt(x.r.side.price)+'</span></div>').join('')
+    +'<div class="vn-meta"><span>'+vnEsc(VT('combOdds'))+' <b>'+comb.toFixed(2)+'</b></span><span>'+vnEsc(VT('estHit'))+' <b>'+Math.round(hit*100)+'%</b></span><span>'+vnEsc(VT('capLbl'))+' <b>'+money(vnCap())+'</b></span></div>'
+    +'<ol class="vn-steps">'+VT('steps').map(s=>'<li>'+vnEsc(s)+'</li>').join('')+'</ol>'
+    +'<div class="vn-keyrow"><button class="vn-btn" id="vnBbAdd">'+vnEsc(VT('addLegs'))+'</button>'
+    +'<button class="vn-btn" id="vnBbCopy">'+vnEsc(VT('copyRecipe'))+'</button>'
+    +'<button class="vn-btn hr" id="vnBbHR">'+vnEsc(VT('openHR'))+'</button></div>';
+  const add=document.getElementById('vnBbAdd'); if(add) add.addEventListener('click',()=>{
+    legs.forEach((x,i)=>{ const id='VNBB-'+x.g.key+'-'+x.r.side.k;
+      if(!picks.some(p=>p.id===id)) picks.push({id:id,ev:x.g.home+' vs '+x.g.away,market:x.g.grp==='SOCCER'?T('matchResult'):T('moneyline'),line:x.r.side.name,price:x.r.side.price,dec:toDecimal(x.r.side.price)}); });
+    syncButtons(); updateSlip(); toast(T('toastAdded'));
+  });
+  const cp=document.getElementById('vnBbCopy'); if(cp) cp.addEventListener('click',async()=>{
+    const lines=legs.map((x,i)=>(i+1)+'. '+x.r.side.name+' ('+priceTxt(x.r.side.price)+') — '+x.g.home+' vs '+x.g.away);
+    lines.push(VT('combOdds')+' '+comb.toFixed(2)+' · '+VT('capLbl')+' '+money(vnCap()));
+    try{ await navigator.clipboard.writeText(lines.join('\n')); toast(T('hrCopied')); }
+    catch(e){ const ta=document.createElement('textarea'); ta.value=lines.join('\n'); document.body.appendChild(ta); ta.select(); try{ document.execCommand('copy'); toast(T('hrCopied')); }catch(_){} ta.remove(); }
+  });
+  const hr=document.getElementById('vnBbHR'); if(hr) hr.addEventListener('click',()=>{
+    openHrRows(legs.map(x=>({pick:x.r.side.name,meta:x.g.home+' vs '+x.g.away,pr:priceTxt(x.r.side.price)})),
+      legs.map(x=>x.r.side.name+' ('+priceTxt(x.r.side.price)+') — '+x.g.home+' vs '+x.g.away));
+  });
+}
+/* ================= vNEXT — Multiview ================= */
+let vnMultiSel=[];
+function vnLivePool(){
+  const out=[], seen=new Set();
+  const push=g=>{ if(g&&g.live&&!seen.has(g.key)){ seen.add(g.key); out.push(g); } };
+  try{ liveGames().forEach(push); }catch(e){}
+  try{ if(typeof liveMode!=='undefined'&&liveMode==='real'){ realGames.forEach(push); allGames.forEach(push); } }catch(e){}
+  try{ estadualGames.forEach(push); }catch(e){}
+  vnPool.filter(g=>g.live).forEach(push);
+  return out;
+}
+function vnRenderMulti(){
+  const pickBox=document.getElementById('vnMultiPick'), grid=document.getElementById('vnMultiGrid');
+  if(!pickBox||!grid) return;
+  const live=vnLivePool();
+  vnMultiSel=vnMultiSel.filter(k=>live.some(g=>g.key===k)).slice(0,4);
+  if(!live.length){ pickBox.innerHTML=''; grid.innerHTML='<div class="vn-empty">'+vnEsc(VT('multiNone'))+'</div>'; return; }
+  pickBox.innerHTML=live.slice(0,12).map(g=>'<label class="vn-pick-live"><input type="checkbox" data-vnmulti="'+vnEsc(g.key)+'" '+(vnMultiSel.includes(g.key)?'checked':'')+'><span>'+vnEsc(g.teams||(g.home+' vs '+g.away))+' · '+vnEsc(g.score||'')+'</span></label>').join('');
+  pickBox.querySelectorAll('[data-vnmulti]').forEach(cb=>cb.addEventListener('change',()=>{
+    const k=cb.dataset.vnmulti;
+    if(cb.checked){ if(vnMultiSel.length>=4){ cb.checked=false; toast(VT('maxMulti')); return; } vnMultiSel.push(k); }
+    else vnMultiSel=vnMultiSel.filter(x=>x!==k);
+    vnRenderMulti();
+  }));
+  grid.innerHTML=vnMultiSel.map(k=>{ const g=live.find(x=>x.key===k); if(!g) return '';
+    const pg=vnPool.find(x=>vnNorm(x.home)===vnNorm(g.home)&&vnNorm(x.away)===vnNorm(g.away));
+    const top=pg&&pg.sides.length?pg.sides.reduce((a,b)=>imp(b.price)>imp(a.price)?b:a,pg.sides[0]):null;
+    return '<div class="vn-mcell"><div class="t">'+vnEsc(g.teams||(g.home+' vs '+g.away))+'</div><div class="s">'+vnEsc(g.score||'–')+'</div><div class="m">'+vnEsc(g.status||'')+' · '+vnEsc(g.evt||'')+(top?'<br>'+vnEsc(top.name)+' '+priceTxt(top.price):'')+'</div></div>';
+  }).join('');
+}
+/* ================= vNEXT — Cash-Out Advisor ================= */
+function vnFindResult(home,away){
+  const pools=[];
+  Object.keys(vnDayGames).forEach(k=>(vnDayGames[k]||[]).forEach(g=>pools.push(g)));
+  try{ liveGames().forEach(g=>pools.push(g)); }catch(e){}
+  try{ realGames.forEach(g=>pools.push(g)); allGames.forEach(g=>pools.push(g)); estadualGames.forEach(g=>pools.push(g)); }catch(e){}
+  const nh=vnNorm(home), na=vnNorm(away);
+  return pools.find(g=>vnNorm(g.home)===nh&&vnNorm(g.away)===na)||null;
+}
+function vnLiveProbFor(bet){
+  /* returns {p, live, final} for the bet's first pick, or null */
+  if(!bet.picks||!bet.picks.length) return null;
+  const p0=bet.picks[0];
+  const m=(''+p0.ev).split(/\s+vs\s+|\s+@\s+/i); if(m.length<2) return null;
+  const g=vnFindResult(m[0].trim(),m[1].trim()); if(!g) return null;
+  const pg=vnPool.find(x=>vnNorm(x.home)===vnNorm(g.home)&&vnNorm(x.away)===vnNorm(g.away));
+  const sideHome=vnNorm(p0.line).indexOf(vnTeamToken(g.home))>-1||vnNorm(p0.line)===vnNorm(g.home);
+  if(g.completed||g.state==='post') return {final:true};
+  const isLive=g.live||g.state==='in'; if(!isLive) return {live:false};
+  const hs=g.hs!=null?g.hs:parseInt((''+(g.score||'0')).split(/[–-]/)[0])||0;
+  const as=g.as!=null?g.as:(parseInt((''+(g.score||'0')).split(/[–-]/)[1])||0);
+  const eng=pg?vnEngine(pg):null;
+  if(pg&&pg.grp==='SOCCER'&&eng){
+    let minute=55; const mm=(''+(g.status||g.evt||'')).match(/(\d{1,3})'/); if(mm) minute=Math.min(90,+mm[1]);
+    else if(g.baseSec) minute=Math.min(90,Math.round((g.baseSec+liveElapsed())/60));
+    const rem=Math.max(0,(90-minute)/90);
+    const lh2=eng.xg[0]*rem, la2=eng.xg[1]*rem;
+    let pw=0,pd=0,pa=0;
+    for(let i=0;i<=6;i++)for(let j=0;j<=6;j++){ const p=vnPois(lh2,i)*vnPois(la2,j); const th=hs+i, ta=as+j;
+      if(th>ta)pw+=p; else if(th===ta)pd+=p; else pa+=p; }
+    const isDraw=vnNorm(p0.line)===vnNorm(T('draw'));
+    return {live:true,p:isDraw?pd:(sideHome?pw:pa)};
+  }
+  if(pg&&pg.grp==='NBA'&&eng){
+    const pre=eng.probs[0]; const margin=(hs-as)+ ( (pre-0.5)*25 ) * 0.35;
+    const p=vnPhi(margin/9);
+    return {live:true,p:sideHome?p:1-p};
+  }
+  const pre=imp(p0.price);
+  const diff=sideHome?(hs-as):(as-hs);
+  return {live:true,p:vnClamp(pre+diff*0.11,0.02,0.98)};
+}
+function vnRenderCash(){
+  const box=document.getElementById('vnCash'); if(!box) return;
+  const open=(typeof myBets!=='undefined'?myBets:[]).filter(b=>b.status==='open');
+  if(!open.length){ box.innerHTML='<div class="vn-empty">'+vnEsc(VT('cashNone'))+'</div>'; return; }
+  box.innerHTML=open.map(b=>{
+    const r=vnLiveProbFor(b);
+    const lockImp=b.picks&&b.picks.length?imp(b.picks[0].price):null;
+    let verdict, cls='';
+    if(!r) verdict=vnEsc(VT('cashNotLive'));
+    else if(r.final) verdict=vnEsc(VT('cashFinal'));
+    else if(!r.live) verdict=vnEsc(VT('cashNotLive'));
+    else if(lockImp!=null&&r.p>=lockImp+0.05){ verdict=vnEsc(VT('hold')); cls='hold'; }
+    else if(lockImp!=null&&r.p<=lockImp-0.10){ verdict=vnEsc(VT('takeCash')); cls='take'; }
+    else { verdict=vnEsc(VT('closeCall')); }
+    return '<div class="vn-led"><div>'+b.picks.map(p=>vnEsc(p.line)+' <small>· '+vnEsc(p.ev)+' · '+priceTxt(p.price)+'</small>').join('<br>')+'</div>'
+      +'<div class="vn-meta"><span>'+vnEsc(VT('lockedAt'))+' <b>'+(lockImp!=null?Math.round(lockImp*100)+'%':'—')+'</b></span>'
+      +(r&&r.live?'<span>'+vnEsc(VT('liveWin'))+' <b>'+Math.round(r.p*100)+'%</b></span>':'')
+      +'<span class="vn-verdict '+cls+'">'+verdict+'</span></div></div>';
+  }).join('');
+}
+/* ================= vNEXT — NBA props hit rates ================= */
+let vnPropsDone=false;
+function vnHitRates(vals,line){
+  const seg=n=>{ const v=vals.slice(0,n); return v.length?Math.round(v.filter(x=>x>line).length/v.length*100):null; };
+  return {l5:seg(5),l10:seg(10),l20:seg(20)};
+}
+async function vnLoadProps(){
+  const box=document.getElementById('vnProps'); if(!box||vnPropsDone) return; vnPropsDone=true;
+  try{
+    const key=vnDayKey(0);
+    const sb=await espnJson(ESPN_API+'basketball/nba/scoreboard?dates='+key);
+    const evs=(sb&&sb.events)||[];
+    const players=[];
+    for(const ev of evs.slice(0,4)){
+      const sum=await espnJson(ESPN_API+'basketball/nba/summary?event='+ev.id);
+      const pls=(sum&&sum.boxscore&&sum.boxscore.players)||[];
+      pls.forEach(teamBlk=>{
+        const statBlk=(teamBlk.statistics||[])[0]; if(!statBlk) return;
+        const labels=statBlk.labels||[]; const pi=labels.indexOf('PTS');
+        if(pi<0) return;
+        let best=null;
+        (statBlk.athletes||[]).forEach(a=>{ const v=parseFloat(a.stats&&a.stats[pi]); if(isFinite(v)&&(!best||v>best.v)) best={id:a.athlete&&a.athlete.id,name:a.athlete&&a.athlete.displayName,v:v}; });
+        if(best&&best.id) players.push(best);
+      });
+      if(players.length>=6) break;
+    }
+    if(!players.length) throw new Error('no players');
+    const cards=[];
+    for(const pl of players.slice(0,6)){
+      const gl=await espnJson('https://site.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/'+pl.id+'/gamelog');
+      if(!gl) continue;
+      const labels=gl.labels||[]; const idx={PTS:labels.indexOf('PTS'),REB:labels.indexOf('REB'),AST:labels.indexOf('AST')};
+      if(idx.PTS<0) continue;
+      const evts=[];
+      (gl.seasonTypes||[]).forEach(st=>(st.categories||[]).forEach(cat=>(cat.events||[]).forEach(e=>evts.push(e))));
+      const series={PTS:[],REB:[],AST:[]}, splits={home:[],away:[]};
+      evts.slice(0,20).forEach(e=>{ const s=e.stats||[];
+        if(idx.PTS>=0&&s[idx.PTS]!=null)series.PTS.push(parseFloat(s[idx.PTS])||0);
+        if(idx.REB>=0&&s[idx.REB]!=null)series.REB.push(parseFloat(s[idx.REB])||0);
+        if(idx.AST>=0&&s[idx.AST]!=null)series.AST.push(parseFloat(s[idx.AST])||0);
+        if(idx.PTS>=0&&s[idx.PTS]!=null)(e.homeAway==='home'?splits.home:splits.away).push(parseFloat(s[idx.PTS])||0);
+      });
+      if(series.PTS.length<5) continue;
+      cards.push({name:pl.name,series:series,splits:splits,sample:false});
+    }
+    if(cards.length){ vnRenderProps(cards); return; }
+    throw new Error('no gamelogs');
+  }catch(e){ vnRenderProps(vnSampleProps()); }
+}
+function vnSampleProps(){
+  const names=['Jayson Tatum','Luka Dončić','Giannis Antetokounmpo','Nikola Jokić','Shai Gilgeous-Alexander','Anthony Edwards'];
+  return names.map(n=>{
+    const base=18+(lh(n)%14);
+    const mk=(avg,sp)=>Array.from({length:20},(_,i)=>Math.max(0,Math.round(avg+((lh(n+i+sp)%11)-5))));
+    return {name:n,series:{PTS:mk(base,'p'),REB:mk(Math.round(base/3),'r'),AST:mk(Math.round(base/4),'a')},
+      splits:{home:mk(base+1,'h').slice(0,10),away:mk(base-1,'a').slice(0,10)},sample:true};
+  });
+}
+function vnRenderProps(cards){
+  const box=document.getElementById('vnProps'); if(!box) return;
+  if(!cards.length){ box.innerHTML='<div class="vn-empty">'+vnEsc(VT('propsNone'))+'</div>'; return; }
+  box.innerHTML=cards.map(c=>{
+    const rows=['PTS','REB','AST'].map(st=>{
+      const vals=c.series[st]; if(!vals||!vals.length) return '';
+      const avg=vals.reduce((a,b)=>a+b,0)/vals.length;
+      const line=Math.floor(avg)+0.5;
+      const h=vnHitRates(vals,line);
+      return '<div>'+st+' · '+vnEsc(VT('line'))+' <b>'+line.toFixed(1)+'</b> · <span class="hits">L5 <b>'+(h.l5==null?'—':h.l5+'%')+'</b> · L10 <b>'+(h.l10==null?'—':h.l10+'%')+'</b> · L20 <b>'+(h.l20==null?'—':h.l20+'%')+'</b></span></div>';
+    }).join('');
+    const pa=c.series.PTS, pavg=pa.reduce((a,b)=>a+b,0)/pa.length, pline=Math.floor(pavg)+0.5;
+    const hh=vnHitRates(c.splits.home,pline), ha=vnHitRates(c.splits.away,pline);
+    return '<div class="vn-prop"><b>'+vnEsc(c.name)+'</b> '+(c.sample?'<span class="vn-badge sample">'+vnEsc(VT('sampleFeed'))+'</span>':'<span class="vn-badge real">ESPN</span>')
+      +rows+'<div style="color:var(--ink-3);font-size:.7rem">PTS '+vnEsc(VT('home'))+' <b>'+(hh.l20==null?'—':hh.l20+'%')+'</b> · '+vnEsc(VT('away'))+' <b>'+(ha.l20==null?'—':ha.l20+'%')+'</b></div></div>';
+  }).join('');
+}
+</script>
+
+<script>
+/* ================= vNEXT — Ledger grading + render ================= */
+function vnGradeLedger(){
+  let changed=false;
+  vnLedger.forEach(e=>{
+    if(e.status!=='open') return;
+    const g=vnFindResult(e.home,e.away);
+    if(!g||!(g.completed||g.state==='post')) return;
+    const hs=g.hs!=null?g.hs:parseInt((''+(g.score||'')).split(/[–-]/)[0]);
+    const as=g.as!=null?g.as:parseInt((''+(g.score||'')).split(/[–-]/)[1]);
+    if(hs==null||as==null||isNaN(hs)||isNaN(as)) return;
+    const winner=hs>as?'home':(as>hs?'away':'draw');
+    e.status=(e.side===winner)?'won':'lost';
+    const cs=(g.sides&&g.sides.length)?g.sides.find(s=>s.k===e.side):null;
+    const pg=cs?null:vnPool.find(x=>vnNorm(x.home)===vnNorm(e.home)&&vnNorm(x.away)===vnNorm(e.away));
+    const src=cs||(pg&&pg.sides?pg.sides.find(s=>s.k===e.side):null);
+    if(src){ e.closePrice=src.price; e.clv=+((imp(src.price)-imp(e.price))*100).toFixed(1); }
+    changed=true;
+  });
+  if(changed) vnSaveLedger();
+}
+function vnLedStats(list){
+  const graded=list.filter(e=>e.status!=='open');
+  const w=graded.filter(e=>e.status==='won').length, l=graded.filter(e=>e.status==='lost').length, p=graded.filter(e=>e.status==='push').length;
+  const profit=graded.reduce((s,e)=>s+(e.status==='won'?e.stake*(toDecimal(e.price)-1):e.status==='lost'?-e.stake:0),0);
+  const staked=graded.reduce((s,e)=>s+e.stake,0);
+  const clvs=graded.filter(e=>e.clv!=null);
+  return {n:graded.length,w:w,l:l,p:p,hit:(w+l)?Math.round(w/(w+l)*100):0,roi:staked?profit/staked*100:0,
+    clv:clvs.length?clvs.reduce((s,e)=>s+e.clv,0)/clvs.length:null};
+}
+function vnRenderLedger(){
+  const stats=document.getElementById('vnLedStats'); if(!stats) return;
+  const bySport=vnLedger.filter(e=>vnLedSportF==='all'?true:(vnLedSportF==='SOCCER'?e.grp==='SOCCER':vnLedSportF==='NBA'?e.grp==='NBA':(e.grp!=='SOCCER'&&e.grp!=='NBA')));
+  const list=bySport.filter(e=>vnLedSrcF==='all'?true:e.src===vnLedSrcF);
+  const st=vnLedStats(list);
+  stats.innerHTML=[['graded',st.n],['hitRate',(st.w+st.l)?st.hit+'%':'—'],['roiCap',(st.roi>=0?'+':'')+st.roi.toFixed(1)+'%'],['avgClv',st.clv==null?'—':((st.clv>=0?'+':'')+st.clv.toFixed(1)+'%')]]
+    .map(([k,v])=>'<div class="vn-stat"><span>'+vnEsc(VT(k))+'</span><b>'+v+'</b></div>').join('');
+  const sp=document.getElementById('vnLedSport');
+  sp.innerHTML=[['all','all'],['SOCCER','soccer'],['NBA','nba'],['OTHER','other']].map(([v,k])=>'<button class="vn-chip'+(vnLedSportF===v?' on':'')+'" data-vnsp="'+v+'">'+vnEsc(VT(k))+'</button>').join('');
+  sp.querySelectorAll('[data-vnsp]').forEach(b=>b.addEventListener('click',()=>{ vnLedSportF=b.dataset.vnsp; vnRenderLedger(); }));
+  const sc=document.getElementById('vnLedSrc');
+  sc.innerHTML=[['all','srcAll'],['model','srcModel'],['agreed','srcAgreed']].map(([v,k])=>'<button class="vn-chip'+(vnLedSrcF===v?' on':'')+'" data-vnsrc="'+v+'">'+vnEsc(VT(k))+'</button>').join('');
+  sc.querySelectorAll('[data-vnsrc]').forEach(b=>b.addEventListener('click',()=>{ vnLedSrcF=b.dataset.vnsrc; vnRenderLedger(); }));
+  const box=document.getElementById('vnLedList');
+  if(!list.length){ box.innerHTML='<div class="vn-empty">'+vnEsc(VT('ledEmpty'))+'</div>'; return; }
+  box.innerHTML=list.map(e=>{
+    const res=e.status==='open'?'<span class="res open">'+vnEsc(VT('open'))+'</span>'
+      :'<span class="res '+e.status+'">'+vnEsc(VT(e.status))+'</span>'+(e.clv!=null?' · CLV '+(e.clv>=0?'+':'')+e.clv+'% ('+vnEsc(e.clv>=0?VT('beatClose'):VT('lostClose'))+')':'');
+    return '<div class="vn-led"><b>'+vnEsc(e.sideName)+'</b> '+priceTxt(e.price)+' · '+vnEsc(e.ev)
+      +'<br><span style="color:var(--ink-3)">'+vnEsc(VT('model'))+' '+Math.round(e.modelP*100)+'% · '+vnEsc(VT('market'))+' '+Math.round(e.mktP*100)+'% · '+money(e.stake)+' · '+(e.src==='agreed'?'DeepSeek ✓':'Model')+'</span>'
+      +(e.dsReason?'<br><span style="color:var(--ink-2)">DeepSeek: '+vnEsc(e.dsReason.slice(0,220))+'</span>':'')
+      +'<br>'+res+'</div>';
+  }).join('');
+  const sn=document.getElementById('vnScaleNote'); if(sn) sn.textContent=vnScaleNote();
+}
+/* ================= vNEXT — views, doors, settings, init ================= */
+const _vnShowPrev=showView;
+showView=function(v){
+  _vnShowPrev(v);
+  const t=document.getElementById('view-today'), l=document.getElementById('view-ledger');
+  if(t) t.classList.toggle('on',v==='today');
+  if(l) l.classList.toggle('on',v==='ledger');
+  document.querySelectorAll('.vn-door').forEach(d=>{});
+  if(v==='today'){ vnGradeLedger(); vnRenderToday(); }
+  if(v==='ledger'){ vnGradeLedger(); vnRenderLedger(); }
+};
+function vnGoHR(){
+  if(typeof picks!=='undefined'&&picks.length){ openHrSheet(); return; }
+  if(vnBuilderLegs&&vnBuilderLegs.length>=2){
+    openHrRows(vnBuilderLegs.map(x=>({pick:x.r.side.name,meta:x.g.home+' vs '+x.g.away,pr:priceTxt(x.r.side.price)})),
+      vnBuilderLegs.map(x=>x.r.side.name+' ('+priceTxt(x.r.side.price)+') — '+x.g.home+' vs '+x.g.away));
+    return;
+  }
+  toast(VT('todayNone'));
+}
+['vnDoorToday','vnDoorToday2'].forEach(id=>{ const b=document.getElementById(id); if(b) b.addEventListener('click',()=>showView('today')); });
+['vnDoorLedger','vnDoorLedger2'].forEach(id=>{ const b=document.getElementById(id); if(b) b.addEventListener('click',()=>showView('ledger')); });
+['vnDoorHR','vnDoorHR2'].forEach(id=>{ const b=document.getElementById(id); if(b) b.addEventListener('click',vnGoHR); });
+const _vnBankEl=document.getElementById('vnBank');
+if(_vnBankEl) _vnBankEl.addEventListener('change',()=>{ const v=parseFloat(_vnBankEl.value); if(v>=10){ vnBankroll=v; localStorage.setItem('coach-vn-bankroll',''+v); vnRenderJan(); vnRenderToday(); } });
+const _vnDsSave=document.getElementById('vnDsSave');
+if(_vnDsSave) _vnDsSave.addEventListener('click',()=>{
+  const v=(document.getElementById('vnDsKey').value||'').trim(); if(!v){ toast(VT('dsNeed')); return; }
+  localStorage.setItem('coach-deepseek-key',v);
+  document.getElementById('vnDsKey').value='';
+  vnRenderJan(); toast(VT('dsSaved'));
+});
+function vnApplyStatic(){
+  const set=(id,k,ph)=>{ const el=document.getElementById(id); if(!el) return; if(ph) el.placeholder=VT(k); else el.textContent=VT(k); };
+  set('vnJanTitle','janTitle'); set('vnBankLbl','bankroll'); set('vnCapLbl','capLbl'); set('vnFeedLbl','feedLbl');
+  set('vnDsSave','dsSave'); set('vnDsKey','dsPh',true); set('vnDsNote','dsNote');
+  set('vnBuilderTitle','builderTitle'); set('vnBuilderSub','builderSub');
+  set('vnMultiTitle','multiTitle'); set('vnMultiSub','multiSub');
+  set('vnCashTitle','cashTitle'); set('vnCashSub','cashSub');
+  set('vnPropsTitle','propsTitle'); set('vnPropsSub','propsSub');
+  set('vnRiverTitle','riverTitle'); set('vnRiverSub','riverSub');
+  set('vnTodayH','todaysCard'); set('vnTodaySub','todaySub');
+  set('vnLedgerTitle','ledgerTitle'); set('vnLedgerSub','ledgerSub');
+  const dt=document.getElementById('vtToday'); if(dt) dt.textContent=VT('today');
+  const dl=document.getElementById('vtLedger'); if(dl) dl.textContent=VT('ledger');
+  [['vnDoorToday','today','todaysCard'],['vnDoorLedger','ledger','ledgerTitle'],['vnDoorToday2','today','todaysCard'],['vnDoorLedger2','ledger','ledgerTitle']].forEach(([id,k,sub])=>{
+    const el=document.getElementById(id); if(el) el.innerHTML=vnEsc(VT(k))+'<small>'+vnEsc(VT(sub))+'</small>'; });
+  [['vnDoorHR'],['vnDoorHR2']].forEach(([id])=>{ const el=document.getElementById(id); if(el) el.innerHTML=vnEsc(VT('hardrock'))+'<small>'+vnEsc(VT('takeHR'))+'</small>'; });
+}
+const _vnApplyLangPrev=applyLang;
+applyLang=function(){ _vnApplyLangPrev(); vnApplyStatic();
+  if(document.getElementById('view-today').classList.contains('on')) vnRenderToday();
+  if(document.getElementById('view-ledger').classList.contains('on')) vnRenderLedger(); };
+/* init */
+vnApplyStatic();
+vnBuildPool();
+showView('today');
+vnFetchDays();
+vnLoadInjuries();
+vnLoadProps();
+try{ openNews(); }catch(e){}
+setTimeout(()=>{ vnRenderRiver(); if(document.getElementById('view-today').classList.contains('on')) vnRenderToday(); },3500);
+setInterval(()=>{ const t=document.getElementById('view-today');
+  if(t&&t.classList.contains('on')){ vnRenderMulti(); vnRenderCash(); } },30000);
 </script>
 </body>
 </html>
